@@ -18,7 +18,9 @@
   `pnpm --filter web spotify:token --vercel`), `BATTLENET_CLIENT_ID` and
   `BATTLENET_CLIENT_SECRET` (the /wow page, [guide](wow.md)) and, optionally,
   `GITHUB_TOKEN` (read-only, no scopes).
-- DNS for `v1cferr.dev` is on Cloudflare.
+- DNS for `v1cferr.dev` is on Cloudflare, DNS-only (no proxy): the apex is an
+  `A 76.76.21.21` record and `www` a CNAME to Vercel
+  (docs/architecture/performance.md).
 
 ## Legacy (v1)
 

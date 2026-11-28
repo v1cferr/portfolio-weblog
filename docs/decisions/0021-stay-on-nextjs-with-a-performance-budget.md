@@ -39,6 +39,8 @@ with GitHub and Blizzard data, Open Graph images and API routes.
   70–90 ms per request. Turning it off means moving its robots.txt rules into
   the app, and that is the owner's call
   ([performance.md](../architecture/performance.md#the-edge-cloudflare-in-front-of-vercel)).
+  The owner chose DNS-only the same day; the rules moved into the app (PR #160)
+  and the time to first byte fell from about 160 to 75 ms.
 
 ## Consequences
 
