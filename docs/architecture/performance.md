@@ -158,11 +158,28 @@ needs before it can paint. A first visit to `/` pays that twice, for the
 redirect and for the page. These numbers are from a single location; the gap
 abroad depends on how far the Cloudflare and Vercel edges are from each other.
 
-What the proxy gives today:
-[the managed robots.txt](../guides/seo.md#robotstxt), with the AI training
-crawlers blocked and a `Content-Signal` line. Going DNS-only (grey cloud) would
-mean writing those rules into `app/robots.ts`. The decision is the owner's;
-nothing changes until then.
+What the proxy gave: [the managed robots.txt](../guides/seo.md#robotstxt), with
+the AI training crawlers blocked and a `Content-Signal` line.
+
+### Proxy off (2026-11-28)
+
+The owner chose DNS-only. The site writes those robots.txt rules itself (PR
+#160), the apex `A 76.76.21.21` record is grey-clouded, and Cloudflare's managed
+robots.txt is off (`is_robots_txt_managed: false`; its "AI training: disallow"
+setting stays, but without the proxy only robots.txt speaks to crawlers). `www`
+was already DNS-only, a CNAME to Vercel that redirects (308) to the apex.
+
+Measured right after, same place, 9 rounds (median TTFB):
+
+| Request         | Proxied | Direct now |
+| --------------- | ------- | ---------- |
+| `/` (the 307)   | 163 ms  | 69 ms      |
+| `/en-us`        | 171 ms  | 80 ms      |
+| `/en-us/weblog` | 150 ms  | 80 ms      |
+
+To go back: set the record to Proxied in Cloudflare (DNS → Records); it takes
+effect within the TTL (5 minutes). The robots.txt rules can stay in the app
+either way.
 
 ### The redirect at `/`
 
