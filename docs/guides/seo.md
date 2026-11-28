@@ -25,15 +25,27 @@ Validate structured data with the
 [Schema Markup Validator](https://validator.schema.org/) (Google's Rich Results
 Test does not cover site names).
 
-## Cloudflare's managed robots.txt
+## robots.txt
 
-Cloudflare prepends its own rules to `robots.txt`: it blocks AI training
-crawlers (GPTBot, ClaudeBot, Google-Extended and others) and sends
-`Content-Signal: search=yes, ai-train=no, use=reference`. `ai-input` (content
-used to ground AI answers) is not set, so it is neither granted nor refused.
-Googlebot, Bingbot and the AI search crawlers (OAI-SearchBot, PerplexityBot) are
-allowed. Blocking Google-Extended does not remove the site from Google's AI
-Overviews, which use Googlebot.
+The site writes its own `robots.txt` (`apps/web/src/lib/robots.ts`, served by
+`app/robots.txt/route.ts`; a route handler because Next.js's robots metadata
+cannot write the `Content-Signal` line). Until 2026-11-28 the Cloudflare proxy
+prepended these rules as its managed robots.txt; the proxy is off since then
+(docs/architecture/performance.md), so they live here, word for word:
+
+- Every crawler may index the site, except `/api/`.
+- `Content-Signal: search=yes, ai-train=no, use=reference`. `ai-input` (content
+  used to ground AI answers) is not set, so it is neither granted nor refused.
+- The AI training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot and the
+  rest of `AI_TRAINING_CRAWLERS`) are refused. Googlebot, Bingbot and the AI
+  search crawlers (OAI-SearchBot, PerplexityBot) stay allowed. Blocking
+  Google-Extended does not remove the site from Google's AI Overviews, which use
+  Googlebot.
+- Preview deployments answer `Disallow: /` for everyone.
+
+A crawler to add or remove goes in `AI_TRAINING_CRAWLERS`; the unit test
+(`test/robots.test.ts`) checks each one is refused and that search crawlers are
+not.
 
 ## IndexNow
 
@@ -41,8 +53,8 @@ Overviews, which use Googlebot.
 were added or changed, instead of waiting for the next crawl. One submission to
 `api.indexnow.org` reaches every participating engine (Bing, Yandex, Seznam,
 Naver and others); Google does not take part. Cloudflare's Crawler Hints would
-do it automatically, but only for pages cached at the edge, and the HTML here
-passes through Cloudflare uncached (`cf-cache-status: DYNAMIC`).
+do it automatically, but only for traffic that goes through its proxy, which
+this site no longer uses.
 
 - **Key**: `apps/web/public/22bb3110dc9edd8cca87c4bc0a0e92da.txt`, served at
   `https://v1cferr.dev/22bb3110dc9edd8cca87c4bc0a0e92da.txt`. The engines fetch

@@ -159,10 +159,10 @@ redirect and for the page. These numbers are from a single location; the gap
 abroad depends on how far the Cloudflare and Vercel edges are from each other.
 
 What the proxy gives today:
-[the managed robots.txt](../guides/seo.md#cloudflares-managed-robotstxt), with
-the AI training crawlers blocked and a `Content-Signal` line. Going DNS-only
-(grey cloud) would mean writing those rules into `app/robots.ts`. The decision
-is the owner's; nothing changes until then.
+[the managed robots.txt](../guides/seo.md#robotstxt), with the AI training
+crawlers blocked and a `Content-Signal` line. Going DNS-only (grey cloud) would
+mean writing those rules into `app/robots.ts`. The decision is the owner's;
+nothing changes until then.
 
 ### The redirect at `/`
 
