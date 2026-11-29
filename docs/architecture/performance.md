@@ -131,6 +131,24 @@ it is not used as evidence here.
 
 Don't add a `LucideProvider`: with the patch it has no effect.
 
+## Precompiled messages
+
+next-intl's `experimental.messages.precompile` (in `apps/web/next.config.ts`)
+compiles the ICU messages when the catalogues are imported, so the browser gets
+a small formatter instead of the ICU parser (`intl-messageformat`). The chunk
+that held the parser is gone from every page. Local production build, brotli
+(q11), chunks referenced by the HTML:
+
+| Page           | Before | After  |
+| -------------- | ------ | ------ |
+| `/en-us`       | 253.5K | 245.7K |
+| `/en-us/setup` | 256.6K | 248.8K |
+| `/pt-br`       | 253.5K | 245.7K |
+| `/zh-cn`       | 253.5K | 245.7K |
+
+The HTML did not change size. The rule that comes with it: a message must be a
+string (see [i18n](i18n.md#interface-strings)).
+
 ## After the first pass (2026-11-28)
 
 JavaScript per page, local production build, brotli (q11), chunks referenced by
