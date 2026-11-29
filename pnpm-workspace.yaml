@@ -2,6 +2,13 @@ packages:
   - apps/*
   - packages/*
 
+# Native helpers pulled in by the shadcn CLI; nothing at runtime needs them built.
+ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - "@swc/core"
+  # Its postinstall only repeats what the root "prepare" script already does.
+  - simple-git-hooks
+
 # Packages allowed to run install scripts. Everything else is blocked, which is
 # pnpm's default and the reason this list exists.
 onlyBuiltDependencies:
@@ -10,20 +17,21 @@ onlyBuiltDependencies:
   - sharp
   - unrs-resolver
 
-# Native helpers pulled in by the shadcn CLI; nothing at runtime needs them built.
-ignoredBuiltDependencies:
-  - "@parcel/watcher"
-  - "@swc/core"
-  # Its postinstall only repeats what the root "prepare" script already does.
-  - simple-git-hooks
-
 # Security patches pulled ahead of the packages that depend on them. Remove an
 # entry once `pnpm why <name>` shows the parent requiring the fixed version.
 overrides:
   # Quadratic zone-identifier matching, fixed in 10.7.4. It arrives through
   # shadcn → MCP SDK → express-rate-limit (^10.2.0, which allows the fix);
   # the override keeps the lockfile from resolving a vulnerable 10.x again.
-  ip-address: ^10.7.4
   # Unbounded memory on oversized constrained collections (GHSA, fixed in 4.6.6).
   # eslint-plugin-react-hooks 7.1.1 allows ^4.0.0 but the lockfile kept 4.6.5.
   "eslint-plugin-react-hooks>zod": ^4.6.7
+  ip-address: ^10.7.4
+
+# Local patches to dependencies. No version in the key, so a patch follows
+# upgrades; if it stops applying, `pnpm install` fails and the upgrade PR shows it.
+patchedDependencies:
+  # Drops "use client" (and the LucideProvider context, which this site never
+  # uses) from lucide's Icon, so icons in server components ship as plain SVG
+  # instead of client components that hydrate. See docs/architecture/performance.md.
+  lucide-react: patches/lucide-react.patch

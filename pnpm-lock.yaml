@@ -8,6 +8,11 @@ overrides:
   ip-address: ^10.7.4
   eslint-plugin-react-hooks>zod: ^4.6.7
 
+patchedDependencies:
+  lucide-react:
+    hash: d2f44fd7a2e7875c60044ac51da1e2fbccf966e06d591d3cc4072950ce5a7848
+    path: patches/lucide-react.patch
+
 importers:
 
   .:
@@ -59,7 +64,7 @@ importers:
         version: link:../../packages/ui
       lucide-react:
         specifier: ^1.76.0
-        version: 1.76.0(@types/react@19.3.0)(react@19.3.1)
+        version: 1.76.0(patch_hash=d2f44fd7a2e7875c60044ac51da1e2fbccf966e06d591d3cc4072950ce5a7848)(@types/react@19.3.0)(react@19.3.1)
       minisearch:
         specifier: ^7.2.0
         version: 7.2.0
@@ -274,7 +279,7 @@ importers:
         version: 0.5.2
       lucide-react:
         specifier: ^1.76.0
-        version: 1.76.0(@types/react@19.3.0)(react@19.3.1)
+        version: 1.76.0(patch_hash=d2f44fd7a2e7875c60044ac51da1e2fbccf966e06d591d3cc4072950ce5a7848)(@types/react@19.3.0)(react@19.3.1)
       marked:
         specifier: ^18.3.0
         version: 18.3.0
@@ -13622,7 +13627,7 @@ snapshots:
 
   lru-cache@7.18.3: {}
 
-  lucide-react@1.76.0(@types/react@19.3.0)(react@19.3.1):
+  lucide-react@1.76.0(patch_hash=d2f44fd7a2e7875c60044ac51da1e2fbccf966e06d591d3cc4072950ce5a7848)(@types/react@19.3.0)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:

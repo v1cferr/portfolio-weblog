@@ -1,0 +1,27 @@
+diff --git a/dist/esm/Icon.mjs b/dist/esm/Icon.mjs
+index 0bf4ca78104b879d61835441956c6df5fec73fc1..10a2f8ef7ff5752a14a49e1cad2f98d01e9531ba 100644
+--- a/dist/esm/Icon.mjs
++++ b/dist/esm/Icon.mjs
+@@ -1,5 +1,4 @@
+ "use strict";
+-"use client";
+ /**
+  * @license lucide-react v1.76.0 - ISC
+  *
+@@ -11,7 +10,6 @@ import { forwardRef, createElement } from 'react';
+ import { mergeClasses } from './shared/src/utils/mergeClasses.mjs';
+ import buildLucideIconForReact from './shared/src/build/buildLucideIconForReact.mjs';
+ import { hasA11yProp } from './shared/src/utils/hasA11yProp.mjs';
+-import { useLucideContext } from './context.mjs';
+ 
+ const Icon = forwardRef(
+   ({
+@@ -39,7 +37,7 @@ const Icon = forwardRef(
+       nonScalingStroke: contextNonScalingStroke = false,
+       color: contextColor = "currentColor",
+       className: contextClass = ""
+-    } = useLucideContext() ?? {};
++    } = {};
+     const hasAccessibleProp = Boolean(children) || hasA11yProp(rest);
+     const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(icon, {
+       color: color ?? contextColor,
