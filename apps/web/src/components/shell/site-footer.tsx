@@ -1,4 +1,8 @@
+import { ArrowUpIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
+
+import { cn } from "@workspace/ui/lib/utils";
 
 import { NAV_SECTION } from "@/components/page-transition";
 import { SocialLinks } from "@/components/social-links";
@@ -9,6 +13,22 @@ import { getContent } from "@/lib/content";
 import { REPOSITORY_URL } from "@/lib/site";
 import { ExternalLink } from "@/components/external-link";
 
+// At least 24px tall (WCAG 2.2, 2.5.8): these links sit in lists, not inside a sentence.
+const linkClass = "inline-flex min-h-6 items-center hover:text-foreground";
+const inlineLinkClass = "underline underline-offset-4 hover:text-foreground";
+
+/** A titled group of footer links: its own <nav>, named by the title. */
+function FooterGroup({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <nav aria-labelledby={id} className="space-y-2">
+      <p id={id} className="text-xs font-medium tracking-wide text-foreground/80 uppercase">
+        {title}
+      </p>
+      <ul className="space-y-1">{children}</ul>
+    </nav>
+  );
+}
+
 export async function SiteFooter() {
   const [t, nav, locale] = await Promise.all([getTranslations("Footer"), getTranslations("Nav"), getLocale()]);
   const profile = getContent().getProfile();
@@ -18,104 +38,120 @@ export async function SiteFooter() {
   return (
     // Room at the bottom on phones, so the Ask launcher floating in the corner never covers the last line.
     <footer className="mt-24 border-t max-sm:pb-16">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-muted-foreground sm:px-6 md:flex-row md:items-center md:justify-between">
-        <div className="space-y-1">
-          <p className="font-medium text-foreground">{profile.name}</p>
-          <p>{t("builtFrom")}</p>
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-4 py-10 text-sm text-muted-foreground sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        {/* On phones the identity takes the full row and the two short groups sit side by side below it. */}
+        <div className="col-span-2 space-y-4 md:col-span-1">
+          <div className="space-y-1">
+            <p className="font-medium text-foreground">{profile.name}</p>
+            <p>{t("builtFrom")}</p>
+          </div>
+          {/* One row, never wrapped: seven 32px buttons fit in 260px. */}
+          <SocialLinks links={profile.links} label={t("elsewhere")} size="sm" className="flex-nowrap" />
         </div>
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        <FooterGroup id="footer-follow" title={t("follow")}>
           <li>
-            <Link className="hover:text-foreground" href="/now" transitionTypes={NAV_SECTION}>
+            <Link className={linkClass} href="/now" transitionTypes={NAV_SECTION}>
               {t("now")}
             </Link>
           </li>
           <li>
-            <Link className="hover:text-foreground" href="/next" transitionTypes={NAV_SECTION}>
+            <Link className={linkClass} href="/next" transitionTypes={NAV_SECTION}>
               {t("next")}
             </Link>
           </li>
           <li>
-            <Link className="hover:text-foreground" href="/decisions" transitionTypes={NAV_SECTION}>
-              {t("decisions")}
-            </Link>
+            <a className={linkClass} href={`/${locale}/weblog/rss.xml`}>
+              {t("rss")}
+            </a>
           </li>
+        </FooterGroup>
+        <FooterGroup id="footer-behind" title={t("behindTheScenes")}>
           <li>
-            <Link className="hover:text-foreground" href="/setup" transitionTypes={NAV_SECTION}>
-              {nav("setup")}
-            </Link>
-          </li>
-          <li>
-            <Link className="hover:text-foreground" href="/weblog/how-this-site-is-built" transitionTypes={NAV_SECTION}>
+            <Link className={linkClass} href="/weblog/how-this-site-is-built" transitionTypes={NAV_SECTION}>
               {t("howBuilt")}
             </Link>
           </li>
           <li>
-            <a className="hover:text-foreground" href={`/${locale}/weblog/rss.xml`}>
-              {t("rss")}
-            </a>
+            <Link className={linkClass} href="/decisions" transitionTypes={NAV_SECTION}>
+              {t("decisions")}
+            </Link>
           </li>
           <li>
-            <ExternalLink className="hover:text-foreground" href={REPOSITORY_URL}>
+            <Link className={linkClass} href="/setup" transitionTypes={NAV_SECTION}>
+              {nav("setup")}
+            </Link>
+          </li>
+          <li>
+            <ExternalLink className={linkClass} href={REPOSITORY_URL}>
               {t("repository")}
             </ExternalLink>
           </li>
-        </ul>
-        <SocialLinks links={profile.links} label={t("elsewhere")} size="sm" />
+        </FooterGroup>
       </div>
-      {build.commit !== undefined && build.nixpkgs !== undefined && (
-        <p className="mx-auto flex max-w-6xl items-center gap-2 px-4 pb-2 font-mono text-xs text-muted-foreground sm:px-6">
-          <NixosLogo className="size-3.5" />
-          <span>
-            {t.rich("provenance", {
-              sha: build.commit.sha.slice(0, 7),
-              rev: build.nixpkgs.rev.slice(0, 7),
-              ref: build.nixpkgs.ref,
-              date: build.nixpkgs.date,
-              commit: (chunks) => (
-                <ExternalLink className="underline underline-offset-4 hover:text-foreground" href={build.commit?.url}>
+      {/* The colophon: where this build came from, the credit the NixOS logo's licence asks for, and the takedown note. */}
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pb-8 text-xs text-muted-foreground sm:flex-row sm:items-start sm:justify-between sm:px-6">
+        <div className="space-y-1.5 border-t border-dashed pt-5 sm:flex-1">
+          {build.commit !== undefined && build.nixpkgs !== undefined && (
+            <p className="flex items-center gap-2 font-mono">
+              <NixosLogo className="size-3.5 shrink-0" />
+              <span>
+                {t.rich("provenance", {
+                  sha: build.commit.sha.slice(0, 7),
+                  rev: build.nixpkgs.rev.slice(0, 7),
+                  ref: build.nixpkgs.ref,
+                  date: build.nixpkgs.date,
+                  commit: (chunks) => (
+                    <ExternalLink className={inlineLinkClass} href={build.commit?.url}>
+                      {chunks}
+                    </ExternalLink>
+                  ),
+                  nixpkgs: (chunks) => (
+                    <ExternalLink className={inlineLinkClass} href={build.nixpkgs?.url}>
+                      {chunks}
+                    </ExternalLink>
+                  ),
+                })}
+              </span>
+            </p>
+          )}
+          {/* Attribution the NixOS logo's licence asks for (it appears on the home page; see components/nixos-logo.tsx). */}
+          <p>
+            {t.rich("nixosCredit", {
+              license: (chunks) => (
+                <ExternalLink className={inlineLinkClass} href="https://creativecommons.org/licenses/by/4.0/">
                   {chunks}
                 </ExternalLink>
               ),
-              nixpkgs: (chunks) => (
-                <ExternalLink className="underline underline-offset-4 hover:text-foreground" href={build.nixpkgs?.url}>
+              source: (chunks) => (
+                <ExternalLink className={inlineLinkClass} href="https://nixos.org/branding">
                   {chunks}
                 </ExternalLink>
               ),
             })}
-          </span>
-        </p>
-      )}
-      {/* Attribution the NixOS logo's licence asks for (it appears on the home page; see components/nixos-logo.tsx). */}
-      <p className="mx-auto max-w-6xl px-4 pb-2 text-xs text-muted-foreground sm:px-6">
-        {t.rich("nixosCredit", {
-          license: (chunks) => (
-            <ExternalLink
-              className="underline underline-offset-4 hover:text-foreground"
-              href="https://creativecommons.org/licenses/by/4.0/"
-            >
-              {chunks}
-            </ExternalLink>
-          ),
-          source: (chunks) => (
-            <ExternalLink className="underline underline-offset-4 hover:text-foreground" href="https://nixos.org/branding">
-              {chunks}
-            </ExternalLink>
-          ),
-        })}
-      </p>
-      {/* Third-party material (official product images on /setup, logos) can be taken down on request. */}
-      {email !== undefined && (
-        <p id="takedown" className="mx-auto max-w-6xl px-4 pb-8 text-xs text-muted-foreground sm:px-6">
-          {t.rich("takedown", {
-            address: email,
-            email: (chunks) => (
-              <a className="underline underline-offset-4 hover:text-foreground" href={`mailto:${email}`}>
-                {chunks}
-              </a>
-            ),
-          })}
-        </p>
-      )}
+          </p>
+          {/* Third-party material (official product images on /setup, logos) can be taken down on request. */}
+          {email !== undefined && (
+            <p id="takedown">
+              {t.rich("takedown", {
+                address: email,
+                email: (chunks) => (
+                  <a className={inlineLinkClass} href={`mailto:${email}`}>
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          )}
+        </div>
+        {/*
+          "#top" scrolls to the start of the document (HTML spec), smoothly unless the reader asks for less motion.
+          It sits level with the first colophon line, above the Ask launcher floating in the bottom corner.
+        */}
+        <a className={cn(linkClass, "shrink-0 gap-1.5 sm:mt-4")} href="#top">
+          <ArrowUpIcon aria-hidden className="size-3.5" />
+          {t("backToTop")}
+        </a>
+      </div>
     </footer>
   );
 }
