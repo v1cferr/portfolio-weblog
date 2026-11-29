@@ -3,7 +3,15 @@ import path from "node:path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+const withNextIntl = createNextIntlPlugin({
+  requestConfig: "./src/i18n/request.ts",
+  experimental: {
+    // ICU messages are compiled at build time, so the browser never downloads
+    // the message parser (~11 KB brotli on every page). Messages must be plain
+    // strings: no arrays (docs/architecture/i18n.md).
+    messages: { path: "./messages", format: "json", locales: "infer", precompile: true },
+  },
+});
 
 const workspaceRoot = path.join(import.meta.dirname, "../..");
 

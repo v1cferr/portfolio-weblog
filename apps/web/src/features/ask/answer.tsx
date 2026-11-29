@@ -12,6 +12,7 @@ import type { AskSource } from "@/lib/ask/protocol";
 
 import { useAsk } from "./ask-provider";
 import { PendingSteps, StepsSummary } from "./steps";
+import { suggestions } from "./suggestions";
 import { CITE_HREF, toMarkdown, type Turn } from "./turn";
 
 /**
@@ -101,7 +102,7 @@ export function Answer({ turn, onNavigate, onSearch }: { turn: Turn; onNavigate:
       <div className="flex flex-col gap-3" data-testid="ask-small-talk">
         <p className="text-sm leading-relaxed">{turn.parts.map((part) => (part.type === "text" ? part.text : "")).join("")}</p>
         {/* A fixed reply, then what the visitor could ask: the same suggestions as an empty conversation. */}
-        <FollowUps questions={(t.raw("suggestions") as string[]).slice(0, 3)} heading={t("suggestionsTitle")} />
+        <FollowUps questions={suggestions(t).slice(0, 3)} heading={t("suggestionsTitle")} />
       </div>
     );
   }

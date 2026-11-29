@@ -71,12 +71,12 @@
     "clear": "New conversation",
     "counter": "{count} of {max} characters",
     "suggestionsTitle": "Try asking",
-    "suggestions": [
-      "What is my current role?",
-      "How do I use Nix?",
-      "Which RAG projects have I built?",
-      "What security experience do I have?"
-    ],
+    "suggestions": {
+      "role": "What is my current role?",
+      "nix": "How do I use Nix?",
+      "rag": "Which RAG projects have I built?",
+      "security": "What security experience do I have?"
+    },
     "you": "You asked",
     "aiLabel": "AI, on my behalf",
     "aiInfoLabel": "About this AI answer",

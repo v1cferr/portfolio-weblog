@@ -13,6 +13,7 @@ import { MAX_QUESTION } from "@/lib/ask/protocol";
 
 import { Answer } from "./answer";
 import { useAsk } from "./ask-provider";
+import { suggestions } from "./suggestions";
 
 /** The character counter shows only near the limit. */
 const COUNTER_FROM = MAX_QUESTION - 50;
@@ -199,7 +200,7 @@ function usePageSuggestions(): string[] {
     };
   }, [pathname, kind]);
 
-  const general = t.raw("suggestions") as string[];
+  const general = suggestions(t);
   if (kind === null || heading?.path !== pathname) return general;
   const first =
     kind === "project" ? t("pageSuggestion.project", { title: heading.text }) : t("pageSuggestion.career", { org: heading.text });

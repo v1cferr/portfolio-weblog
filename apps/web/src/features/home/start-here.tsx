@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { SpineBranch } from "@/components/git-spine";
 import { SectionHeading } from "@/components/page-header";
 import { NAV_SECTION } from "@/components/page-transition";
+import { suggestions } from "@/features/ask/suggestions";
 
 import { AskButton, TrackedAnchor, TrackedLink } from "./cta";
 
@@ -20,7 +21,7 @@ const pathLink =
  */
 export async function StartHere({ email, cv }: { email?: string | undefined; cv?: string | undefined }) {
   const [t, ask] = await Promise.all([getTranslations("Home.startHere"), getTranslations("Ask")]);
-  const samples = (ask.raw("suggestions") as string[]).slice(0, 2);
+  const samples = suggestions(ask).slice(0, 2);
 
   return (
     <section aria-labelledby="start-here" className="mb-16">
