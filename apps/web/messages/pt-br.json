@@ -71,12 +71,12 @@
     "clear": "Nova conversa",
     "counter": "{count} de {max} caracteres",
     "suggestionsTitle": "Experimente perguntar",
-    "suggestions": [
-      "Qual é o meu cargo atual?",
-      "Como uso Nix?",
-      "Quais projetos de RAG construí?",
-      "Que experiência tenho com segurança?"
-    ],
+    "suggestions": {
+      "role": "Qual é o meu cargo atual?",
+      "nix": "Como uso Nix?",
+      "rag": "Quais projetos de RAG construí?",
+      "security": "Que experiência tenho com segurança?"
+    },
     "you": "Você perguntou",
     "aiLabel": "IA, em meu nome",
     "aiInfoLabel": "Sobre esta resposta por IA",
