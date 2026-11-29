@@ -104,8 +104,32 @@ with its size. Counted from the RSC payload of `/setup` (2026-11-28): 152
   from 332 to 262 ms (local, median of 5).
 - lucide-react 1.x marks its `Icon` as a client component (for its context
   provider), so every icon a server component renders is a client reference that
-  hydrates, with its SVG nodes in the payload. Rendering the icons the server
-  draws as plain SVG (from each icon's `__iconNode`) is the next step.
+  hydrates, with its SVG nodes in the payload. Fixed with a pnpm patch; see
+  [Server icons as plain SVG](#server-icons-as-plain-svg).
+
+## Server icons as plain SVG
+
+`patches/lucide-react.patch` removes `"use client"` and the `LucideProvider`
+context read from lucide's `Icon` (the site never sets a provider). Icons that a
+server component renders become plain SVG in the payload, and icons inside
+client components work as before. The patch key has no version, so it follows
+upgrades; when an upgrade changes `Icon.mjs` so much that the patch no longer
+applies, `pnpm install` fails on the Dependabot PR and the patch is redone with
+`pnpm patch lucide-react`.
+
+Local production build, 5 Lighthouse runs per page (mobile, simulated):
+
+| Page           | Client elements | Bootup (median) | HTML (brotli) |
+| -------------- | --------------- | --------------- | ------------- |
+| `/en-us/setup` | 492 → 349       | 1303 → 997 ms   | +0.2K         |
+| `/en-us/about` | 214 → 155       | 1120 → 1142 ms  | +0.03K        |
+
+"Client elements" counts the client component elements in the RSC payload, which
+is what hydration walks; it does not vary between runs. Total blocking time on
+this machine swung between 230 and 490 ms from run to run on the same build, so
+it is not used as evidence here.
+
+Don't add a `LucideProvider`: with the patch it has no effect.
 
 ## After the first pass (2026-11-28)
 
