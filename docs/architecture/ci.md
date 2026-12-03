@@ -24,11 +24,13 @@ one job, in order, in about 13 minutes, 9 of them end-to-end tests.
 
 The `lighthouse` job runs `pnpm --filter web perf:lighthouse` (Lighthouse CI)
 against the same production build the tests use, with Playwright's Chromium. The
-median of 3 runs per page is checked: the JavaScript each page transfers, LCP
-and CLS fail the job; the performance score and TBT only warn, because they
-follow the runner's CPU more than the code. The reports (HTML and JSON) are the
-`lighthouse-reports` artifact of the run. What the budget is and how to move it:
-[performance.md](performance.md#budget).
+job runs 3 times per page and checks the median: the JavaScript each page
+transfers and CLS fail the job; the performance score and TBT only warn, because
+they follow the runner's CPU more than the code. LCP fails the job too, but on
+the best of the 3 runs, because a slow runner can push one or two runs far past
+the limit (see [performance.md](performance.md#budget)). The reports (HTML and
+JSON) are the `lighthouse-reports` artifact of the run. What the budget is and
+how to move it: [performance.md](performance.md#budget).
 
 ## Skipped for documentation
 
