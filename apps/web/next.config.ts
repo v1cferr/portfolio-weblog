@@ -68,6 +68,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // When this build ran, inlined at build time so pages regenerated later (ISR)
+  // keep the same date. The footer colophon shows it (src/lib/build-info.ts).
+  env: { BUILD_TIME: new Date().toISOString() },
   poweredByHeader: false,
   transpilePackages: [
     "@workspace/ui",
