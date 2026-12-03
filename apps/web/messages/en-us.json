@@ -546,7 +546,7 @@
     "decisions": "Decisions",
     "elsewhere": "Elsewhere",
     "nixosCredit": "NixOS logo by NixOS contributors, <license>CC BY 4.0</license> · <source>nixos.org/branding</source>",
-    "provenance": "Built from <commit>{sha}</commit> with nixpkgs {ref} of {date} (<nixpkgs>{rev}</nixpkgs>)",
+    "provenance": "Built <time>{built}</time> from <commit>{sha}</commit> with nixpkgs {ref} of {date} (<nixpkgs>{rev}</nixpkgs>)",
     "now": "Now",
     "next": "Next",
     "howBuilt": "How this site is built",

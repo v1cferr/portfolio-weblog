@@ -91,15 +91,17 @@ export async function SiteFooter() {
       {/* The colophon: where this build came from, the credit the NixOS logo's licence asks for, and the takedown note. */}
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pb-8 text-xs text-muted-foreground sm:flex-row sm:items-start sm:justify-between sm:px-6">
         <div className="space-y-1.5 border-t border-dashed pt-5 sm:flex-1">
-          {build.commit !== undefined && build.nixpkgs !== undefined && (
+          {build.built !== undefined && build.commit !== undefined && build.nixpkgs !== undefined && (
             <p className="flex items-center gap-2 font-mono">
               <NixosLogo className="size-3.5 shrink-0" />
               <span>
                 {t.rich("provenance", {
                   sha: build.commit.sha.slice(0, 7),
+                  built: build.built.date,
                   rev: build.nixpkgs.rev.slice(0, 7),
                   ref: build.nixpkgs.ref,
                   date: build.nixpkgs.date,
+                  time: (chunks) => <time dateTime={build.built?.iso}>{chunks}</time>,
                   commit: (chunks) => (
                     <ExternalLink className={inlineLinkClass} href={build.commit?.url}>
                       {chunks}

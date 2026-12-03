@@ -9,12 +9,15 @@ import { findContentRoot } from "@workspace/content";
 import { REPOSITORY_URL } from "./site";
 
 /*
- * Where this build came from, for the footer: the commit (Vercel's
+ * Where this build came from, for the footer: when it ran (BUILD_TIME, set in
+ * next.config.ts), the commit (Vercel's
  * VERCEL_GIT_COMMIT_SHA, else `git rev-parse HEAD`) and the nixpkgs revision
  * pinned in flake.lock, the dev shell the site is built and tested with. Read
  * at build time; anything missing is simply left out.
  */
 export interface BuildInfo {
+  /** The build's UTC date (YYYY-MM-DD) and the full timestamp, for <time dateTime>. */
+  built?: { date: string; iso: string };
   commit?: { sha: string; url: string };
   nixpkgs?: { rev: string; ref: string; date: string; url: string };
 }
@@ -38,6 +41,8 @@ interface FlakeLock {
 export function buildInfo(): BuildInfo {
   if (cached !== undefined) return cached;
   const info: BuildInfo = {};
+  const built = process.env.BUILD_TIME;
+  if (built !== undefined && !Number.isNaN(Date.parse(built))) info.built = { date: built.slice(0, 10), iso: built };
   const sha = commitSha();
   if (sha !== undefined && /^[0-9a-f]{40}$/.test(sha)) info.commit = { sha, url: `${REPOSITORY_URL}/commit/${sha}` };
   try {
