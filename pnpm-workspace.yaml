@@ -20,6 +20,9 @@ onlyBuiltDependencies:
 # Security patches pulled ahead of the packages that depend on them. Remove an
 # entry once `pnpm why <name>` shows the parent requiring the fixed version.
 overrides:
+  # Command injection when spawning batch files on Windows (GHSA-ghv9-86vm-4v8m),
+  # fixed in 7.1.0. It arrives through eslint (^7.0.6, which allows the fix).
+  cross-spawn: ^7.1.2
   # Quadratic zone-identifier matching, fixed in 10.7.4. It arrives through
   # shadcn → MCP SDK → express-rate-limit (^10.2.0, which allows the fix);
   # the override keeps the lockfile from resolving a vulnerable 10.x again.
