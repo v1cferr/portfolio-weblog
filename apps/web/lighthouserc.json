@@ -31,7 +31,7 @@
               "error",
               {
                 "maxNumericValue": 2500,
-                "aggregationMethod": "median-run"
+                "aggregationMethod": "optimistic"
               }
             ],
             "cumulative-layout-shift": [

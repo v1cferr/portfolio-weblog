@@ -67,8 +67,8 @@ proxy, and guard the result with Lighthouse CI and a budget.
 
 CI's `lighthouse` job ([ci.md](ci.md)) runs Lighthouse CI on the production
 build: mobile preset with simulated throttling, 3 runs per page, the median
-checked against `apps/web/lighthouserc.json`. Locally, with a Chromium
-(`nix develop` provides one):
+checked against `apps/web/lighthouserc.json` (the best run for LCP, below).
+Locally, with a Chromium (`nix develop` provides one):
 
 ```sh
 pnpm build
@@ -92,6 +92,15 @@ conscious edit of the file, in the same pull request, with the reason.
 
 TBT and the score follow the runner's CPU more than the code, so they warn
 instead of failing.
+
+LCP is checked on the best of the 3 runs (`optimistic`), not the median. On
+2026-12-03 the median failed at random on GitHub's runners: 3.4 to 4.2 s on one
+page per run, a different page each time, while the same build measured 1.2 to
+1.4 s on every page in CI before and after, and locally even with the CPU
+saturated. The LCP element is a text paragraph painted with the first paint; the
+outliers came on a day the runners were slow (one shard spent 12 minutes
+installing Chromium's libraries). A real regression, such as a heavier page or a
+late image becoming the LCP, slows every run, so the best run still catches it.
 
 ### Hydration on long pages
 
