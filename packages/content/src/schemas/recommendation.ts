@@ -74,19 +74,19 @@ export const Recommendation = z
       .optional(),
   })
   .refine((value) => (value.text[value.language]?.length ?? 0) > 0, {
-    message: "the text must include the original language",
+    error: "the text must include the original language",
     path: ["text"],
   })
   .refine((value) => value.status !== "published" || value.relation !== undefined, {
-    message: "a published recommendation needs a relation",
+    error: "a published recommendation needs a relation",
     path: ["relation"],
   })
   .refine((value) => value.status !== "published" || value.rank !== undefined, {
-    message: "a published recommendation needs a rank",
+    error: "a published recommendation needs a rank",
     path: ["rank"],
   })
   .refine((value) => value.rank === undefined || value.rank > HOME_RECOMMENDATIONS || value.excerpt !== undefined, {
-    message: `the first ${String(HOME_RECOMMENDATIONS)} by rank show on the home page and need an excerpt`,
+    error: `the first ${String(HOME_RECOMMENDATIONS)} by rank show on the home page and need an excerpt`,
     path: ["excerpt"],
   });
 export type Recommendation = z.infer<typeof Recommendation>;

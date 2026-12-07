@@ -25,7 +25,7 @@ export const TattooDate = z
     part: YearPart.optional(),
   })
   .refine((value) => value.part === undefined || /^\d{4}$/.test(value.on), {
-    message: "part (early, mid, late) only goes with a bare year",
+    error: "part (early, mid, late) only goes with a bare year",
     path: ["part"],
   });
 export type TattooDate = z.infer<typeof TattooDate>;
