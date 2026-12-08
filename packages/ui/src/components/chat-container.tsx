@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "cn";
-import type * as React from "react";
 import { StickToBottom, type StickToBottomContext, type StickToBottomProps } from "use-stick-to-bottom";
 
 /*

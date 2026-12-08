@@ -25,11 +25,11 @@
   },
   "devDependencies": {
     "knip": "^6.49.0",
-    "lint-staged": "^17.6.1",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
     "simple-git-hooks": "^2.14.0",
-    "turbo": "2.11.11",
-    "vercel": "66.2.0"
+    "turbo": "2.11.13",
+    "vercel": "66.6.0"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs,json,md,mdx,yml,yaml,css}": "prettier --write"
