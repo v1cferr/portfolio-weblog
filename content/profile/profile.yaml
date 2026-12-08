@@ -11,6 +11,10 @@ location: São Carlos, SP, Brazil
 # As the owner states them on their LinkedIn profile ("He/Him"), read 2026-11-26.
 pronouns: { en-us: he/him, pt-br: ele/dele }
 photo: /images/profile.jpg
+# A placeholder the owner asked for on 2026-12-08 while the real CV is rewritten in
+# LaTeX (private source). Built from apps/web/assets/cv/placeholder.tex; the final PDF
+# replaces the file at the same path.
+cv: /cv/victor-ferreira.pdf
 
 # From the author's LinkedIn profile (PDF export), confirmed on 2026-11-23. English
 # updated on 2026-11-25 to the LinkedIn level "Professional working proficiency".

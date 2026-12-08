@@ -1,0 +1,77 @@
+% Placeholder CV, published at /cv/victor-ferreira.pdf while the real one is being
+% rewritten in LaTeX (private source). It mirrors that CV's header so the swap is a
+% file replacement: same path, no code change. Rebuild with:
+%   nix shell nixpkgs#texliveMedium -c pdflatex -output-directory "$(mktemp -d)" apps/web/assets/cv/placeholder.tex
+% then copy the PDF to apps/web/public/cv/victor-ferreira.pdf.
+\documentclass[10pt, a4paper]{article}
+
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[
+    pdftitle={Victor Ferreira - CV},
+    pdfauthor={Victor Ferreira},
+    pdfcreator={},
+    pdfproducer={},
+    colorlinks=true,
+    urlcolor=black
+]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\cvsection}[1]{\vspace{0.6cm}{\large\bfseries #1}\par\vspace{3pt}\hrule\vspace{4pt}}
+\newcommand{\cvsep}{\hspace{0.6em}\textbar\hspace{0.6em}}
+
+\begin{document}
+
+\begin{center}
+    {\fontsize{25pt}{25pt}\selectfont \textbf{Victor Ferreira}}
+
+    \vspace{7.5pt}
+
+    {\normalsize
+        \href{https://v1cferr.dev}{v1cferr.dev} \cvsep{}
+        \href{https://linkedin.com/in/v1cferr}{linkedin.com/in/v1cferr} \cvsep{}
+        \href{https://github.com/v1cferr}{github.com/v1cferr} \cvsep{}
+        \href{mailto:dev.victorferreira@gmail.com}{dev.victorferreira@gmail.com}
+    }
+\end{center}
+
+\cvsection{Currículo em atualização}
+
+Estou reescrevendo meu currículo em \LaTeX{} e, por enquanto, esta é só uma página
+provisória. A versão nova entra aqui assim que estiver pronta.
+
+Enquanto isso, tudo o que estaria nele já está no meu site, com mais detalhes:
+
+\begin{itemize}
+    \item \href{https://v1cferr.dev/pt-br/career}{\textbf{Carreira}}: cargos, empresas e o que fiz em cada um.
+    \item \href{https://v1cferr.dev/pt-br/education}{\textbf{Formação}}: onde e o que estudei.
+    \item \href{https://v1cferr.dev/pt-br/projects}{\textbf{Projetos}}: o que construí, com código e decisões.
+    \item \href{https://v1cferr.dev/pt-br/about}{\textbf{Sobre mim}}: quem sou e com o que trabalho.
+\end{itemize}
+
+Se precisar do currículo para um processo seletivo, me chame por e-mail ou no LinkedIn
+e a gente conversa.
+
+\cvsection{Resume being updated}
+
+I am rewriting my resume in \LaTeX{}, so for now this is only a placeholder page.
+The new version will replace it as soon as it is ready.
+
+Meanwhile, everything it would hold is already on my site, in more detail:
+
+\begin{itemize}
+    \item \href{https://v1cferr.dev/en-us/career}{\textbf{Career}}: roles, companies and what I did in each.
+    \item \href{https://v1cferr.dev/en-us/education}{\textbf{Education}}: where and what I studied.
+    \item \href{https://v1cferr.dev/en-us/projects}{\textbf{Projects}}: what I built, with code and decisions.
+    \item \href{https://v1cferr.dev/en-us/about}{\textbf{About}}: who I am and what I work with.
+\end{itemize}
+
+If you need my resume for a hiring process, reach me by email or on LinkedIn and I will
+get back to you.
+
+\end{document}
