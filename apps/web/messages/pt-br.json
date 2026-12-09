@@ -588,7 +588,10 @@
     "earlier": "Atualizações anteriores",
     "empty": "Nenhuma atualização publicada ainda.",
     "next": "O que vem a seguir",
-    "items": "Agora"
+    "items": "Agora",
+    "models": "Modelos que uso agora",
+    "modelsInfo": "Atualizado toda semana a partir do meu uso no OpenRouter e revisado à mão antes de ir ao ar. Os locais eu mesmo adiciono.",
+    "modelRuns": "Roda em"
   },
   "Decisions": {
     "title": "Registro de decisões",

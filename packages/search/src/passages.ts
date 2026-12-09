@@ -1,4 +1,4 @@
-import { type ContentRegistry, type Experience, type Locale, localize, localizeList } from "@workspace/content";
+import { type ContentRegistry, type Experience, type Locale, localize, localizeList, type ModelsInUse } from "@workspace/content";
 
 import { buildSearchDocuments, mdxToText } from "./documents";
 import type { SearchEntityType } from "./options";
@@ -191,12 +191,50 @@ export function profileIntro(name: string, handle: string, headline: string, cur
 }
 
 /**
+ * The models in use (/now#models) as one passage: a first-person sentence per
+ * model, with what runs it and why, so the chat can answer "which models do
+ * you use?". Only names, links, runtimes and the owner's words: no usage data.
+ */
+export function modelsPassage(content: ContentRegistry, models: ModelsInUse, locale: Locale): Passage {
+  const lang = language(locale);
+  const id = `page:now-models:${locale}`;
+  const runtime = (tech: string) => content.getTechnology(tech)?.name ?? tech;
+  const sentences = models.items.map((model) => {
+    const runs = model.runs.map(runtime).join(", ");
+    const why = model.why === undefined ? undefined : localize(model.why, locale).value;
+    const head = lang === "pt-br" ? `Uso ${model.name} (roda em ${runs}).` : `I use ${model.name} (runs on ${runs}).`;
+    return why === undefined ? head : `${head} ${why}`;
+  });
+  return {
+    id,
+    docId: id,
+    entityId: "now-models",
+    type: "page",
+    locale,
+    title: lang === "pt-br" ? "Modelos que uso agora" : "Models I'm using now",
+    keywords: lines(
+      models.items.map((model) => model.name),
+      [...new Set(models.items.flatMap((model) => model.runs))].map(runtime)
+    ),
+    text: lines(
+      lang === "pt-br" ? `Atualizado em ${dateInWords(models.updatedAt, lang)}.` : `Updated ${dateInWords(models.updatedAt, lang)}.`,
+      sentences
+    ),
+    url: `/${locale}/now#models`,
+  };
+}
+
+/**
  * Retrieval passages for everything a visitor of `locale` can see: the same
  * public documents as the search index (technologies left out, they have no
  * prose), the About page, and posts split by heading. Takes the public
  * registry, so drafts and private entities cannot get in.
  */
-export function buildRetrievalPassages(content: ContentRegistry, locale: Locale): Passage[] {
+export function buildRetrievalPassages(
+  content: ContentRegistry,
+  locale: Locale,
+  extra: { models?: ModelsInUse | undefined } = {}
+): Passage[] {
   const passages: Passage[] = [];
   const prefix = `/${locale}`;
   const lang = language(locale);
@@ -290,6 +328,8 @@ export function buildRetrievalPassages(content: ContentRegistry, locale: Locale)
       });
     });
   }
+
+  if (extra.models !== undefined) passages.push(modelsPassage(content, extra.models, locale));
 
   return passages;
 }
