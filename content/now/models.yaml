@@ -1,0 +1,24 @@
+# The models I'm using now, shown on /now (#models).
+#
+# Two kinds of items:
+# - source: manual — written by hand and never touched by the bot.
+# - source: openrouter — the weekly GitHub Action (.github/workflows/now-models.yml)
+#   runs `pnpm now:models`, which reads my OpenRouter activity, keeps the manual items
+#   and replaces these with the top models by tokens, then opens a PR for review.
+#   Only model names and links are published: never tokens, spend or keys.
+#   Add a `why` to a bot item by hand when reviewing the PR.
+#
+# `runs` are technology ids from content/taxonomies/technologies.yaml. Bump `updatedAt`
+# when the list changes; the sync does it for its own changes.
+#
+# Qwen4-35B-A3B: the owner stated on 2026-12-09 that they use it a lot and run it with
+# vLLM; the specs in `why` come from the model card.
+updatedAt: 2026-12-09
+items:
+  - name: Qwen4-35B-A3B
+    url: https://huggingface.co/Qwen/Qwen4-35B-A3B
+    runs: [vllm]
+    source: manual
+    why:
+      en-us: Cheap MoE (3B active parameters) with vision and a 1M-token context; my local default.
+      pt-br: MoE barato (3B parâmetros ativos), com visão e contexto de 1M tokens; meu padrão local.
