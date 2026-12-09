@@ -136,23 +136,63 @@ export function homeJsonLd(locale: Locale) {
 }
 
 /**
- * A page about the person that changes over time (/now, /next): its
- * dateModified is the date the page shows, so machines and readers agree.
+ * A page of the site about the person: part of the WebSite node and about the
+ * Person node, so every section joins the same graph as the home page. A list
+ * section (career, projects, weblog…) is a CollectionPage.
  */
-export function datedPageJsonLd(
+export function webPageJsonLd(
   locale: Locale,
-  { path, name, description, dateModified }: { path: string; name: string; description: string; dateModified: string }
+  {
+    type = "WebPage",
+    path,
+    name,
+    description,
+    dateModified,
+  }: { type?: "WebPage" | "CollectionPage"; path: string; name: string; description: string; dateModified?: string }
 ) {
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": type,
     url: absoluteUrl(`/${locale}${path}`),
     name,
     description,
     inLanguage: languageTag(locale),
-    dateModified,
+    ...(dateModified !== undefined && { dateModified }),
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": PERSON_ID },
+  };
+}
+
+/**
+ * A page about the person that changes over time (/now, /next): its
+ * dateModified is the date the page shows, so machines and readers agree.
+ */
+export function datedPageJsonLd(locale: Locale, page: { path: string; name: string; description: string; dateModified: string }) {
+  return webPageJsonLd(locale, page);
+}
+
+/** One step of a breadcrumb trail: its visible label and its path without the locale. */
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+/**
+ * The breadcrumb trail a detail page shows, as schema.org BreadcrumbList, so
+ * Google can show "v1cferr.dev › Projects › …" instead of the bare URL. The
+ * trail starts at the home page; the labels are the ones the page renders.
+ */
+export function breadcrumbJsonLd(locale: Locale, crumbs: Crumb[]) {
+  const home = getContent().getProfile().name;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: home, path: "" }, ...crumbs].map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: absoluteUrl(`/${locale}${crumb.path}`),
+    })),
   };
 }
 

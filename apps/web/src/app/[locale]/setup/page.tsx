@@ -25,6 +25,7 @@ import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph } from "@/lib/metadata";
 import { setupToMarkdown } from "@/lib/setup-markdown";
 import { ExternalLink } from "@/components/external-link";
+import { SectionJsonLd } from "@/components/json-ld";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -63,6 +64,7 @@ export default async function SetupPage() {
 
   return (
     <PageTransition>
+      <SectionJsonLd namespace="Setup" path="/setup" type="WebPage" />
       <PageHeader source={{ path: "profile/setup.yaml" }} icon={MonitorIcon} title={t("title")} description={t("description")}>
         <div className="flex flex-wrap items-center gap-4">
           <p className="font-mono text-xs text-muted-foreground">{t("updated", { date: formatPartialDate(setup.updatedAt, locale) })}</p>

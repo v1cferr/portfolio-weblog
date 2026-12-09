@@ -24,6 +24,8 @@ import { repositoryFileUrl, rewriteDecisionLinks } from "@/lib/decision-links";
 import { getDecision, getDecisions } from "@/lib/decisions";
 import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph, siteOpenGraphImages } from "@/lib/metadata";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 /** The records are written in English only. */
 const RECORD_LOCALE = "en-us";
@@ -70,6 +72,12 @@ export default async function DecisionPage({ params }: PageProps<"/[locale]/deci
 
   return (
     <PageTransition as="article">
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: t("title"), path: "/decisions" },
+          { name: decision.title, path: `/decisions/${decision.number}` },
+        ])}
+      />
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
           <BreadcrumbItem>

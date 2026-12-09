@@ -581,4 +581,21 @@ test.describe("structured data", () => {
     expect(about?.["@type"]).toBe("ProfilePage");
     expect((about?.mainEntity as Record<string, unknown>)["@id"]).toBe("https://v1cferr.dev/#person");
   });
+
+  test("a section page is a CollectionPage of the site, about the person", async ({ page }) => {
+    const [section] = await graph(page, "/pt-br/projects");
+    expect(section?.["@type"]).toBe("CollectionPage");
+    expect((section?.isPartOf as Record<string, unknown>)["@id"]).toBe("https://v1cferr.dev/#website");
+    expect((section?.about as Record<string, unknown>)["@id"]).toBe("https://v1cferr.dev/#person");
+  });
+
+  test("a detail page carries its breadcrumb trail, from the home page", async ({ page }) => {
+    await page.goto("/en-us/decisions");
+    const href = await page.locator("main a[href*='/decisions/']").first().getAttribute("href");
+    const trail = (await graph(page, href ?? "")).find((block) => block["@type"] === "BreadcrumbList");
+    const items = (trail?.itemListElement ?? []) as Record<string, unknown>[];
+    expect(items.map((item) => item.position)).toEqual([1, 2, 3]);
+    expect(items[0]?.item).toBe("https://v1cferr.dev/en-us");
+    expect(items[1]?.item).toBe("https://v1cferr.dev/en-us/decisions");
+  });
 });
