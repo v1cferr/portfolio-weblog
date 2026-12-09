@@ -78,12 +78,32 @@ this site no longer uses.
 
 ## Owner checklist (needs the owner's accounts)
 
-| Step                                          | Why                                                                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------ |
-| Verify `v1cferr.dev` in Google Search Console | Domain property via a DNS TXT record (Cloudflare); then submit `sitemap.xml`   |
-| Request indexing of the home and About pages  | Speeds up the first crawl after the structured data change                     |
-| Import the property into Bing Webmaster Tools | Bing (and the assistants built on it) from the same verification               |
-| Link back to the site from every profile      | GitHub, LinkedIn and X: a "website" field pointing here makes `sameAs` two-way |
-| Decide `ai-input` in Cloudflare               | `yes` explicitly allows AI answers to cite the site; training can stay `no`    |
+| Step                                          | Why                                                                          |
+| --------------------------------------------- | ---------------------------------------------------------------------------- |
+| Verify `v1cferr.dev` in Google Search Console | Domain property via a DNS TXT record (Cloudflare); then submit `sitemap.xml` |
+| Request indexing of the home and About pages  | Speeds up the first crawl after the structured data change                   |
+| Import the property into Bing Webmaster Tools | Bing (and the assistants built on it) from the same verification             |
+| Link back to the site from every profile      | Every profile in `sameAs`; see [entity-presence.md](entity-presence.md)      |
+| Decide `ai-input` in Cloudflare               | `yes` explicitly allows AI answers to cite the site; training can stay `no`  |
 
 Search results change only after a recrawl, which takes days to weeks.
+
+## Monitoring
+
+The structured data only helps once Google recrawls the pages. After a deploy
+that changes it, and then once a month:
+
+1. **URL Inspection** (Search Console) on `/pt-br`, `/pt-br/about` and a section
+   page: "Test live URL", check that the Person, ProfilePage, CollectionPage and
+   BreadcrumbList items are detected, then "Request indexing".
+2. **Sitemaps**: resubmit `sitemap.xml` after a change to its shape (since
+   2026-12-09 every locale is its own `<loc>`) and check the discovered count.
+3. **Performance → Search results**, filtered by queries containing `v1cferr`
+   and `victor ferreira`: impressions, average position and which pages answer.
+   Position 1 for "v1cferr" is the precondition for sitelinks.
+4. **Enhancements**: Breadcrumbs should list the detail pages with no errors.
+5. **The results page itself**, in a private window with Google in Portuguese,
+   for "v1cferr", "Victor Ferreira v1cferr" and "v1cferr.dev": sitelinks under
+   the site, a panel on the right (claim it if it shows "Claim this knowledge
+   panel"), and what the AI Overview says. Note anything wrong it states and
+   which source it cites; fixing that source is the lever.
