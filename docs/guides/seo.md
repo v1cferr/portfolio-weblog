@@ -13,7 +13,7 @@ Goal: a search for the owner's name ("Victor Ferreira") or nickname ("v1cferr",
 | Posts              | `BlogPosting` JSON-LD                                                                                              | `author` points at the Person's `@id`                                                                                                |
 | Home title         | `app/[locale]/page.tsx`                                                                                            | "Victor Ferreira (v1cferr, V1C)"; other pages use "Page · Victor Ferreira"                                                           |
 | Languages          | `hreflang` alternates in the head and in `sitemap.xml`                                                             | en-us, pt-br, zh-cn                                                                                                                  |
-| Sitemap and robots | `app/sitemap.ts`, `app/robots.ts`                                                                                  | Previews are `Disallow: /`; production allows everything but `/api/`                                                                 |
+| Sitemap and robots | `app/sitemap.ts`, `app/robots.txt/route.ts`                                                                        | Previews are `Disallow: /`; production allows everything but `/api/`                                                                 |
 | Share cards        | `opengraph-image.tsx` in the home, each section and each detail segment (`lib/og-image.tsx`, `lib/og-section.tsx`) | 1200×630 PNG at `<page>/opengraph-image/card`, with a localized `og:image:alt`; the X card reuses both. Tag pages show the site card |
 
 Google's guidance for AI Overviews and AI Mode (May 2026) asks for nothing
@@ -36,11 +36,15 @@ prepended these rules as its managed robots.txt; the proxy is off since then
 - Every crawler may index the site, except `/api/`.
 - `Content-Signal: search=yes, ai-train=no, use=reference`. `ai-input` (content
   used to ground AI answers) is not set, so it is neither granted nor refused.
-- The AI training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot and the
-  rest of `AI_TRAINING_CRAWLERS`) are refused. Googlebot, Bingbot and the AI
-  search crawlers (OAI-SearchBot, PerplexityBot) stay allowed. Blocking
-  Google-Extended does not remove the site from Google's AI Overviews, which use
-  Googlebot.
+- The AI training crawlers (GPTBot, ClaudeBot, CCBot and the rest of
+  `AI_TRAINING_CRAWLERS`) are refused. Googlebot, Bingbot and the AI search
+  crawlers (OAI-SearchBot, PerplexityBot) stay allowed.
+- Google-Extended is allowed
+  ([ADR 0022](../decisions/0022-allow-google-extended.md)). It does not change
+  Search or AI Overviews, which use Googlebot either way, but it is the switch
+  for Gemini Apps and Vertex AI grounding their answers in the site. The price
+  is that Google may also train Gemini on it; the global `ai-train=no` signal
+  still stands for everyone else.
 - Preview deployments answer `Disallow: /` for everyone.
 
 A crawler to add or remove goes in `AI_TRAINING_CRAWLERS`; the unit test

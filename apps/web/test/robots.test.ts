@@ -45,6 +45,10 @@ describe("robots.txt", () => {
       expect(rules.has(agent)).toBe(false);
   });
 
+  it("lets Google-Extended in, so Gemini can ground answers in the site (ADR 0022)", () => {
+    expect(groups(production).has("Google-Extended")).toBe(false);
+  });
+
   it("points to the sitemap", () => {
     expect(production.trimEnd().endsWith(`Sitemap: ${SITEMAP}`)).toBe(true);
   });

@@ -32,3 +32,4 @@ from these files as they are. A new record needs a plain-language summary in
 | [0019](0019-review-on-preview.md)                        | Content in review shows on preview deployments              | Proposed                        |
 | [0020](0020-turborepo-remote-cache.md)                   | Turborepo with a remote cache runs only what changed        | Accepted                        |
 | [0021](0021-stay-on-nextjs-with-a-performance-budget.md) | Stay on Next.js, with a performance budget                  | Accepted                        |
+| [0022](0022-allow-google-extended.md)                    | Allow Google-Extended, so Gemini can cite the site          | Accepted                        |

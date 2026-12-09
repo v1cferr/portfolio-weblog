@@ -7,9 +7,14 @@
  * - Content signals (contentsignals.org): search yes, AI training no, and AI
  *   answers may use it as a reference. `ai-input` is left unset on purpose.
  * - Crawlers that only collect training data are refused outright.
+ * - Google-Extended is allowed on purpose (ADR 0022): it also decides whether
+ *   Gemini may ground answers in the site, which outweighs refusing Google's training.
  */
 
-/** User agents that crawl to train models, as Cloudflare's managed list had them on 2026-11-28. */
+/**
+ * User agents that crawl to train models, as Cloudflare's managed list had them
+ * on 2026-11-28, minus Google-Extended (allowed since ADR 0022).
+ */
 export const AI_TRAINING_CRAWLERS = [
   "Amazonbot",
   "Applebot-Extended",
@@ -17,7 +22,6 @@ export const AI_TRAINING_CRAWLERS = [
   "CCBot",
   "ClaudeBot",
   "Diffbot",
-  "Google-Extended",
   "GPTBot",
   "omgili",
   "anthropic-ai",
