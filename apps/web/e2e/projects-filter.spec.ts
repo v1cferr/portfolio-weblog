@@ -111,8 +111,8 @@ test.describe("projects tabs", () => {
  * line, an optional proof line and the stack as icons. One link per card.
  */
 test.describe("project cards", () => {
-  const card = (page: Page, title: string) =>
-    panel(page, /^Featured/)
+  const card = (page: Page, title: string, from: RegExp = /^Featured/) =>
+    panel(page, from)
       .getByTestId("project-card")
       .filter({ has: page.getByRole("link", { name: title, exact: true }) });
 
@@ -140,9 +140,10 @@ test.describe("project cards", () => {
 
   test("the stack is icons with names, each with a tooltip", async ({ page, isMobile }) => {
     test.skip(isMobile, "tooltips open on hover");
-    await page.goto("/en-us/projects");
+    // imobos is archived and off the Featured tab, so it is read from All.
+    await page.goto("/en-us/projects?view=all");
     await page.waitForLoadState("networkidle");
-    const stack = card(page, "imobos").getByRole("list", { name: "Technologies" });
+    const stack = card(page, "imobos", /^All/).getByRole("list", { name: "Technologies" });
     const icon = stack.getByTestId("project-tech").first();
     const name = await icon.getAttribute("aria-label");
     expect(name).toBeTruthy();
@@ -168,8 +169,8 @@ test.describe("project cards", () => {
   });
 
   test("the whole card is one link to the project", async ({ page }) => {
-    await page.goto("/en-us/projects", { waitUntil: "networkidle" });
-    const imobos = card(page, "imobos");
+    await page.goto("/en-us/projects?view=all", { waitUntil: "networkidle" });
+    const imobos = card(page, "imobos", /^All/);
     await expect(imobos.getByRole("link")).toHaveCount(1);
     // A click on the text lands on the title's link, stretched over the card: `force` clicks the
     // point (once scrolled and stable) without asking the text itself to receive it.
