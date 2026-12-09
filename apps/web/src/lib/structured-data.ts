@@ -108,7 +108,7 @@ export function personJsonLd(locale: Locale) {
     ...(profile.location !== undefined && { homeLocation: { "@type": "Place", name: profile.location } }),
     ...(knowsAbout.length > 0 && { knowsAbout }),
     ...(hasCredential.length > 0 && { hasCredential }),
-    sameAs: profile.links.filter((link) => link.kind === "profile").map((link) => link.url),
+    sameAs: [...profile.links, ...profile.identities].filter((link) => link.kind === "profile").map((link) => link.url),
   };
 }
 
