@@ -36,18 +36,25 @@ headline:
   en-us: AI Systems Analyst
 
 # Grouped and given the accent color on 2026-12-09, when the owner found the single muted
-# line too easy to miss and added what they use every day: agentic dev environments
-# (spelled out, since "ADE" also means "application development environment"),
-# decision models, generative UI and intelligent UI.
+# line too easy to miss. The same day they listed what else they do every day, checked
+# against the vocabulary of current Google and Anthropic AI job descriptions: multi-agent
+# systems and AI coworkers (agent bots such as OpenBot), secure enterprise agents for
+# organizations, evals and guardrails, context engineering, and the A2A protocol next to
+# MCP. "Agentic dev environments" is spelled out, since "ADE" also means "application
+# development environment". Capped near 15 chips: Intelligent UI folds into Generative UI
+# and observability stays under LLMOps. Also on 2026-12-09, the owner traded "Decision
+# models" and "Local LLMs" for "Model routing" and "Local + API LLMs", since they use
+# hosted models through gateways such as OpenRouter every day; classifying and routing
+# before generating stays in the summary.
 specialties:
   - label: { en-us: Build, pt-br: Construo }
-    items: [Agents, MCP, Generative UI, Intelligent UI]
+    items: [Multi-agent systems, Enterprise AI agents, Generative UI, MCP · A2A]
   - label: { en-us: Ship, pt-br: Entrego }
-    items: [AI Engineering, LLMOps, Structured outputs]
+    items: [AI Engineering, LLMOps, Evals, Guardrails, Structured outputs]
   - label: { en-us: Ground, pt-br: Fundamento }
-    items: [RAG/GraphRAG, Decision models, Local LLMs]
+    items: [RAG/GraphRAG, Context engineering, Model routing, Local + API LLMs]
   - label: { en-us: Daily, pt-br: Dia a dia }
-    items: [Agentic dev environments]
+    items: [Agentic dev environments, AI coworkers]
 
 stack:
   - { label: Python/FastAPI, technologies: [python, fastapi] }
