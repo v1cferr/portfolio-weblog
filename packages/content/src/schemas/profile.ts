@@ -34,6 +34,12 @@ export const Profile = z.strictObject({
   photo: z.string().startsWith("/").optional(),
   links: z.array(Link).default([]),
   /**
+   * More public profiles that confirm who the owner is (academic, credential and
+   * other networks). They are listed on the About page and in the Person's
+   * `sameAs`, but stay out of the compact icon rows on the home hero and footer.
+   */
+  identities: z.array(Link).default([]),
+  /**
    * Whether the owner is open to new work. The home hero shows a badge only when
    * `open` is true; the owner sets it, never a default.
    */

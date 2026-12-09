@@ -36,6 +36,7 @@ const UI_ICONS = ["si:spotify"];
 for (const icon of UI_ICONS) refs.add(icon);
 const links = [
   ...(content.profile?.value.links ?? []),
+  ...(content.profile?.value.identities ?? []),
   ...content.experiences.flatMap(({ value }) => value.evidence),
   ...content.projects.flatMap(({ value }) => value.links),
   ...content.education.flatMap(({ value }) => value.evidence),

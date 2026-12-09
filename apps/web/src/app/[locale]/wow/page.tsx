@@ -20,6 +20,7 @@ import { formatPartialDate } from "@/lib/dates";
 import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph } from "@/lib/metadata";
 import { getAddonList, getWow, sortCharacters } from "@/lib/wow";
+import { SectionJsonLd } from "@/components/json-ld";
 
 // Characters and the add-on list refresh once a day (ADR 0015).
 export const revalidate = 86400;
@@ -185,6 +186,7 @@ export default async function WowPage() {
 
   return (
     <PageTransition>
+      <SectionJsonLd namespace="Wow" path="/wow" type="WebPage" />
       <PageHeader source={{ path: SOURCE }} icon={Gamepad2Icon} title={t("title")} description={t("description")} />
 
       <div className="space-y-14">

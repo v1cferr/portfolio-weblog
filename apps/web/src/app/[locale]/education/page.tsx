@@ -22,6 +22,7 @@ import { newestFirst } from "@/lib/dates";
 import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph } from "@/lib/metadata";
 import { ExternalLink } from "@/components/external-link";
+import { SectionJsonLd } from "@/components/json-ld";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -175,6 +176,7 @@ export default async function EducationPage() {
 
   return (
     <PageTransition>
+      <SectionJsonLd namespace="Education" path="/education" />
       <PageHeader source={{ path: "education" }} icon={GraduationCapIcon} title={t("title")} description={t("description")} />
 
       {education.length === 0 && certifications.length === 0 && <p className="text-muted-foreground">{t("empty")}</p>}

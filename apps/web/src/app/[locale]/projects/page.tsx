@@ -14,6 +14,7 @@ import { getRepoIndex } from "@/lib/github";
 import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph } from "@/lib/metadata";
 import { ExternalLink } from "@/components/external-link";
+import { SectionJsonLd } from "@/components/json-ld";
 
 const UNCURATED_VISIBLE = 8;
 
@@ -63,6 +64,7 @@ export default async function ProjectsPage() {
 
   return (
     <PageTransition>
+      <SectionJsonLd namespace="Projects" path="/projects" />
       <PageHeader
         source={{ path: "projects" }}
         icon={FolderGit2Icon}

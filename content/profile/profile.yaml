@@ -158,6 +158,24 @@ links:
   - { label: Frontend Mentor, url: "https://www.frontendmentor.io/profile/v1cferr", kind: profile, icon: "si:frontendmentor" }
   - { label: Monkeytype, url: "https://monkeytype.com/profile/v1cferr", kind: profile, icon: "si:monkeytype" }
 
+# More profiles that confirm who I am, given by the owner on 2026-12-09: on the About page and
+# in sameAs, not in the icon rows (docs/guides/entity-presence.md). Lattes has no official mark
+# in Simple Icons or Devicon, so it uses the generic icon like Microsoft Learn.
+identities:
+  - { label: YouTube, url: "https://www.youtube.com/@v1cferr", kind: profile, icon: "si:youtube" }
+  - { label: ORCID, url: "https://orcid.org/0009-0000-4178-1964", kind: profile, icon: "si:orcid" }
+  - { label: Currículo Lattes, url: "https://lattes.cnpq.br/6829118725080357", kind: profile, icon: "lucide:graduation-cap" }
+  - { label: Credly, url: "https://www.credly.com/users/v1cferr", kind: profile, icon: "si:credly" }
+  # Checked on 2026-12-09 (the owner uses @v1cferr everywhere): Bluesky's handle is the verified
+  # domain; dev.to and Docker Hub link back to v1cferr.dev; GitLab, Hugging Face and HackerRank
+  # show the same name. Empty or personal accounts are left out until the owner decides.
+  - { label: Bluesky, url: "https://bsky.app/profile/v1cferr.dev", kind: profile, icon: "si:bluesky" }
+  - { label: DEV, url: "https://dev.to/v1cferr", kind: profile, icon: "si:devdotto" }
+  - { label: GitLab, url: "https://gitlab.com/v1cferr", kind: profile, icon: "si:gitlab" }
+  - { label: Hugging Face, url: "https://huggingface.co/v1cferr", kind: profile, icon: "si:huggingface" }
+  - { label: Docker Hub, url: "https://hub.docker.com/u/v1cferr", kind: profile, icon: "si:docker" }
+  - { label: HackerRank, url: "https://www.hackerrank.com/profile/v1cferr", kind: profile, icon: "si:hackerrank" }
+
 # Personal facts for the end of the About page. `href` points at the exact element when
 # there is one (`/setup#<item id>`, see docs/guides/deep-links.md). The tattoo's meaning is the owner's
 # own description (2026-11-23); the photo was cropped out of their screenshot,
