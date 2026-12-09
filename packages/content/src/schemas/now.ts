@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { EditorialStatus, LocalizedList, LocalizedText, Visibility } from "./common";
+import { EditorialStatus, Id, LocalizedList, LocalizedText, Visibility } from "./common";
 
 /** A full calendar day, YYYY-MM-DD: a "now" update is written on a known day. */
 export const Day = z
@@ -46,3 +46,32 @@ export const NextPlans = z.strictObject({
   items: Items,
 });
 export type NextPlans = z.infer<typeof NextPlans>;
+
+/** Where a model in use came from: written by hand, or added by the weekly OpenRouter sync. */
+export const ModelSource = z.enum(["manual", "openrouter"]);
+export type ModelSource = z.infer<typeof ModelSource>;
+
+/** One model the owner is using now. */
+export const ModelInUse = z.strictObject({
+  name: z.string().min(1),
+  /** The model card or its page on the provider. */
+  url: z.url({ protocol: /^https$/ }),
+  /** Technology ids of what runs it (vllm, ollama, openrouter...). */
+  runs: z.array(Id).min(1),
+  why: LocalizedText.optional(),
+  source: ModelSource.default("manual"),
+});
+export type ModelInUse = z.infer<typeof ModelInUse>;
+
+/**
+ * The models the owner is using now (content/now/models.yaml). Manual items
+ * are kept as written; the "openrouter" ones are replaced by the weekly sync
+ * (apps/web/scripts/sync-models.ts).
+ */
+export const ModelsInUse = z.strictObject({
+  updatedAt: Day,
+  status: EditorialStatus.default("published"),
+  visibility: Visibility.default("public"),
+  items: z.array(ModelInUse).min(1),
+});
+export type ModelsInUse = z.infer<typeof ModelsInUse>;
