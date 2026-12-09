@@ -1,0 +1,120 @@
+name: Now models
+
+# Every Monday, refreshes "Models I'm using now" (/now#models) from the owner's
+# OpenRouter usage: `pnpm now:models` rewrites the `source: openrouter` items
+# of content/now/models.yaml, and a change becomes a pull request on the
+# bot/now-models branch for the owner to review (and add a `why` to).
+# docs/guides/now-models.md has the details.
+#
+# Needs the OPENROUTER_MANAGEMENT_KEY secret (`gh secret set
+# OPENROUTER_MANAGEMENT_KEY`); without it the job skips. It also needs
+# "Allow GitHub Actions to create and approve pull requests" in the
+# repository's Actions settings.
+#
+# A pull request opened with GITHUB_TOKEN does not trigger other workflows, so
+# CI does not run on it by itself: close and reopen the pull request to start
+# CI, or swap GH_TOKEN for a fine-grained PAT or a GitHub App token later.
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: now-models
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Refresh the models in use
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the bot/now-models branch
+      pull-requests: write # open or update its pull request
+    steps:
+      - name: Check the secret
+        id: secret
+        env:
+          OPENROUTER_MANAGEMENT_KEY: ${{ secrets.OPENROUTER_MANAGEMENT_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_MANAGEMENT_KEY" ]; then
+            echo "::notice::OPENROUTER_MANAGEMENT_KEY is not set; skipping. Add it with: gh secret set OPENROUTER_MANAGEMENT_KEY"
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.secret.outputs.present == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Version comes from "packageManager" in package.json.
+      - if: steps.secret.outputs.present == 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # No dependency cache: this job can push, and a poisoned cache must not reach it.
+      - if: steps.secret.outputs.present == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - if: steps.secret.outputs.present == 'true'
+        run: pnpm install --frozen-lockfile
+
+      # Prints model names only; never tokens, spend or the key.
+      - name: Refresh models.yaml
+        if: steps.secret.outputs.present == 'true'
+        env:
+          OPENROUTER_MANAGEMENT_KEY: ${{ secrets.OPENROUTER_MANAGEMENT_KEY }}
+        run: pnpm now:models
+
+      - name: Content integrity
+        if: steps.secret.outputs.present == 'true'
+        run: pnpm content:check
+
+      - name: Open or update the pull request
+        if: steps.secret.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+          BRANCH: bot/now-models
+          TITLE: "chore(now): models in use"
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- content/now/models.yaml; then
+            echo "models.yaml is up to date; nothing to open."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "$BRANCH"
+          git add content/now/models.yaml
+          git commit --message "$TITLE"
+          # persist-credentials is off, so the token is passed for this push only.
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
+
+          body="$RUNNER_TEMP/now-models-body.md"
+          cat > "$body" <<'EOF'
+          Weekly refresh of `content/now/models.yaml` from my OpenRouter usage (the top models by tokens over the last 30 days). Manual items are untouched.
+
+          Before merging:
+
+          - [ ] Drop any model I don't want on /now.
+          - [ ] Add a `why` (en-us and pt-br) to the ones worth explaining.
+
+          CI does not start on a pull request opened by GITHUB_TOKEN: close and reopen it to run CI.
+          EOF
+
+          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            gh pr create --base "$BASE" --head "$BRANCH" --title "$TITLE" --body-file "$body"
+          else
+            gh pr edit "$pr" --title "$TITLE" --body-file "$body"
+            echo "Updated pull request #$pr"
+          fi
