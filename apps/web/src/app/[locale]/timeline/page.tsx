@@ -9,6 +9,7 @@ import { getContent } from "@/lib/content";
 import { getRepoIndex } from "@/lib/github";
 import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph } from "@/lib/metadata";
+import { SectionJsonLd } from "@/components/json-ld";
 
 // Projects without a start date fall back to their repository's creation
 // date, which comes from GitHub and is refreshed daily.
@@ -33,6 +34,7 @@ export default async function TimelinePage() {
   });
   return (
     <PageTransition>
+      <SectionJsonLd namespace="Timeline" path="/timeline" />
       <PageHeader
         source={{ path: "", name: "timeline" }}
         icon={GitCommitVerticalIcon}

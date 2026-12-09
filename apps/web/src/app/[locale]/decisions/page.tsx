@@ -13,6 +13,7 @@ import { decisionPath } from "@/lib/decision-links";
 import { getDecisions } from "@/lib/decisions";
 import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph, siteOpenGraphImages } from "@/lib/metadata";
+import { SectionJsonLd } from "@/components/json-ld";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -33,6 +34,7 @@ export default async function DecisionsPage() {
 
   return (
     <PageTransition>
+      <SectionJsonLd namespace="Decisions" path="/decisions" />
       <PageHeader
         source={{ path: "../docs/decisions", name: "decisions" }}
         icon={ScrollTextIcon}

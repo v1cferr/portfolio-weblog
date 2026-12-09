@@ -3,7 +3,8 @@ title: imobos
 repository: v1cferr/imobos
 state: archived
 category: personal
-featured: true
+# Out of the featured list on 2026-12-09 at the owner's request: it is archived.
+featured: false
 summary:
   en-us: >-
     Self-hosted operating system for a real estate brokerage: CRM, client management, property

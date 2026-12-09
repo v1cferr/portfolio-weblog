@@ -37,6 +37,8 @@ import { getContent } from "@/lib/content";
 import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph } from "@/lib/metadata";
 import { ExternalLink } from "@/components/external-link";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return getContent()
@@ -107,6 +109,12 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ca
 
   return (
     <PageTransition as="article" className="max-w-3xl">
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: nav("career"), path: "/career" },
+          { name: organization.name, path: `/career/${id}` },
+        ])}
+      />
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
           <BreadcrumbItem>

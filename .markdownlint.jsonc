@@ -1,0 +1,6 @@
+{
+  // Only the table rules: every row opens and closes with a pipe, padded to the header.
+  "default": false,
+  "MD055": { "style": "leading_and_trailing" },
+  "MD060": { "style": "aligned" },
+}

@@ -20,6 +20,8 @@ import { getContent } from "@/lib/content";
 import { formatPartialDate } from "@/lib/dates";
 import { languageTag } from "@/lib/i18n";
 import { pageOpenGraph } from "@/lib/metadata";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 /**
  * Only jobs with a published story get this page; every other /career/<id>/story
@@ -71,6 +73,13 @@ export default async function StoryPage({ params }: PageProps<"/[locale]/career/
 
   return (
     <PageTransition as="article">
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: nav("career"), path: "/career" },
+          { name: organization.name, path: `/career/${id}` },
+          { name: t("story"), path: `/career/${id}/story` },
+        ])}
+      />
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
           <BreadcrumbItem>

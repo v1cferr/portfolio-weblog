@@ -37,6 +37,8 @@ import { getRepoIndex, getRepoLanguages, githubNow } from "@/lib/github";
 import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph } from "@/lib/metadata";
 import { ExternalLink } from "@/components/external-link";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 /** This site's own project: its case study links the "how this site is built" post. */
 const SITE_PROJECT = "portfolio-weblog";
@@ -142,6 +144,12 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
 
   return (
     <PageTransition as="article">
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: nav("projects"), path: "/projects" },
+          { name: project.title, path: `/projects/${project.id}` },
+        ])}
+      />
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
           <BreadcrumbItem>
