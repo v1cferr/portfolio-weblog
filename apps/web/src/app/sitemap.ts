@@ -10,13 +10,18 @@ import { absoluteUrl } from "@/lib/site";
 
 const SECTIONS = ["", "/about", "/career", "/projects", "/timeline", "/education", "/weblog", "/setup", "/wow", "/decisions"];
 
-/** Every public page in every locale. Posts and job stories list only the locales they are written in. */
+/**
+ * Every public page in every locale. Each locale is its own `<loc>` with the
+ * full hreflang set, as Google asks, so the pt-br pages are submitted too (and
+ * IndexNow, which reads the `<loc>`s, sends them). Posts and job stories list
+ * only the locales they are written in.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const content = getContent();
-  const everyLocale = (path: string): MetadataRoute.Sitemap[number] => ({
-    url: absoluteUrl(`/${routing.defaultLocale}${path}`),
-    alternates: { languages: Object.fromEntries(routing.locales.map((locale) => [languageTag(locale), absoluteUrl(`/${locale}${path}`)])) },
-  });
+  const everyLocale = (path: string, extra: Partial<MetadataRoute.Sitemap[number]> = {}): MetadataRoute.Sitemap => {
+    const languages = Object.fromEntries(routing.locales.map((locale) => [languageTag(locale), absoluteUrl(`/${locale}${path}`)]));
+    return routing.locales.map((locale) => ({ url: absoluteUrl(`/${locale}${path}`), ...extra, alternates: { languages } }));
+  };
 
   const pages = [
     ...SECTIONS,
@@ -24,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...content.getExperiences().map((experience) => `/career/${experience.id}`),
     ...content.getProjects().map((project) => `/projects/${project.id}`),
     ...getDecisions().map((decision) => `/decisions/${decision.number}`),
-  ].map(everyLocale);
+  ].flatMap((path) => everyLocale(path));
 
   const posts = content.getPostSlugs().flatMap((slug) => {
     const post = content.getPost(slug, routing.defaultLocale);
@@ -45,8 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = getNow();
   const latest = now.entries[0];
   const dated = [
-    ...(latest !== undefined ? [{ ...everyLocale("/now"), lastModified: latest.date }] : []),
-    ...(now.next !== undefined ? [{ ...everyLocale("/next"), lastModified: now.next.updatedAt }] : []),
+    ...(latest !== undefined ? everyLocale("/now", { lastModified: latest.date }) : []),
+    ...(now.next !== undefined ? everyLocale("/next", { lastModified: now.next.updatedAt }) : []),
   ];
 
   // A job story lists only the locales it is written in, like a post.
