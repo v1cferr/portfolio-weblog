@@ -48,16 +48,16 @@ it, not the pages.
 
 From the analyzer (initial JS on `/[locale]/weblog`, compressed) and the HTML:
 
-| Finding                                                                      | Size        |
-| ---------------------------------------------------------------------------- | ----------- |
-| `next` runtime + React DOM                                                   | ~215K       |
-| `generated/icons.ts`, pulled into the client by `now-playing.tsx` for 1 icon | ~53K        |
-| motion (`motion-dom` + `framer-motion`) in the initial chunks                | ~23K        |
-| lucide-react                                                                 | ~11K        |
-| vaul (`Drawer` of the chat dock, statically imported)                        | ~8K         |
-| next-intl's ICU parser (`@formatjs/*`, `intl-messageformat`)                 | ~9K         |
-| Company logos preloaded on home and about, light **and** dark variants       | 13–15 extra |
-| `/` answers 307 to `/en-us`, one more round trip on a first visit            | —           |
+| Finding                                                                      | Size                                                    |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `next` runtime + React DOM                                                   | ~215K                                                   |
+| `generated/icons.ts`, pulled into the client by `now-playing.tsx` for 1 icon | ~53K                                                    |
+| motion (`motion-dom` + `framer-motion`) in the initial chunks                | ~23K, kept ([why](#why-motion-stays-in-the-first-load)) |
+| lucide-react                                                                 | ~11K                                                    |
+| vaul (`Drawer` of the chat dock, statically imported)                        | ~8K                                                     |
+| next-intl's ICU parser (`@formatjs/*`, `intl-messageformat`)                 | ~9K                                                     |
+| Company logos preloaded on home and about, light **and** dark variants       | 13–15 extra                                             |
+| `/` answers 307 to `/en-us`, one more round trip on a first visit            | —                                                       |
 
 The plan that comes out of this: cut the logo preloads (LCP), defer the widgets
 that are not needed for the first paint (same look), measure the Cloudflare
@@ -157,6 +157,35 @@ that held the parser is gone from every page. Local production build, brotli
 
 The HTML did not change size. The rule that comes with it: a message must be a
 string (see [i18n](i18n.md#interface-strings)).
+
+## Why Motion stays in the first load
+
+Motion costs about 16K brotli on every page (`/en-us/weblog`: 243.1K of initial
+JavaScript with it, 226.9K without it). `LazyMotion` already defers the
+animation features (`components/motion/features.ts`), so the 16K that is left is
+`motion-dom`'s core. It cannot be deferred any further:
+
+- Any import from motion pulls it in, including `m.*` and `LazyMotion`
+  themselves: `m` → `motion/index` → `features/definitions` → `VisualElement`.
+  So every component that animates (the header's nav pill and state buttons, the
+  reveal lists, the rail timeline, the project catalogue) would have to leave
+  the initial bundle.
+- Doing that with lazily loaded islands (a `Suspense` boundary around a
+  component loaded with `import()`) was tried on 2026-12-08 and dropped. The
+  JavaScript went down, but React 19.2's server renderer moves every `Suspense`
+  boundary bigger than about 500 bytes out of place: the static HTML holds an
+  empty slot, the content sits further down in `<div hidden id="S:…">`, and an
+  inline script (`$RC`) swaps it in, with reveals batched every 300 ms. The
+  header's links and buttons showed up after the rest of the page, and not at
+  all without JavaScript. That happens even when the boundary never suspends on
+  the server, and Next has no setting for it.
+- Without `Suspense`, each component would need a static copy with the same
+  markup, swapped for the animated one (a remount) once Motion loads: eight
+  copies to keep in sync, for 16K.
+
+So Motion stays where it is. Revisit if React gains a way to keep a completed
+boundary inline, or if the animations move to CSS (View Transitions for the nav
+pill, transitions for the state icons).
 
 ## After the first pass (2026-11-28)
 
