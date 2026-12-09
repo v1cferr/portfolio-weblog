@@ -45,14 +45,16 @@ headline:
 # and observability stays under LLMOps. Also on 2026-12-09, the owner traded "Decision
 # models" and "Local LLMs" for "Model routing" and "Local + API LLMs", since they use
 # hosted models through gateways such as OpenRouter every day; classifying and routing
-# before generating stays in the summary.
+# before generating stays in the summary. "Local + API LLMs" then became "Self-hosted
+# inference": the owner serves models with Ollama and vLLM on their own RTX 5090
+# workstation and on cloud VPSs, while hosted APIs stay under "Model routing".
 specialties:
   - label: { en-us: Build, pt-br: Construo }
     items: [Multi-agent systems, Enterprise AI agents, Generative UI, MCP · A2A]
   - label: { en-us: Ship, pt-br: Entrego }
     items: [AI Engineering, LLMOps, Evals, Guardrails, Structured outputs]
   - label: { en-us: Ground, pt-br: Fundamento }
-    items: [RAG/GraphRAG, Context engineering, Model routing, Local + API LLMs]
+    items: [RAG/GraphRAG, Context engineering, Model routing, Self-hosted inference]
   - label: { en-us: Daily, pt-br: Dia a dia }
     items: [Agentic dev environments, AI coworkers]
 
