@@ -13,7 +13,8 @@
   [add photos](guides/add-media.md) · [deploy and preview](guides/deploy.md) ·
   [repository settings](guides/repository-settings.md) ·
   [World of Warcraft page](guides/wow.md) · [tattoos page](guides/tattoos.md) ·
-  [deep links](guides/deep-links.md) · [UI state](guides/ui-state.md)
+  [deep links](guides/deep-links.md) · [UI state](guides/ui-state.md) ·
+  [models in use](guides/now-models.md)
 - [Decisions (ADRs)](decisions/README.md)
 - [Migration from v1](migration/README.md) · [inventory](migration/inventory.md)
   · [editorial review](migration/editorial-review.md)
