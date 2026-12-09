@@ -54,25 +54,26 @@ still connect them.
 Each line: full name, the handle, the bio above, the photo, and the website
 field pointing at `https://v1cferr.dev`. State found on 2026-12-09.
 
-| Profile         | In `sameAs` | To do                                                                       |
-| --------------- | ----------- | --------------------------------------------------------------------------- |
-| GitHub          | yes         | Add Bluesky, DEV and YouTube under social accounts (today only LinkedIn)    |
-| LinkedIn        | yes         | Website field `v1cferr.dev`; headline as above                              |
-| X               | yes         | Website field and bio                                                       |
-| YouTube         | yes         | Channel description with the bio; link to the site in the channel links     |
-| ORCID           | yes         | Add `v1cferr.dev` under websites; employment (FAI·UFSCar) and education     |
-| Lattes          | yes         | Add the site as the personal page; keep the summary in sync                 |
-| Credly          | yes         | Full name and the site link in the profile                                  |
-| Bluesky         | yes         | Handle is the verified domain; replace the old bio                          |
-| DEV             | yes         | Bio and location are out of date ("Ribeirão Pires", older headline)         |
-| Docker Hub      | yes         | Already links to the site; display name "Victor Ferreira"                   |
-| GitLab          | yes         | Add the website and the bio                                                 |
-| Hugging Face    | yes         | Add the website, the bio and the GitHub link                                |
-| HackerRank      | yes         | Add the website                                                             |
-| Microsoft Learn | yes         | Display name and the site                                                   |
-| Instagram       | no          | Owner's call: personal account; add it to `identities` only if wanted       |
-| Mastodon        | no          | Empty; either update the bio and add a verified link to the site, or ignore |
-| Threads, Medium | no          | Empty accounts; leave out unless they get used                              |
+| Profile         | In `sameAs` | To do                                                                      |
+| --------------- | ----------- | -------------------------------------------------------------------------- |
+| GitHub          | yes         | Add Bluesky, DEV and YouTube under social accounts (today only LinkedIn)   |
+| LinkedIn        | yes         | Website field `v1cferr.dev`; headline as above                             |
+| X               | yes         | Website field and bio                                                      |
+| YouTube         | yes         | Channel description with the bio; link to the site in the channel links    |
+| ORCID           | yes         | Add `v1cferr.dev` under websites; employment (FAI·UFSCar) and education    |
+| Lattes          | yes         | Add the site as the personal page; keep the summary in sync                |
+| Credly          | yes         | Full name and the site link in the profile                                 |
+| Bluesky         | yes         | Handle is the verified domain; replace the old bio                         |
+| DEV             | yes         | Bio and location are out of date ("Ribeirão Pires", older headline)        |
+| Docker Hub      | yes         | Already links to the site; display name "Victor Ferreira"                  |
+| GitLab          | yes         | Add the website and the bio                                                |
+| Hugging Face    | yes         | Add the website, the bio and the GitHub link                               |
+| HackerRank      | yes         | Add the website                                                            |
+| Microsoft Learn | yes         | Display name and the site                                                  |
+| Instagram       | yes         | Website field `v1cferr.dev` and the bio                                    |
+| Threads         | yes         | Follows Instagram's profile; add the site link                             |
+| Mastodon        | yes         | Bio, and `https://v1cferr.dev` as a profile field (verified by `rel="me"`) |
+| Medium          | no          | Empty account; leave out unless it gets used                               |
 
 A profile goes into the site's `sameAs` by adding it to `identities` (or
 `links`, for the icon rows) in `content/profile/profile.yaml`; only accounts

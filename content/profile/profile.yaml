@@ -168,8 +168,12 @@ identities:
   - { label: Credly, url: "https://www.credly.com/users/v1cferr", kind: profile, icon: "si:credly" }
   # Checked on 2026-12-09 (the owner uses @v1cferr everywhere): Bluesky's handle is the verified
   # domain; dev.to and Docker Hub link back to v1cferr.dev; GitLab, Hugging Face and HackerRank
-  # show the same name. Empty or personal accounts are left out until the owner decides.
+  # show the same name. Medium, Twitch and Chess.com stay out (empty accounts).
   - { label: Bluesky, url: "https://bsky.app/profile/v1cferr.dev", kind: profile, icon: "si:bluesky" }
+  # Social accounts the owner asked to include on 2026-12-09.
+  - { label: Instagram, url: "https://www.instagram.com/v1cferr", kind: profile, icon: "si:instagram" }
+  - { label: Threads, url: "https://www.threads.com/@v1cferr", kind: profile, icon: "si:threads" }
+  - { label: Mastodon, url: "https://mastodon.social/@v1cferr", kind: profile, icon: "si:mastodon" }
   - { label: DEV, url: "https://dev.to/v1cferr", kind: profile, icon: "si:devdotto" }
   - { label: GitLab, url: "https://gitlab.com/v1cferr", kind: profile, icon: "si:gitlab" }
   - { label: Hugging Face, url: "https://huggingface.co/v1cferr", kind: profile, icon: "si:huggingface" }
