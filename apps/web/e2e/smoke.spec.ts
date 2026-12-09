@@ -205,6 +205,7 @@ test.describe("hero identity", () => {
       "Python/FastAPI",
       "TypeScript/React",
       "Nix/NixOS",
+      "Ollama/vLLM/OpenRouter",
     ]);
     await expect(hero).not.toContainText("FAI");
   });

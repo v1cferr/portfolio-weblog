@@ -46,8 +46,8 @@ headline:
 # models" and "Local LLMs" for "Model routing" and "Local + API LLMs", since they use
 # hosted models through gateways such as OpenRouter every day; classifying and routing
 # before generating stays in the summary. "Local + API LLMs" then became "Self-hosted
-# inference": the owner serves models with Ollama and vLLM on their own RTX 5090
-# workstation and on cloud VPSs, while hosted APIs stay under "Model routing".
+# inference": the owner serves models with Ollama and vLLM on GPU machines and cloud
+# VPSs, while hosted APIs stay under "Model routing".
 specialties:
   - label: { en-us: Build, pt-br: Construo }
     items: [Multi-agent systems, Enterprise AI agents, Generative UI, MCP · A2A]
@@ -62,6 +62,9 @@ stack:
   - { label: Python/FastAPI, technologies: [python, fastapi] }
   - { label: TypeScript/React, technologies: [typescript, react] }
   - { label: Nix/NixOS, technologies: [nix, nixos] }
+  # Added on 2026-12-09: the owner runs models daily through Ollama and vLLM, and hosted
+  # ones through OpenRouter.
+  - { label: Ollama/vLLM/OpenRouter, technologies: [ollama, vllm, openrouter] }
 
 summary:
   en-us: >-
