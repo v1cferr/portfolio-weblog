@@ -21,7 +21,7 @@ export function SpecialtyGroups({
     <dl
       id="focus"
       aria-label={label}
-      className="grid scroll-mt-24 grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-1.5 sm:gap-x-4 sm:gap-y-2"
+      className="grid scroll-mt-24 grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-1 sm:gap-x-4 sm:gap-y-2"
     >
       {groups.map((group) => {
         const title = localize(group.label, locale);
@@ -36,7 +36,7 @@ export function SpecialtyGroups({
                   <li key={item}>
                     <Badge
                       variant="outline"
-                      className="h-auto border-brand/40 bg-brand/10 px-2 py-0.5 font-mono text-xs text-foreground sm:px-2.5 sm:py-1 sm:text-sm"
+                      className="h-auto border-brand/40 bg-brand/10 px-1.5 py-px font-mono text-xs text-foreground sm:px-2.5 sm:py-1 sm:text-sm"
                     >
                       {item}
                     </Badge>
