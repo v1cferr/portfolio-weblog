@@ -35,7 +35,19 @@ languages:
 headline:
   en-us: AI Systems Analyst
 
-specialties: [AI Engineering, LLMOps, RAG/GraphRAG, Agents, MCP, Local LLMs, Structured outputs]
+# Grouped and given the accent color on 2026-12-09, when the owner found the single muted
+# line too easy to miss and added what they use every day: agentic dev environments
+# (spelled out, since "ADE" also means "application development environment"),
+# decision models, generative UI and intelligent UI.
+specialties:
+  - label: { en-us: Build, pt-br: Construo }
+    items: [Agents, MCP, Generative UI, Intelligent UI]
+  - label: { en-us: Ship, pt-br: Entrego }
+    items: [AI Engineering, LLMOps, Structured outputs]
+  - label: { en-us: Ground, pt-br: Fundamento }
+    items: [RAG/GraphRAG, Decision models, Local LLMs]
+  - label: { en-us: Daily, pt-br: Dia a dia }
+    items: [Agentic dev environments]
 
 stack:
   - { label: Python/FastAPI, technologies: [python, fastapi] }
