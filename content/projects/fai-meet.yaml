@@ -5,7 +5,8 @@ id: fai-meet
 title: FAI Meet
 state: active
 category: professional
-featured: false
+# Featured on 2026-12-09 at the owner's request.
+featured: true
 summary:
   en-us: >-
     FAI·UFSCar's meeting app: it records a meeting, or takes a recording, and returns the
