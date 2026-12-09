@@ -95,6 +95,21 @@ describe("mergeModels", () => {
     expect(text).not.toMatch(/token|usage|\$/i);
   });
 
+  it("keeps the owner's why on a model still ranked and never re-adds an excluded one", () => {
+    const once = mergeModels(FILE, ranked, "2026-12-14").text;
+    const reviewed = once
+      .replace(
+        "  - name: Claude Sonnet 4.6\n",
+        "  # Reviewed by hand.\n  - name: Claude Sonnet 4.6\n    why: { en-us: My pick for long reviews. }\n"
+      )
+      .replace("items:\n", "exclude: [deepseek/deepseek-v4]\nitems:\n");
+    const { text } = mergeModels(reviewed, ranked, "2026-12-21");
+    expect(text).toContain("# Reviewed by hand.");
+    const data = ModelsInUse.parse(parse(text));
+    expect(data.items.map((item) => item.name)).toEqual(["Qwen4-35B-A3B", "Claude Sonnet 4.6"]);
+    expect(data.items[1]?.why).toEqual({ "en-us": "My pick for long reviews." });
+  });
+
   it("leaves the file and its date alone when nothing changed", () => {
     const once = mergeModels(FILE, ranked, "2026-12-14").text;
     const again = mergeModels(once, ranked, "2026-12-21");

@@ -27,8 +27,9 @@ change the list by hand.
 3. Names them from the public catalog (`GET /api/v1/models`) and links each to
    `https://openrouter.ai/<id>`.
 4. Rewrites the `openrouter` items of `models.yaml`, keeping the manual ones and
-   the comments, and skips a model already listed by hand. `updatedAt` moves to
-   today only when the list changed.
+   the comments, and skips a model already listed by hand or named in `exclude`.
+   A model still in the top five keeps its item as written, `why` and comments
+   included. `updatedAt` moves to today only when the list changed.
 
 Only model names and links are written or printed: never tokens, spend or the
 key. The ranking and the merge are pure functions in
@@ -36,8 +37,12 @@ key. The ranking and the merge are pure functions in
 
 `.github/workflows/now-models.yml` runs it every Monday at 12:00 UTC (and on
 demand). When the file changes, it pushes the `bot/now-models` branch and opens
-or updates the pull request "chore(now): models in use". Review it, drop what
-should not be public and add a `why` before merging.
+or updates the pull request "chore(now): models in use". Review it, add a `why`
+before merging, and move what should not be public to `exclude` (its OpenRouter
+id, e.g. `particle-ai/particle-1`) so the next run does not bring it back.
+
+The ranking counts every request on the account, this site's chat included: its
+free fallback models show up there too.
 
 A pull request opened with `GITHUB_TOKEN` does not start CI: close and reopen it
 to run the checks, or later swap the token for a fine-grained PAT or a GitHub

@@ -52,6 +52,7 @@ describe("buildRetrievalPassages", () => {
         },
         { name: "Hosted Model", url: "https://example.com/hosted", runs: ["unknown-runtime"], source: "openrouter" as const },
       ],
+      exclude: [],
     };
     const withModels = buildRetrievalPassages(registry, "en-us", { models });
     const passage = withModels.find((item) => item.entityId === "now-models");

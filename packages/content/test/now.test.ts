@@ -99,6 +99,7 @@ describe("now log", () => {
       status: "published" as const,
       visibility: "public" as const,
       items: [{ name: "M", url: "https://example.com", runs: ["vllm", "nope"], source: "manual" as const }],
+      exclude: [],
     };
     expect(modelIssues(models, new Set(["vllm"]))).toEqual([
       { file: "now/models.yaml", message: 'items.0.runs: unknown technology "nope" (M)' },

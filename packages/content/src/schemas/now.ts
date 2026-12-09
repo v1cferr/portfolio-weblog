@@ -73,5 +73,7 @@ export const ModelsInUse = z.strictObject({
   status: EditorialStatus.default("published"),
   visibility: Visibility.default("public"),
   items: z.array(ModelInUse).min(1),
+  /** OpenRouter model ids the owner took off the list; the weekly sync never adds them back. */
+  exclude: z.array(z.string().min(1)).default([]),
 });
 export type ModelsInUse = z.infer<typeof ModelsInUse>;

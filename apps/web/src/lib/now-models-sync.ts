@@ -66,8 +66,9 @@ const loose = (text: string) => (text.split("/").at(-1) ?? text).toLowerCase().r
 /**
  * Merges the ranked models into the text of models.yaml: keeps every manual
  * item (comments included), replaces the "openrouter" ones with the ranked
- * list, skips a ranked model the owner already lists by hand, and bumps
- * `updatedAt` to `today` only when the items changed.
+ * list, skips a ranked model the owner already lists by hand or put under
+ * `exclude`, keeps the item as written (its `why` and comments) when a model
+ * is still ranked, and bumps `updatedAt` to `today` only when the items changed.
  */
 export function mergeModels(source: string, ranked: readonly RankedModel[], today: string): { text: string; changed: boolean } {
   const doc = parseDocument(source);
@@ -82,9 +83,28 @@ export function mergeModels(source: string, ranked: readonly RankedModel[], toda
       return [node.get("name"), node.get("url")].filter((value): value is string => typeof value === "string").map(loose);
     })
   );
+  const exclude = doc.get("exclude");
+  const excluded = new Set(
+    isSeq(exclude)
+      ? exclude
+          .toJSON()
+          .filter((value): value is string => typeof value === "string")
+          .map(loose)
+      : []
+  );
+  // The bot's current items, by model, so one still ranked keeps the owner's `why` and comments.
+  const previous = new Map(
+    items.items.flatMap((node) => {
+      if (!isMap(node) || node.get("source") !== "openrouter") return [];
+      const url = node.get("url");
+      return typeof url === "string" ? [[loose(url), node] as const] : [];
+    })
+  );
   const added = ranked
-    .filter((model) => !known.has(loose(model.id)) && !known.has(loose(model.name)))
+    .filter((model) => !known.has(loose(model.id)) && !known.has(loose(model.name)) && !excluded.has(loose(model.id)))
     .map((model) => {
+      const kept = previous.get(loose(model.url));
+      if (kept !== undefined) return kept;
       const node = doc.createNode({ name: model.name, url: model.url, runs: ["openrouter"], source: "openrouter" });
       // `runs: [openrouter]`, like the hand-written items.
       const runs = node.get("runs", true);
