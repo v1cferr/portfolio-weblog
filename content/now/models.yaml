@@ -24,35 +24,36 @@ items:
     why:
       en-us: Cheap MoE (3B active parameters) with vision and a 1M-token context; my local default.
       pt-br: MoE barato (3B parâmetros ativos), com visão e contexto de 1M tokens; meu padrão local.
-  # From the first real sync (2026-12-09). The owner kept four and dropped Particle-1; they
-  # think this usage comes from this site's chat, which falls back to free OpenRouter
-  # models (apps/web/src/lib/ask/engine.ts). The `why` lines are DRAFTED BY CLAUDE from
-  # each model's OpenRouter page, for the owner to review.
+  # From the first real sync (2026-12-09). The owner kept four and dropped Particle-1. Per
+  # API key, checked the same day: ERNIE and Nemotron came through the owner's OpenCode
+  # key; LFM3 and Ling match no current key (likely the OpenRouter chatroom); this site's
+  # chat key had no usage at all. The `why` lines are DRAFTED BY CLAUDE from each model's
+  # OpenRouter page, for the owner to review.
   - name: ERNIE-5.5-Flash-Preview
     url: https://openrouter.ai/baidu/ernie-5.5-flash-preview
     runs: [openrouter]
     source: openrouter
     why:
-      en-us: Baidu's open-weight model with a 1M-token context and structured outputs; one of the free models behind this site's chat.
-      pt-br: Modelo de pesos abertos da Baidu, com contexto de 1M tokens e saídas estruturadas; um dos modelos gratuitos por trás do chat deste site.
+      en-us: Baidu's open-weight model with a 1M-token context and structured outputs; I use it in OpenCode.
+      pt-br: Modelo de pesos abertos da Baidu, com contexto de 1M tokens e saídas estruturadas; uso no OpenCode.
   - name: Nemotron 3.5 Super VL
     url: https://openrouter.ai/nvidia/nemotron-3.5-super-vl
     runs: [openrouter]
     source: openrouter
     why:
-      en-us: NVIDIA's open multimodal MoE (12B active of 120B) that reads text, images, documents and video; a free fallback in this site's chat.
-      pt-br: MoE multimodal aberto da NVIDIA (12B ativos de 120B) que lê texto, imagens, documentos e vídeo; um fallback gratuito no chat deste site.
+      en-us: NVIDIA's open multimodal MoE (12B active of 120B) that reads text, images, documents and video, cheap for its size; I use it in OpenCode.
+      pt-br: MoE multimodal aberto da NVIDIA (12B ativos de 120B) que lê texto, imagens, documentos e vídeo, barato para o tamanho; uso no OpenCode.
   - name: LFM3-1.7B
     url: https://openrouter.ai/liquid/lfm-3-1.7b
     runs: [openrouter]
     source: openrouter
     why:
-      en-us: A tiny 1.7B model tuned for tool calling and structured outputs; cheap and fast, a fallback in this site's chat.
-      pt-br: Um modelo pequeno, de 1.7B, ajustado para tool calling e saídas estruturadas; barato e rápido, um fallback no chat deste site.
+      en-us: A tiny 1.7B model tuned for tool calling and structured outputs; one of the cheapest and fastest on OpenRouter.
+      pt-br: Um modelo pequeno, de 1.7B, ajustado para tool calling e saídas estruturadas; um dos mais baratos e rápidos do OpenRouter.
   - name: Ling 3.2 Flash
     url: https://openrouter.ai/inclusionai/ling-3.2-flash
     runs: [openrouter]
     source: openrouter
     why:
-      en-us: inclusionAI's hybrid-reasoning model with image input and a 1M-token context; one of the free models this site's chat falls back to.
-      pt-br: Modelo de raciocínio híbrido da inclusionAI, com entrada de imagem e contexto de 1M tokens; um dos modelos gratuitos que o chat deste site usa como fallback.
+      en-us: inclusionAI's hybrid-reasoning model with image input and a 1M-token context, cheap for what it handles.
+      pt-br: Modelo de raciocínio híbrido da inclusionAI, com entrada de imagem e contexto de 1M tokens, barato para o que entrega.
