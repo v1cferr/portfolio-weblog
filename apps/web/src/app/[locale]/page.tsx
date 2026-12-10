@@ -117,7 +117,13 @@ export default async function HomePage() {
               </span>
             </h1>
             {/* Role, areas and daily stack only; where the owner works shows in the proof line and the career. */}
-            <SpecialtyGroups groups={profile.specialties} locale={locale} label={t("focus")} />
+            <SpecialtyGroups
+              groups={profile.specialties}
+              notes={profile.specialtyNotes}
+              locale={locale}
+              label={t("focus")}
+              usedIn={t("focusUsedIn")}
+            />
             <StackChips stack={profile.stack} label={t("stack")} />
             <p className="max-w-2xl text-lg text-pretty" lang={summary.locale}>
               {summary.value}
