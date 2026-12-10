@@ -270,7 +270,7 @@ export default async function AboutPage() {
               {t("elsewhere")}
             </h2>
             <ul className="space-y-1.5">
-              {profile.links.map((link) => (
+              {[...profile.links, ...profile.identities].map((link) => (
                 <li key={link.url}>
                   <ExternalLink
                     href={link.url}

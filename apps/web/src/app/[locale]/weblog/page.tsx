@@ -9,6 +9,7 @@ import { PostCard } from "@/features/weblog/post-card";
 import { getContent } from "@/lib/content";
 import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph } from "@/lib/metadata";
+import { SectionJsonLd } from "@/components/json-ld";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -27,6 +28,7 @@ export default async function WeblogPage() {
   const posts = getContent().getPosts(locale);
   return (
     <PageTransition>
+      <SectionJsonLd namespace="Weblog" path="/weblog" />
       <PageHeader source={{ path: "weblog" }} icon={PenLineIcon} title={t("title")} description={t("description")}>
         <a
           href={`/${locale}/weblog/rss.xml`}

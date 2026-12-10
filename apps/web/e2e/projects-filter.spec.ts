@@ -111,6 +111,7 @@ test.describe("projects tabs", () => {
  * line, an optional proof line and the stack as icons. One link per card.
  */
 test.describe("project cards", () => {
+  const HUB = "Personal Hub (v1cferr.dev)";
   const card = (page: Page, title: string) =>
     panel(page, /^Featured/)
       .getByTestId("project-card")
@@ -130,7 +131,7 @@ test.describe("project cards", () => {
 
   test("a screenshot cover loads first in the first row; the hub shows its proof line", async ({ page }) => {
     await page.goto("/en-us/projects");
-    const hub = card(page, "Personal Hub (v1cferr.dev)");
+    const hub = card(page, HUB);
     const cover = hub.getByTestId("project-cover").locator("img");
     await expect(cover).toHaveAttribute("fetchpriority", "high");
     await expect(cover).not.toHaveAttribute("loading", "lazy");
@@ -142,7 +143,8 @@ test.describe("project cards", () => {
     test.skip(isMobile, "tooltips open on hover");
     await page.goto("/en-us/projects");
     await page.waitForLoadState("networkidle");
-    const stack = card(page, "imobos").getByRole("list", { name: "Technologies" });
+    // The hub: still featured, and seven logos, so five show and "+2" names the rest.
+    const stack = card(page, HUB).getByRole("list", { name: "Technologies" });
     const icon = stack.getByTestId("project-tech").first();
     const name = await icon.getAttribute("aria-label");
     expect(name).toBeTruthy();
@@ -169,16 +171,16 @@ test.describe("project cards", () => {
 
   test("the whole card is one link to the project", async ({ page }) => {
     await page.goto("/en-us/projects", { waitUntil: "networkidle" });
-    const imobos = card(page, "imobos");
-    await expect(imobos.getByRole("link")).toHaveCount(1);
+    const hub = card(page, HUB);
+    await expect(hub.getByRole("link")).toHaveCount(1);
     // A click on the text lands on the title's link, stretched over the card: `force` clicks the
     // point (once scrolled and stable) without asking the text itself to receive it.
     // Centred first: at the bottom edge the chat button floats over it on a phone.
-    await imobos.evaluate((element) => {
+    await hub.evaluate((element) => {
       element.scrollIntoView({ block: "center", behavior: "instant" });
     });
-    await imobos.getByTestId("project-hook").click({ force: true });
-    await expect(page).toHaveURL(/\/en-us\/projects\/imobos$/);
+    await hub.getByTestId("project-hook").click({ force: true });
+    await expect(page).toHaveURL(/\/en-us\/projects\/portfolio-weblog$/);
   });
 
   for (const theme of ["light", "dark"] as const) {

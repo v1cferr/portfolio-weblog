@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { NAV_BACK, PageTransition } from "@/components/page-transition";
 import { PartialDate } from "@/components/date-range";
 import { FallbackNotice } from "@/components/fallback-notice";
+import { JsonLd } from "@/components/json-ld";
 import { ReviewNotice } from "@/components/review-notice";
 import { Morph } from "@/components/morph";
 import { RelatedContent } from "@/components/related-content";
@@ -19,9 +20,9 @@ import { localeNames } from "@/i18n/routing";
 import { getContent } from "@/lib/content";
 import { formatPartialDate } from "@/lib/dates";
 import { languageTag } from "@/lib/i18n";
-import { pageOpenGraph, publishDateMeta } from "@/lib/metadata";
+import { OG_IMAGE_ID, pageOpenGraph, publishDateMeta } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
-import { PERSON_ID } from "@/lib/structured-data";
+import { breadcrumbJsonLd, PERSON_ID, WEBSITE_ID } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -72,6 +73,9 @@ export default async function PostPage({ params }: PageProps<"/[locale]/weblog/[
   const showToc = toc.length >= TOC_MIN_HEADINGS;
   const others = post.availableLocales.filter((l) => l !== post.locale);
 
+  // The canonical URL is the post's own language; image is its share card.
+  const url = absoluteUrl(`/${post.locale}/weblog/${slug}`);
+  const author = { "@type": "Person", "@id": PERSON_ID, name: getContent().getProfile().name, url: absoluteUrl(`/${locale}/about`) };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -80,14 +84,23 @@ export default async function PostPage({ params }: PageProps<"/[locale]/weblog/[
     inLanguage: languageTag(post.locale),
     datePublished: fm.publishedAt,
     dateModified: fm.updatedAt ?? fm.publishedAt,
-    url: absoluteUrl(`/${post.locale}/weblog/${slug}`),
-    author: { "@type": "Person", "@id": PERSON_ID, name: getContent().getProfile().name, url: absoluteUrl("/") },
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    image: absoluteUrl(`/${post.locale}/weblog/${slug}/opengraph-image/${OG_IMAGE_ID}`),
+    author,
+    publisher: author,
+    isPartOf: { "@id": WEBSITE_ID },
     keywords: fm.tags.join(", "),
   };
+  const breadcrumb = breadcrumbJsonLd(locale, [
+    { name: nav("weblog"), path: "/weblog" },
+    { name: fm.title, path: `/weblog/${slug}` },
+  ]);
 
   return (
     <PageTransition as="article">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumb} />
       <ReadingProgress targetId="post-text" />
       {/* The text sits on a plain surface, away from the dot grid; on wide screens the contents list takes the gutter. */}
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start lg:gap-10 xl:gap-14">
