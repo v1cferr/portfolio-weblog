@@ -1,6 +1,7 @@
 # Source: the owner, 2026-11-25: FAI Meet, built at FAI·UFSCar, records meetings and
 # returns the transcript, a summary and the minutes. The flow below is read from
-# the screenshot they shared (v0.8.0). Stack and dates: OWNER to confirm.
+# the screenshot they shared (v0.8.0). Stack read from the source on the
+# institution's server on 2026-12-09 (pyproject, services, apps, compose.yaml, .gitlab-ci.yml).
 id: fai-meet
 title: FAI Meet
 state: active
@@ -18,6 +19,12 @@ summary:
 hook:
   en-us: "Record a meeting, or send a recording, and get back the transcript, a summary and the minutes."
   pt-br: "Grave a reunião, ou envie uma gravação, e receba a transcrição, um resumo e a ata."
+# proof counted in the source on 2026-12-09; owner to review
+proof:
+  en-us: "272 tests (167 pytest + 105 Vitest) · 32 ADRs · v0.8.2"
+  pt-br: "272 testes (167 pytest + 105 Vitest) · 32 ADRs · v0.8.2"
+# Stack read from the source on 2026-12-09: API and ASR services, desktop app (Tauri) and site (Astro)
+technologies: [python, fastapi, faster-whisper, ollama, litellm, open-webui, postgresql, tauri, react, astro, docker, gitlab-ci]
 description:
   en-us: >-
     You name the meeting, choose what to receive (audio and transcript, a summary, the minutes),
