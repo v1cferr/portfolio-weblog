@@ -1,0 +1,67 @@
+# Source: read on 2026-12-10 from the platform's private repo and docs on FAI's server
+# (README, architecture notes, service catalog, git history), with the owner's approval to
+# publish architecture and numbers only: no hostnames, IPs, internal systems, use-case names
+# or keys. 601 commits from 2026-06-18 to 2026-12-10, 581 by the owner (~97%); co-admin
+# João Pedro da Silva has 20. 258 commits carry a Claude Code co-author trailer.
+# hook, proof and description drafted by Claude; owner to review.
+id: fai-ai-platform
+title: Plataforma de IA da FAI
+state: active
+category: professional
+featured: false
+startedAt: 2026-06
+summary:
+  en-us: >-
+    The self-hosted AI platform I built and run for FAI·UFSCar: one GPU server, one model
+    gateway, single sign-on, observability and everything declared as code.
+  pt-br: >-
+    A plataforma de IA auto-hospedada que construí e opero na FAI·UFSCar: um servidor com GPU,
+    um gateway de modelos, login único, observabilidade e tudo declarado como código.
+hook:
+  en-us: "One GPU server, one model gateway and every service declared as code, for the foundation's AI apps."
+  pt-br: "Um servidor com GPU, um gateway de modelos e cada serviço declarado como código, para os apps de IA da fundação."
+proof:
+  en-us: "~600 commits, 97% mine · ~30 stacks · 19 model routes"
+  pt-br: "~600 commits, 97% meus · ~30 stacks · 19 rotas de modelo"
+description:
+  en-us: >-
+    About thirty Docker Compose stacks run on one RTX 5090 behind a single reverse proxy and
+    the foundation's Microsoft sign-in. A LiteLLM gateway gives every app the same 19 task
+    routes over about fifteen local models (Ollama, Whisper, a vLLM reranker), with a cloud
+    model as fallback, a RabbitMQ queue for the GPU and MLflow tracing. Ansible with a drift
+    check, GitLab CI and Coolify deploy it; OpenBao keeps the secrets; Prometheus, Grafana and
+    Loki watch it; backups run daily and are restored on a schedule. One service catalog
+    writes the docs and checks every day what is actually running. Built with coding agents
+    (Claude Code) and reviewed by me.
+  pt-br: >-
+    Cerca de trinta stacks Docker Compose rodam numa RTX 5090 atrás de um único proxy reverso e
+    do login Microsoft da fundação. Um gateway LiteLLM dá a todos os apps as mesmas 19 rotas
+    de tarefa sobre uns quinze modelos locais (Ollama, Whisper, um reranker no vLLM), com um
+    modelo na nuvem como reserva, uma fila RabbitMQ para a GPU e rastreamento no MLflow.
+    Ansible com checagem de desvio, GitLab CI e Coolify fazem o deploy; o OpenBao guarda os
+    segredos; Prometheus, Grafana e Loki observam tudo; os backups rodam todo dia e são
+    restaurados em teste. Um catálogo de serviços escreve a documentação e confere todo dia o
+    que está de fato rodando. Feito com agentes de código (Claude Code) e revisado por mim.
+technologies:
+  [
+    litellm,
+    ollama,
+    vllm,
+    faster-whisper,
+    docling,
+    open-webui,
+    mlflow,
+    rabbitmq,
+    docker,
+    caddy,
+    ansible,
+    gitlab-ci,
+    coolify,
+    openbao,
+    prometheus,
+    grafana,
+  ]
+skills: [ai-systems]
+experiences: [fai-ufscar-2026]
+collaborators:
+  - { name: João Pedro da Silva, url: "https://www.linkedin.com/in/jo%C3%A3o-pedro-silva-754613196/" }
