@@ -25,8 +25,11 @@ export function InfoTip({
   className,
   side = "bottom",
   align = "center",
+  trigger,
 }: {
   children: ReactNode;
+  /** What opens the tip instead of the "i", e.g. a chip; `className` then styles it whole. */
+  trigger?: ReactNode;
   /** The button's accessible name; defaults to "More information". */
   label?: string;
   className?: string;
@@ -68,7 +71,8 @@ export function InfoTip({
     >
       <PopoverTrigger
         type="button"
-        aria-label={label ?? t("moreInfo")}
+        // A custom trigger keeps its visible text as its name unless a label is given.
+        aria-label={label ?? (trigger === undefined ? t("moreInfo") : undefined)}
         data-info-tip=""
         onPointerEnter={hoverOpen}
         onPointerLeave={hoverClose}
@@ -82,13 +86,15 @@ export function InfoTip({
           pinned.current = !open;
         }}
         className={cn(
-          "inline-flex size-6 shrink-0 items-center justify-center rounded-full align-middle text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground data-[state=open]:text-foreground",
-          // A 24px target with a larger invisible hit area for touch.
-          "relative after:absolute after:-inset-2 after:content-['']",
+          trigger === undefined && [
+            "inline-flex size-6 shrink-0 items-center justify-center rounded-full align-middle text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground data-[state=open]:text-foreground",
+            // A 24px target with a larger invisible hit area for touch.
+            "relative after:absolute after:-inset-2 after:content-['']",
+          ],
           className
         )}
       >
-        <InfoIcon aria-hidden className="size-4" />
+        {trigger ?? <InfoIcon aria-hidden className="size-4" />}
       </PopoverTrigger>
       <PopoverContent
         side={side}

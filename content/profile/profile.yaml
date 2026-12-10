@@ -58,6 +58,85 @@ specialties:
   - label: { en-us: Daily, pt-br: Dia a dia }
     items: [Agentic dev environments, AI coworkers]
 
+# What each focus chip means, shown when the chip is opened (2026-12-09). The notes are
+# DRAFTED BY CLAUDE as plain definitions, for the owner to review. `refs` point only at
+# content that shows the owner doing it, checked the same day: the FAI role's duties
+# (fai-ufscar-2026); FAI Meet's code and ADRs (LiteLLM routing, a local faster-whisper ASR
+# and Ollama on the GPU, Pydantic schemas, observability, the whole meeting in the model's
+# window); the Caso de Uso 7 eval scripts scored against hand-labelled answers; the
+# obsidian-rag project; the agent CLIs declared in dotfiles; this site's schema-checked
+# chat. A term with no proof here yet has no refs: add them when there is.
+specialtyNotes:
+  Multi-agent systems:
+    note:
+      en-us: Several AI agents, each with its own role and tools, that split a task and hand work to each other.
+      pt-br: Vários agentes de IA, cada um com seu papel e suas ferramentas, que dividem uma tarefa e passam trabalho entre si.
+  Enterprise AI agents:
+    note:
+      en-us: Assistants built for an organization, on its own data, permissions and rules, run in-house and auditable.
+      pt-br: Assistentes feitos para uma organização, sobre os dados, as permissões e as regras dela, rodando internamente e auditáveis.
+  Generative UI:
+    note:
+      en-us: The model answers with interface components it picks and fills, not only with text.
+      pt-br: O modelo responde com componentes de interface que ele escolhe e preenche, não só com texto.
+  MCP · A2A:
+    note:
+      en-us: Open protocols that connect agents to tools and data (MCP) and agents to other agents (A2A).
+      pt-br: Protocolos abertos que ligam agentes a ferramentas e dados (MCP) e agentes a outros agentes (A2A).
+  AI Engineering:
+    note:
+      en-us: "Building products on top of models: prompts, retrieval, tools, evaluation and the code around them."
+      pt-br: "Construir produtos sobre modelos: prompts, recuperação, ferramentas, avaliação e o código em volta."
+    refs: [fai-ufscar-2026]
+  LLMOps:
+    note:
+      en-us: "Running LLM systems in production: model versions, observability, cost, latency and safe rollouts."
+      pt-br: "Operar sistemas com LLM em produção: versões de modelo, observabilidade, custo, latência e entregas seguras."
+    refs: [fai-ufscar-2026, fai-meet]
+  Evals:
+    note:
+      en-us: Tests for model output against a labelled set, scored on every change, so quality is measured instead of guessed.
+      pt-br: Testes da saída do modelo contra um conjunto rotulado, pontuados a cada mudança, para medir a qualidade em vez de chutar.
+    refs: [inscricoes-vs-editais]
+  Guardrails:
+    note:
+      en-us: Checks around a model that stop unsafe input, off-policy output and leaks of private data.
+      pt-br: Verificações em volta do modelo que barram entrada insegura, saída fora da política e vazamento de dados privados.
+  Structured outputs:
+    note:
+      en-us: The model answers in a schema the code validates, instead of free text it has to parse.
+      pt-br: O modelo responde num schema que o código valida, em vez de texto livre para interpretar.
+    refs: [fai-meet, portfolio-weblog]
+  RAG/GraphRAG:
+    note:
+      en-us: Answers grounded in retrieved documents, or in a graph of their entities, with sources you can check.
+      pt-br: Respostas apoiadas em documentos recuperados, ou num grafo das entidades deles, com fontes que dá para conferir.
+    refs: [obsidian-rag]
+  Context engineering:
+    note:
+      en-us: Choosing what goes into the model's window, and in what order, so it has what it needs and nothing more.
+      pt-br: Escolher o que entra na janela do modelo, e em que ordem, para ele ter o que precisa e nada além.
+    refs: [fai-meet]
+  Model routing:
+    note:
+      en-us: Sending each request to the model that fits it, by cost, speed or capability, through one gateway.
+      pt-br: Mandar cada pedido para o modelo que combina com ele, por custo, velocidade ou capacidade, por um único gateway.
+    refs: [fai-meet]
+  Self-hosted inference:
+    note:
+      en-us: Serving models on hardware we control, so the data stays in and the cost stays flat.
+      pt-br: Servir modelos em hardware que a gente controla, para os dados ficarem dentro e o custo ficar fixo.
+    refs: [fai-meet, dotfiles]
+  Agentic dev environments:
+    note:
+      en-us: Workspaces where coding agents take tasks, run in isolation and come back with changes to review.
+      pt-br: Ambientes em que agentes de código pegam tarefas, rodam isolados e voltam com mudanças para revisar.
+    refs: [dotfiles, portfolio-weblog]
+  AI coworkers:
+    note:
+      en-us: Agents that keep a role, memory and workspace, and work alongside people on shared tasks.
+      pt-br: Agentes que mantêm um papel, memória e espaço de trabalho, e trabalham ao lado de pessoas em tarefas compartilhadas.
+
 stack:
   - { label: Python/FastAPI, technologies: [python, fastapi] }
   - { label: TypeScript/React, technologies: [typescript, react] }

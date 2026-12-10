@@ -178,6 +178,7 @@
   "Home": {
     "stack": "Daily stack",
     "focus": "What I work on",
+    "focusUsedIn": "Where I use it",
     "featured": "Selected projects",
     "latest": "Latest writing",
     "recent": "Recently",
