@@ -20,8 +20,8 @@ hook:
   pt-br: "Confere cada inscrição com o edital do projeto, para a Gestão de Pessoas, sempre com revisão humana."
 # proof counted in the source on 2026-12-09; owner to review
 proof:
-  en-us: "239 tests in FAI's evaluation and GP-rules code · human review on every result"
-  pt-br: "239 testes no código de avaliação e regras da GP da FAI · revisão humana em todo resultado"
+  en-us: "239 tests on FAI's side · every result reviewed by a person"
+  pt-br: "239 testes no código da FAI · todo resultado revisado por uma pessoa"
 # Stack read from the source on 2026-12-09, full list approved by the owner
 technologies: [python, docling, litellm, ollama, s3, google-drive, grafana, docker]
 skills: [ai-systems]
