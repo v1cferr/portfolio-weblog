@@ -2,7 +2,8 @@
 id: ufscar-housing-radar
 title: ufscar-housing-radar
 repository: v1cferr/ufscar-housing-radar
-state: active
+# paused by the owner on 2026-12-09: last commit 2026-06-30
+state: paused
 category: personal
 summary:
   en-us: >-
@@ -15,4 +16,9 @@ summary:
 hook:
   en-us: "My radar that ranks apartments near UFSCar by price, distance, condo fee, safety and feasibility."
   pt-br: "Meu radar que ranqueia apartamentos perto da UFSCar por preço, distância, condomínio, segurança e viabilidade."
-technologies: [python]
+# proof counted in the repository on 2026-12-09 (collectors/, tests/); owner to review
+proof:
+  en-us: "Collects listings from 12 sites · 37 tests"
+  pt-br: "Coleta anúncios de 12 sites · 37 testes"
+# Stack read from the repository's manifests on 2026-12-09 (pyproject.toml, docker-compose.yml, the vendored map).
+technologies: [python, fastapi, sqlite, leaflet, openstreetmap, docker, caddy, playwright]
