@@ -34,8 +34,20 @@ description:
     acrescentar a pauta e um modelo de ata, que orientam o resumo e a ata.
 skills: [ai-systems]
 experiences: [fai-ufscar-2026]
-# Shared by the author on 2026-11-25; stripped of metadata.
+# reader.png: picked by the owner on 2026-12-09 from the project's own development
+# screenshots (the v0.2.x reader, filled with demo data: "Pessoa da FAI", "Falante 2", a
+# made-up meeting); cropped and stripped of metadata with `pnpm media:add`. It leads, so
+# the card shows a finished meeting. app.png: shared by the author on 2026-11-25.
 media:
+  - src: /projects/fai-meet/reader.png
+    width: 950
+    height: 850
+    alt:
+      en-us: "FAI Meet with a finished meeting: recording, transcript, speakers, summary and minutes all marked ready on the left, and the transcript open on the right, with timestamped lines by speaker and tabs for the summary, the minutes and a chat"
+      pt-br: "FAI Meet com uma reunião concluída: gravação, transcrição, falantes, resumo e ata marcados como prontos à esquerda, e a transcrição aberta à direita, com falas por falante e horário e abas para o resumo, a ata e um chat"
+    caption:
+      en-us: A finished meeting, with demo data.
+      pt-br: Uma reunião concluída, com dados de demonstração.
   - src: /projects/fai-meet/app.png
     width: 701
     height: 932
