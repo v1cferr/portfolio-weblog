@@ -1,13 +1,16 @@
 # Copy from LinkedIn (2026-11-25).
-# Source: the owner's LinkedIn project "IP Address Tracker" (Nov 2024). It may
-# be a Frontend Mentor challenge, but nothing here says so yet. State
-# `historical` and category `study`, confirmed by the owner on 2026-11-25; no
-# repository or demo link is known.
+# Source: the owner's LinkedIn project "IP Address Tracker" (Nov 2024). It is a
+# Frontend Mentor challenge (the brief is in the repository). State
+# `historical` and category `study`, confirmed by the owner on 2026-11-25; repository
+# and demo found on 2026-12-09: v1cferr/ip-address-tracker, live on GitHub Pages.
 id: ip-address-tracker
 title: IP Address Tracker
+# found on 2026-12-09
+repository: v1cferr/ip-address-tracker
 state: historical
 category: study
-startedAt: 2024-11
+# first commit 2024-10-19 (was 2024-11)
+startedAt: 2024-10
 endedAt: 2024-11
 summary:
   en-us: >-
@@ -20,12 +23,19 @@ summary:
 hook:
   en-us: "Look up an IP address and see its location, ISP and local time on an interactive map."
   pt-br: "Consulte um IP e veja a localização, o provedor e a hora local em um mapa interativo."
+# proof from the repository on 2026-12-09 (challenge brief, demo responds)
+proof:
+  en-us: "Frontend Mentor challenge, live on GitHub Pages"
+  pt-br: "Desafio do Frontend Mentor, no ar no GitHub Pages"
 description:
   en-us: >-
-    It consumes external IP data APIs and draws the result on an interactive map. The focus was
+    It consumes an external IP data API (ipquery.io) and draws the result on an interactive map. The focus was
     front-end practice: API consumption, responsive design and UX.
   pt-br: >-
-    Consome APIs externas de dados de IP e desenha o resultado em um mapa interativo. O foco foi a
+    Consome uma API externa de dados de IP (ipquery.io) e desenha o resultado em um mapa interativo. O foco foi a
     prática de front end: consumo de APIs, design responsivo e UX.
-technologies: [react, vite, leaflet, tailwindcss]
+# typescript added on 2026-12-09: the app is written in .tsx
+technologies: [react, typescript, vite, leaflet, tailwindcss]
 skills: [web-development]
+links:
+  - { label: Demo, url: "https://v1cferr.github.io/ip-address-tracker/", kind: demo }
