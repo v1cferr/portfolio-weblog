@@ -8,7 +8,8 @@ id: spendflow
 title: SpendFlow
 state: experimental
 category: personal
-startedAt: 2025-04
+# repository created and first committed on 2025-03-09 (was 2025-04, from LinkedIn)
+startedAt: 2025-03
 summary:
   en-us: >-
     An AI-powered personal finance platform I build with a collaborator, focused on financial
@@ -20,6 +21,10 @@ summary:
 hook:
   en-us: "AI-powered personal finance I build with a collaborator, for clarity and control over my spending data."
   pt-br: "Finanças pessoais com IA que construo com um colaborador, para ter clareza e controle sobre os meus gastos."
+# proof counted on origin/development on 2026-12-09; owner to review
+proof:
+  en-us: "1,781 backend + 466 frontend tests · 37 migrations replayed in CI"
+  pt-br: "1.781 testes de back end + 466 de front end · 37 migrações reaplicadas no CI"
 description:
   en-us: >-
     SpendFlow imports financial statements, processes and categorizes transactions, generates
@@ -27,14 +32,15 @@ description:
     data cleaning, AI-assisted categorization, user feedback loops, dynamic dashboards and, next,
     natural language queries over personal financial data. The technical directions are Next.js,
     Python, FastAPI, PostgreSQL/Supabase, API development, financial data modeling, automation,
-    AI/LLM integration, RAG-based search and a privacy-conscious architecture.
+    local AI categorization with Ollama, only with the user's consent, and a privacy-conscious architecture.
   pt-br: >-
     O SpendFlow importa extratos financeiros, processa e categoriza transações, gera dashboards e
     oferece insights sobre os hábitos de gasto. Nele exploro ingestão de transações, limpeza de
     dados, categorização assistida por IA, ciclos de feedback do usuário, dashboards dinâmicos e,
     adiante, consultas em linguagem natural sobre dados financeiros pessoais. As direções técnicas
     são Next.js, Python, FastAPI, PostgreSQL/Supabase, desenvolvimento de APIs, modelagem de dados
-    financeiros, automação, integração com IA/LLMs, busca baseada em RAG e uma arquitetura atenta à
+    financeiros, automação, categorização com IA local (Ollama), só com o consentimento do usuário, e uma arquitetura atenta à
     privacidade.
-technologies: [nextjs, python, fastapi, postgresql, supabase, llm, rag]
+# Stack read from the repository's manifests on 2026-12-09 on origin/development; 'rag' dropped (no retrieval code), 'llm' made precise (local Ollama).
+technologies: [nextjs, react, typescript, python, fastapi, supabase, postgresql, ollama, redis, docker]
 skills: [api-development, automation, ai-systems]
