@@ -10,6 +10,10 @@ summary:
 hook:
   en-us: "My solution to Frontend Mentor's QR code component challenge."
   pt-br: "Minha solução do desafio QR code component do Frontend Mentor."
+# proof from the repository on 2026-12-09 (attribution in index.html, demo responds)
+proof:
+  en-us: "Frontend Mentor challenge · live on GitHub Pages"
+  pt-br: "Desafio Frontend Mentor · no ar no GitHub Pages"
 links:
   - { label: Challenge, url: "https://www.frontendmentor.io/challenges/qr-code-component-iux_sIO_H", kind: other }
   - { label: GitHub Pages, url: "https://v1cferr.github.io/qr-code-component/", kind: demo }

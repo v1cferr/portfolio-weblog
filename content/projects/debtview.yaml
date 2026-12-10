@@ -32,5 +32,6 @@ description:
     obrigações financeiras e enxergar melhor as próprias finanças por meio de uma aplicação web
     estruturada. Trabalhei no front end, na integração com o banco de dados, em testes e correções
     e na implementação de um módulo de chatbot com IA, usando Git e fluxos ágeis de projeto.
-technologies: [react, typescript, nextjs, postgresql, supabase, git]
+# Corrected on 2026-12-09 from a copy of the team's repository (package.json): Vite, not Next.js; Gemini powers the chat
+technologies: [react, typescript, vite, tailwindcss, supabase, gemini-api, git]
 skills: [web-development, software-development]

@@ -12,4 +12,5 @@ hook:
   pt-br: "Exercícios e projetos da minha participação no bootcamp da New Rizon."
 links:
   - { label: GitHub Pages, url: "https://v1cferr.github.io/orion-bootcamp/", kind: demo }
-technologies: [typescript]
+# html and css added on 2026-12-09: index.html and the exercises' stylesheets
+technologies: [typescript, html, css]

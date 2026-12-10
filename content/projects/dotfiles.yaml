@@ -15,11 +15,16 @@ summary:
 hook:
   en-us: "One NixOS flake describes my machines, so putting exactly my system on another one is easy."
   pt-br: "Um flake NixOS descreve as minhas máquinas, então colocar exatamente o meu sistema em outra é fácil."
+# proof counted in the repository on 2026-12-09 (flake.nix, hosts/, modules/, docs/decisions); owner to review
+proof:
+  en-us: "2 NixOS hosts · 3 devices as data · 188 modules · 22 ADRs"
+  pt-br: "2 hosts NixOS · 3 aparelhos como dados · 188 módulos · 22 ADRs"
 links:
   - { label: dotfiles.v1cferr.dev, url: "https://dotfiles.v1cferr.dev", kind: website }
-# Arch Linux is where the repository started (Feb 2025, docs/arch-linux.md) before the
+# Arch Linux is where the repository started (first commit 2025-08-29, docs/arch-linux.md) before the
 # migration told in the from-arch-to-nixos post.
-technologies: [nix, nixos, linux, arch-linux]
+# Stack read from the repository's manifests on 2026-12-09 (flake.nix inputs, modules/, .github/workflows).
+technologies: [nix, nixos, home-manager, hyprland, sops-nix, github-actions, linux, arch-linux]
 skills: [infrastructure-as-code]
 # Roles confirmed by the owner on 2026-11-28, and ADR 0018 (the shared T480s) approved for the
 # page. The other person on that laptop stays unnamed: family never appears on the site.
@@ -83,13 +88,13 @@ caseStudy:
       - Gerenciar o roteador pelo Nix; o repositório guarda um espelho só de leitura da config dele.
   approach:
     en-us: >-
-      One flake with two hosts: the desk and the T480s laptop. nixpkgs 26.05 is the base, with
+      One flake with two hosts: the desk and the T480s laptop. nixpkgs 26.11 is the base, with
       hand-picked packages from unstable, and Home Manager runs as a NixOS module so one rebuild
       applies both. disko lays out btrfs, sops-nix decrypts secrets at runtime, Limine boots with
       Secure Boot on my own keys, and restic plus btrbk handle backups. Modules offer, hosts compose.
       Decisions become ADRs, and the documentation is published at dotfiles.v1cferr.dev.
     pt-br: >-
-      Um flake com dois hosts: o desktop e o notebook T480s. O nixpkgs 26.05 é a base, com pacotes
+      Um flake com dois hosts: o desktop e o notebook T480s. O nixpkgs 26.11 é a base, com pacotes
       escolhidos do unstable, e o Home Manager roda como módulo do NixOS, então um rebuild aplica os
       dois. O disko monta o btrfs, o sops-nix decifra os segredos em tempo de execução, o Limine
       inicia com Secure Boot nas minhas próprias chaves, e restic com btrbk cuidam dos backups. Os

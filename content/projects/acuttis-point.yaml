@@ -7,5 +7,14 @@ visibility: private
 summary:
   en-us: Headless Acuttis timekeeping RPA built with Gleam, Playwright and declarative NixOS automation.
   pt-br: RPA headless de registro de ponto no Acuttis, feito com Gleam, Playwright e automação declarativa no NixOS.
-technologies: [gleam, playwright, nixos]
+# hook drafted from the README on 2026-12-09; owner to review
+hook:
+  en-us: "It asks on my phone before each timekeeping punch, and only punches on its own if I don't answer in time."
+  pt-br: "Pergunta no meu celular antes de cada registro de ponto, e só registra sozinho se eu não responder a tempo."
+# proof counted in the repository on 2026-12-09 (test functions in test/); owner to review
+proof:
+  en-us: "292 tests · 14 e2e in Chromium"
+  pt-br: "292 testes · 14 e2e no Chromium"
+# Stack read from the repository's manifests on 2026-12-09 (gleam.toml, flake.nix, the FFI modules).
+technologies: [gleam, playwright, nodejs, nixos, nix, ntfy, sqlite]
 skills: [infrastructure-as-code]

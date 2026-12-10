@@ -16,9 +16,14 @@ summary:
 hook:
   en-us: "One place that tells a real estate broker who needs attention today, why, and the next action."
   pt-br: "Um lugar só que diz a uma corretora quem precisa de atenção hoje, por quê, e qual é a próxima ação."
+# proof from the repository on 2026-12-09 (docs/adr, ci.yml, infrastructure/backup); owner to review
+proof:
+  en-us: "10 ADRs · migrations checked in CI · nightly off-site backup · weekly restore drill"
+  pt-br: "10 ADRs · migrações checadas no CI · backup off-site diário · teste semanal de restore"
 # Made for a client as freelance work ("Solo, for a brokerage"): listed under that job.
 experiences: [freelance-2024]
-technologies: [typescript, nextjs, react, python, fastapi, postgresql, docker, nix]
+# Stack read from the repository's manifests on 2026-12-09 (apps/*/package.json and pyproject.toml, compose.yaml).
+technologies: [nextjs, react, typescript, python, fastapi, postgresql, sqlalchemy, redis, chatwoot, caddy, docker, nix]
 # Sources: v1cferr/imobos README, docs/adr 0001-0010 (0006, 0007, 0009 and 0010 above all),
 # apps/web/package.json, apps/api/pyproject.toml and .github/workflows/ci.yml.
 # The client is a real third party: never name her or the company she sells for.

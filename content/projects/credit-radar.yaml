@@ -3,15 +3,25 @@ title: credit-radar
 repository: v1cferr/credit-radar
 state: experimental
 category: personal
+# rewritten on 2026-12-09 to what the code does; scores, debts and simulation are 'Not implemented' in the README
 summary:
   en-us: >-
-    Personal credit intelligence system for tracking credit scores, debts, credit exposure, market
-    conditions and readiness for major financial decisions in Brazil.
+    Personal credit intelligence system. Today it collects Banco Central market indicators every day
+    (Selic, IPCA, IGP-M, vehicle and mortgage rates) and imports my SCR credit exposure from
+    Registrato reports, kept as auditable history. Credit scores, debts and financing simulation are
+    planned.
   pt-br: >-
-    Sistema pessoal de inteligência de crédito para acompanhar scores, dívidas, exposição de
-    crédito, condições de mercado e prontidão para grandes decisões financeiras no Brasil.
-# hook drafted from the existing text (2026-11-25); owner to review
+    Sistema pessoal de inteligência de crédito. Hoje coleta todo dia indicadores do Banco Central
+    (Selic, IPCA, IGP-M, taxas de veículos e imobiliário) e importa a minha exposição no SCR dos
+    relatórios do Registrato, guardando tudo como histórico auditável. Scores, dívidas e simulação
+    de financiamento estão planejados.
+# hook rewritten on 2026-12-09 to match the repository; owner to review
 hook:
-  en-us: "My personal radar for credit scores, debts and readiness for big financial decisions in Brazil."
-  pt-br: "Meu radar pessoal de scores, dívidas e prontidão para grandes decisões financeiras no Brasil."
-technologies: [typescript]
+  en-us: "My radar for Brazil's credit market rates and my own SCR credit exposure, kept as auditable history."
+  pt-br: "Meu radar das taxas do mercado de crédito no Brasil e da minha exposição no SCR, com histórico auditável."
+# proof counted in the repository on 2026-12-09 (tests; providers/bcb/sgs.py); owner to review
+proof:
+  en-us: "230 backend tests · 76 e2e with axe · 7 BCB series daily"
+  pt-br: "230 testes de back end · 76 e2e com axe · 7 séries do BCB por dia"
+# Stack read from the repository's manifests on 2026-12-09 (backend/pyproject.toml, frontend/package.json, docker-compose.yml).
+technologies: [python, fastapi, postgresql, sqlalchemy, nextjs, typescript, docker, playwright]

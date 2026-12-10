@@ -10,6 +10,10 @@ summary:
 hook:
   en-us: "A text encoder and decoder I built for Alura's Challenge ONE."
   pt-br: "Um codificador e decodificador de texto que fiz no Challenge ONE da Alura."
+# proof from the repository's description and topics on 2026-12-09
+proof:
+  en-us: "Alura ONE (T5), sprint 01 · live on GitHub Pages"
+  pt-br: "Alura ONE (T5), sprint 01 · no ar no GitHub Pages"
 links:
   - { label: GitHub Pages, url: "https://v1cferr.github.io/encriptador-descriptador/", kind: demo }
 technologies: [html, css, javascript]

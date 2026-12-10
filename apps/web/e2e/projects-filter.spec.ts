@@ -156,9 +156,11 @@ test.describe("project cards", () => {
 
   test("technologies that share a logo show it once, naming them all", async ({ page, isMobile }) => {
     await page.goto("/en-us/projects");
-    // dotfiles lists Nix and NixOS, both drawn with the NixOS snowflake, then Linux and Arch Linux.
+    // dotfiles lists Nix and NixOS, both drawn with the NixOS snowflake, then six more: the card
+    // shows four logos, so the shared one counts once and the rest fold into "+3".
     const stack = card(page, "dotfiles").getByRole("list", { name: "Technologies" });
-    await expect(stack.getByTestId("project-tech")).toHaveCount(3);
+    await expect(stack.getByTestId("project-tech")).toHaveCount(4);
+    await expect(stack).toContainText("+3");
     const icon = stack.getByRole("img", { name: "Nix · NixOS" });
     await expect(icon).toHaveCount(1);
     await expect(icon).toBeVisible();
@@ -207,7 +209,10 @@ test.describe("stale projects", () => {
     await expect(page.getByTestId("stale-badge")).toHaveText("No updates since Jun 2026");
     await page.goto("/en-us/projects/imobos");
     await expect(page.getByTestId("stale-badge")).toHaveCount(0);
-    await page.goto("/pt-br/projects/ufscar-housing-radar");
+    await page.goto("/pt-br/projects/obsidian-rag");
     await expect(page.getByTestId("stale-badge")).toHaveText(/^Sem atualizações desde jun/);
+    // Archived (2026-12-09) is a stated end, not silence, so it carries no stale badge.
+    await page.goto("/pt-br/projects/ufscar-housing-radar");
+    await expect(page.getByTestId("stale-badge")).toHaveCount(0);
   });
 });

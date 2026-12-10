@@ -12,4 +12,5 @@ hook:
   pt-br: "Um projeto que fiz no programa ONE (Oracle Next Education), em parceria com a Alura."
 links:
   - { label: GitHub Pages, url: "https://v1cferr.github.io/barberia-alura/", kind: demo }
-technologies: [html, css]
+# javascript added on 2026-12-09: script.js, loaded by contato.html
+technologies: [html, css, javascript]
