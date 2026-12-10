@@ -1,17 +1,28 @@
 id: ascension-coa-scraper
 title: ascension-coa-scraper
 repository: v1cferr/ascension-coa-scraper
-state: experimental
+# archived by the owner on 2026-12-09: the Ascension realms closed in September 2026
+state: archived
 category: personal
+# rewritten on 2026-12-09 from the README: half the data comes from the client's MPQ archives, not HTTP
 summary:
   en-us: >-
-    Extracts and normalizes Project Ascension (Conquest of Azeroth) talent trees into a structured
-    JSON dataset, using plain HTTP and no browser automation.
+    A data-preservation pipeline for Project Ascension (Conquest of Azeroth): talent trees fetched
+    over plain HTTP, and the spells, effects, sounds and icons behind them read from the installed
+    client's MPQ archives, all normalized into JSON and a SQLite spellbook, browsable in a Next.js
+    viewer.
   pt-br: >-
-    Extrai e normaliza as árvores de talentos do Project Ascension (Conquest of Azeroth) em um
-    dataset JSON estruturado, só com HTTP e sem automação de navegador.
-# hook drafted from the existing text (2026-11-25); owner to review
+    Um pipeline de preservação de dados do Project Ascension (Conquest of Azeroth): as árvores de
+    talentos obtidas só com HTTP, e os feitiços, efeitos, sons e ícones por trás delas lidos dos
+    arquivos MPQ do cliente instalado, tudo normalizado em JSON e num spellbook SQLite, navegável
+    num visualizador em Next.js.
+# hook rewritten on 2026-12-09 to match the repository; owner to review
 hook:
-  en-us: "I turn Project Ascension's talent trees into a structured JSON dataset, with plain HTTP only."
-  pt-br: "Transformo as árvores de talentos do Project Ascension em um dataset JSON estruturado, só com HTTP."
-technologies: [python]
+  en-us: "I preserved Project Ascension's talent trees, spells and sounds as structured data before the realms closed."
+  pt-br: "Preservei as árvores de talentos, feitiços e sons do Project Ascension como dados antes de os realms fecharem."
+# proof counted over the committed data/voljin JSON on 2026-12-09; owner to review
+proof:
+  en-us: "21 classes · 96 talent trees · 3,616 talents extracted per realm"
+  pt-br: "21 classes · 96 árvores · 3.616 talentos extraídos por realm"
+# Stack read from the repository's manifests on 2026-12-09 (pyproject.toml, web/package.json, compose.yaml).
+technologies: [python, pydantic, sqlite, nextjs, react, typescript, docker, playwright]
