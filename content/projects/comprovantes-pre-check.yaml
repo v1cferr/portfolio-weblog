@@ -1,0 +1,42 @@
+# Source: read on 2026-12-10 from the project's private repo on FAI's server (README,
+# decision log, manifests, git history): 245 commits from 2026-11-16, 163 by the owner
+# (~2/3); 27 test files, evals, an OpenAPI contract and 30 dated decisions. The quality step
+# is in homologation; extraction, history and duplicate detection are in development. Built
+# on a base from a university partner, so only the design is described, never the code,
+# the internal systems or the documents.
+# hook, proof and description drafted by Claude; owner to review.
+id: comprovantes-pre-check
+title: Pré-análise de comprovantes
+state: experimental
+category: professional
+featured: false
+startedAt: 2026-11
+summary:
+  en-us: >-
+    Checks the receipts attached to project expense forms before the staff review them, so
+    unreadable or wrong documents come back early.
+  pt-br: >-
+    Confere os comprovantes anexados aos formulários de despesa dos projetos antes da análise
+    da equipe, para documentos ilegíveis ou errados voltarem cedo.
+hook:
+  en-us: "Checks receipts before the staff review them; the quality step decides with rules, no LLM in the call."
+  pt-br: "Confere comprovantes antes da análise da equipe; a etapa de qualidade decide por regras, sem LLM na decisão."
+proof:
+  en-us: "245 commits · 27 test files · evals · 30 logged decisions"
+  pt-br: "245 commits · 27 arquivos de teste · evals · 30 decisões registradas"
+description:
+  en-us: >-
+    A FastAPI service reads each file with Docling, runs deterministic quality checks first
+    and leaves extraction, history and duplicate detection to later steps that use a model
+    through LiteLLM. Jobs go through RabbitMQ, runs are traced in MLflow, an OpenAPI contract
+    fixes the interface, and every design choice is logged with its date. Built with coding
+    agents (Claude Code) and reviewed by me.
+  pt-br: >-
+    Um serviço FastAPI lê cada arquivo com o Docling, roda primeiro checagens determinísticas
+    de qualidade e deixa extração, histórico e detecção de duplicidade para etapas seguintes,
+    que usam um modelo pelo LiteLLM. Os trabalhos passam por uma fila RabbitMQ, as execuções
+    são rastreadas no MLflow, um contrato OpenAPI fixa a interface, e cada decisão de projeto
+    fica registrada com data. Feito com agentes de código (Claude Code) e revisado por mim.
+technologies: [python, fastapi, docling, litellm, rabbitmq, mlflow, open-webui, docker, gitlab-ci]
+skills: [ai-systems]
+experiences: [fai-ufscar-2026]
