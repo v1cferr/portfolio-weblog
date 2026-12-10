@@ -25,22 +25,38 @@
 - { id: vite, name: Vite, category: tool, url: "https://vite.dev/", icon: "si:vite" }
 - { id: leaflet, name: Leaflet, category: library, url: "https://leafletjs.com/", icon: "si:leaflet" }
 - { id: playwright, name: Playwright, category: tool, url: "https://playwright.dev/", icon: "dv:playwright" }
+- { id: tauri, name: Tauri, category: framework, url: "https://tauri.app/", icon: "si:tauri" }
+- { id: pydantic, name: Pydantic, category: library, url: "https://docs.pydantic.dev/", icon: "si:pydantic" }
+- { id: sqlalchemy, name: SQLAlchemy, category: library, url: "https://www.sqlalchemy.org/", icon: "si:sqlalchemy" }
+- { id: shadcn-ui, name: shadcn/ui, category: library, url: "https://ui.shadcn.com/", icon: "si:shadcnui" }
 
 # Data
 - { id: mysql, name: MySQL, category: database, icon: "si:mysql" }
 - { id: postgresql, name: PostgreSQL, category: database, icon: "si:postgresql" }
 - { id: supabase, name: Supabase, category: platform, icon: "si:supabase" }
+- { id: sqlite, name: SQLite, category: database, url: "https://sqlite.org/", icon: "si:sqlite" }
+- { id: redis, name: Redis, category: database, url: "https://redis.io/", icon: "si:redis" }
+- { id: s3, name: S3 object storage, category: infrastructure, icon: "lucide:cloud-upload" }
 
 # Infrastructure and delivery
 - { id: git, name: Git, category: tool, icon: "si:git" }
 - { id: github, name: GitHub, category: platform, icon: "si:github" }
 - { id: github-actions, name: GitHub Actions, category: infrastructure, icon: "si:githubactions" }
+- { id: gitlab-ci, name: GitLab CI, category: infrastructure, icon: "si:gitlab" }
 - { id: jenkins, name: Jenkins, category: infrastructure, icon: "si:jenkins" }
 - { id: docker, name: Docker, category: infrastructure, icon: "si:docker" }
 - { id: aws, name: AWS, category: infrastructure, icon: "lucide:cloud" }
 - { id: nixos, name: NixOS, category: infrastructure, url: "https://nixos.org/", icon: "si:nixos" }
 - { id: linux, name: Linux, category: infrastructure, url: "https://kernel.org/", icon: "si:linux" }
 - { id: arch-linux, name: Arch Linux, category: infrastructure, url: "https://archlinux.org/", icon: "si:archlinux" }
+- { id: home-manager, name: Home Manager, category: tool, url: "https://github.com/nix-community/home-manager", icon: "lucide:house" }
+- { id: hyprland, name: Hyprland, category: tool, url: "https://hypr.land/", icon: "si:hyprland" }
+- { id: caddy, name: Caddy, category: infrastructure, url: "https://caddyserver.com/", icon: "si:caddy" }
+- { id: ntfy, name: ntfy, category: tool, url: "https://ntfy.sh/", icon: "si:ntfy" }
+- { id: grafana, name: Grafana, category: tool, url: "https://grafana.com/", icon: "si:grafana" }
+- { id: google-drive, name: Google Drive, category: platform, icon: "si:googledrive" }
+- { id: openstreetmap, name: OpenStreetMap, category: platform, url: "https://www.openstreetmap.org/", icon: "si:openstreetmap" }
+- { id: chatwoot, name: Chatwoot, category: platform, url: "https://www.chatwoot.com/", icon: "si:chatwoot" }
 - { id: vercel, name: Vercel, category: platform, icon: "si:vercel" }
 - { id: vscode, name: VS Code, category: tool, icon: "dv:vscode" }
 - { id: figma, name: Figma, category: tool, icon: "si:figma" }
@@ -52,6 +68,7 @@
 - { id: fortify, name: Fortify on Demand, category: security, icon: "lucide:shield-check" }
 - { id: sonatype-nexus, name: Sonatype Nexus, category: security, icon: "si:sonatype" }
 - { id: owasp-zap, name: OWASP ZAP, category: security, icon: "si:owasp" }
+- { id: sops-nix, name: sops-nix, category: security, url: "https://github.com/Mic92/sops-nix", icon: "lucide:key-round" }
 
 # AI
 - { id: openai-api, name: OpenAI API, category: ai, icon: "lucide:sparkles" }
@@ -59,6 +76,11 @@
 - { id: hugging-face, name: Hugging Face, category: ai, icon: "si:huggingface" }
 - { id: ollama, name: Ollama, category: ai, url: "https://ollama.com/", icon: "si:ollama" }
 - { id: lightrag, name: LightRAG, category: ai, icon: "lucide:network" }
+- { id: rag-anything, name: RAG-Anything, category: ai, url: "https://github.com/HKUDS/RAG-Anything", icon: "lucide:layers" }
+- { id: faster-whisper, name: faster-whisper, category: ai, url: "https://github.com/SYSTRAN/faster-whisper", icon: "lucide:audio-lines" }
+- { id: docling, name: Docling, category: ai, url: "https://github.com/docling-project/docling", icon: "lucide:file-scan" }
+- { id: litellm, name: LiteLLM, category: ai, url: "https://github.com/BerriAI/litellm", icon: "lucide:route" }
+- { id: open-webui, name: Open WebUI, category: ai, url: "https://openwebui.com/", icon: "lucide:message-circle" }
 - { id: rag, name: Retrieval-augmented generation (RAG), category: practice, icon: "lucide:file-search" }
 - { id: llm, name: Large language models (LLMs), category: ai, icon: "lucide:brain" }
 - { id: local-llms, name: Local LLMs, category: ai, icon: "lucide:cpu" }
