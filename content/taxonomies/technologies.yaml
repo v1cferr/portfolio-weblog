@@ -54,6 +54,16 @@
 - { id: caddy, name: Caddy, category: infrastructure, url: "https://caddyserver.com/", icon: "si:caddy" }
 - { id: ntfy, name: ntfy, category: tool, url: "https://ntfy.sh/", icon: "si:ntfy" }
 - { id: grafana, name: Grafana, category: tool, url: "https://grafana.com/", icon: "si:grafana" }
+# Added 2026-12-10 for the FAI·UFSCar platform projects (read from their source).
+- { id: prometheus, name: Prometheus, category: tool, url: "https://prometheus.io/", icon: "si:prometheus" }
+- { id: rabbitmq, name: RabbitMQ, category: infrastructure, url: "https://www.rabbitmq.com/", icon: "si:rabbitmq" }
+- { id: ansible, name: Ansible, category: infrastructure, url: "https://www.ansible.com/", icon: "si:ansible" }
+- { id: coolify, name: Coolify, category: platform, url: "https://coolify.io/", icon: "si:coolify" }
+- { id: openbao, name: OpenBao, category: security, url: "https://openbao.org/", icon: "si:openbao" }
+- { id: elasticsearch, name: Elasticsearch, category: database, url: "https://www.elastic.co/elasticsearch", icon: "si:elasticsearch" }
+- { id: falkordb, name: FalkorDB, category: database, url: "https://www.falkordb.com/", icon: "lucide:database" }
+- { id: mlflow, name: MLflow, category: ai, url: "https://mlflow.org/", icon: "si:mlflow" }
+- { id: graphiti, name: Graphiti, category: ai, url: "https://github.com/getzep/graphiti", icon: "lucide:network" }
 - { id: google-drive, name: Google Drive, category: platform, icon: "si:googledrive" }
 - { id: openstreetmap, name: OpenStreetMap, category: platform, url: "https://www.openstreetmap.org/", icon: "si:openstreetmap" }
 - { id: chatwoot, name: Chatwoot, category: platform, url: "https://www.chatwoot.com/", icon: "si:chatwoot" }
