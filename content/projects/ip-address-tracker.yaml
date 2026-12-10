@@ -7,7 +7,8 @@ id: ip-address-tracker
 title: IP Address Tracker
 # found on 2026-12-09
 repository: v1cferr/ip-address-tracker
-state: historical
+# archived by the owner on 2026-12-09: early learning work, kept as legacy; the repository is archived on GitHub
+state: archived
 category: study
 # first commit 2024-10-19 (was 2024-11)
 startedAt: 2024-10
