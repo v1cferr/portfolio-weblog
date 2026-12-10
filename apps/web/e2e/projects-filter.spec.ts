@@ -209,7 +209,10 @@ test.describe("stale projects", () => {
     await expect(page.getByTestId("stale-badge")).toHaveText("No updates since Jun 2026");
     await page.goto("/en-us/projects/imobos");
     await expect(page.getByTestId("stale-badge")).toHaveCount(0);
-    await page.goto("/pt-br/projects/ufscar-housing-radar");
+    await page.goto("/pt-br/projects/obsidian-rag");
     await expect(page.getByTestId("stale-badge")).toHaveText(/^Sem atualizações desde jun/);
+    // Paused (2026-12-09) is a stated pause, not silence, so it carries no stale badge.
+    await page.goto("/pt-br/projects/ufscar-housing-radar");
+    await expect(page.getByTestId("stale-badge")).toHaveCount(0);
   });
 });
