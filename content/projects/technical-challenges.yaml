@@ -10,6 +10,11 @@ summary:
 hook:
   en-us: "Coding challenges I solved in technical interviews and job applications."
   pt-br: "Desafios de código que fiz em entrevistas técnicas e processos seletivos."
+# proof from the repository on 2026-12-09 (README, supersign-challenge.vercel.app responds)
+proof:
+  en-us: "3 hiring challenges (Target Sistemas, Supersign, Montink) · Supersign live on Vercel"
+  pt-br: "3 desafios de seleção (Target Sistemas, Supersign, Montink) · Supersign no ar na Vercel"
 links:
   - { label: Supersign challenge, url: "https://supersign-challenge.vercel.app", kind: demo }
-technologies: [typescript, react]
+# Stack read from the repository's manifests on 2026-12-09 (each challenge's package.json; Supersign's Prisma schema and deploy).
+technologies: [typescript, nextjs, react, tailwindcss, vite, postgresql, supabase, vercel]
