@@ -13,8 +13,8 @@ hook:
   pt-br: "Pergunta no meu celular antes de cada registro de ponto, e só registra sozinho se eu não responder a tempo."
 # proof counted in the repository on 2026-12-09 (test functions in test/); owner to review
 proof:
-  en-us: "292 tests, 14 of them end-to-end in headless Chromium"
-  pt-br: "292 testes, 14 deles ponta a ponta no Chromium headless"
+  en-us: "292 tests · 14 e2e in Chromium"
+  pt-br: "292 testes · 14 e2e no Chromium"
 # Stack read from the repository's manifests on 2026-12-09 (gleam.toml, flake.nix, the FFI modules).
 technologies: [gleam, playwright, nodejs, nixos, nix, ntfy, sqlite]
 skills: [infrastructure-as-code]

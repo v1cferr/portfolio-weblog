@@ -18,7 +18,7 @@ hook:
   pt-br: "Meu radar que ranqueia apartamentos perto da UFSCar por preço, distância, condomínio, segurança e viabilidade."
 # proof counted in the repository on 2026-12-09 (collectors/, tests/); owner to review
 proof:
-  en-us: "Collects listings from 12 sites · 37 tests"
-  pt-br: "Coleta anúncios de 12 sites · 37 testes"
+  en-us: "Listings from 12 sites · 37 tests"
+  pt-br: "Anúncios de 12 sites · 37 testes"
 # Stack read from the repository's manifests on 2026-12-09 (pyproject.toml, docker-compose.yml, the vendored map).
 technologies: [python, fastapi, sqlite, leaflet, openstreetmap, docker, caddy, playwright]

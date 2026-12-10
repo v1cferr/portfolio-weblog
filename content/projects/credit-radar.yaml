@@ -21,7 +21,7 @@ hook:
   pt-br: "Meu radar das taxas do mercado de crédito no Brasil e da minha exposição no SCR, com histórico auditável."
 # proof counted in the repository on 2026-12-09 (tests; providers/bcb/sgs.py); owner to review
 proof:
-  en-us: "230 backend tests · 76 e2e tests with axe accessibility checks · 7 Banco Central series daily"
-  pt-br: "230 testes de back end · 76 e2e com checagem de acessibilidade (axe) · 7 séries do Banco Central por dia"
+  en-us: "230 backend tests · 76 e2e with axe · 7 BCB series daily"
+  pt-br: "230 testes de back end · 76 e2e com axe · 7 séries do BCB por dia"
 # Stack read from the repository's manifests on 2026-12-09 (backend/pyproject.toml, frontend/package.json, docker-compose.yml).
 technologies: [python, fastapi, postgresql, sqlalchemy, nextjs, typescript, docker, playwright]

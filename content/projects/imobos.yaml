@@ -18,8 +18,8 @@ hook:
   pt-br: "Um lugar só que diz a uma corretora quem precisa de atenção hoje, por quê, e qual é a próxima ação."
 # proof from the repository on 2026-12-09 (docs/adr, ci.yml, infrastructure/backup); owner to review
 proof:
-  en-us: "10 ADRs · migrations checked in CI · nightly off-site backup with a weekly restore drill"
-  pt-br: "10 ADRs · migrações conferidas no CI · backup off-site toda noite com teste de restauração semanal"
+  en-us: "10 ADRs · migrations checked in CI · nightly off-site backup · weekly restore drill"
+  pt-br: "10 ADRs · migrações checadas no CI · backup off-site diário · teste semanal de restore"
 # Made for a client as freelance work ("Solo, for a brokerage"): listed under that job.
 experiences: [freelance-2024]
 # Stack read from the repository's manifests on 2026-12-09 (apps/*/package.json and pyproject.toml, compose.yaml).

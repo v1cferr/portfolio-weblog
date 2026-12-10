@@ -22,7 +22,7 @@ hook:
   pt-br: "Preservei as árvores de talentos, feitiços e sons do Project Ascension como dados antes de os realms fecharem."
 # proof counted over the committed data/voljin JSON on 2026-12-09; owner to review
 proof:
-  en-us: "21 classes · 96 talent trees · 3,616 talents extracted per realm"
-  pt-br: "21 classes · 96 árvores · 3.616 talentos extraídos por realm"
+  en-us: "21 classes · 96 talent trees · 3,616 talents"
+  pt-br: "21 classes · 96 árvores · 3.616 talentos"
 # Stack read from the repository's manifests on 2026-12-09 (pyproject.toml, web/package.json, compose.yaml).
 technologies: [python, pydantic, sqlite, nextjs, react, typescript, docker, playwright]

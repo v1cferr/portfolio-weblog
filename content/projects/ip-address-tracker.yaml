@@ -26,8 +26,8 @@ hook:
   pt-br: "Consulte um IP e veja a localização, o provedor e a hora local em um mapa interativo."
 # proof from the repository on 2026-12-09 (challenge brief, demo responds)
 proof:
-  en-us: "Frontend Mentor challenge, live on GitHub Pages"
-  pt-br: "Desafio do Frontend Mentor, no ar no GitHub Pages"
+  en-us: "Frontend Mentor challenge · live on GitHub Pages"
+  pt-br: "Desafio Frontend Mentor · no ar no GitHub Pages"
 description:
   en-us: >-
     It consumes an external IP data API (ipquery.io) and draws the result on an interactive map. The focus was

@@ -17,8 +17,8 @@ hook:
   pt-br: "Um chatbot sobre o meu vault do Obsidian que cita a nota de origem, e nada sai da máquina."
 # proof from the repository on 2026-12-09 (cli.py, README measurements); owner to review
 proof:
-  en-us: "Phase 0 CLI: scan, index, ask, status · sized for an 8 GB GPU"
-  pt-br: "CLI da fase 0: scan, index, ask, status · dimensionado para uma GPU de 8 GB"
+  en-us: "Phase 0 CLI · 4 commands · fits an 8 GB GPU"
+  pt-br: "CLI da fase 0 · 4 comandos · cabe em GPU de 8 GB"
 # Stack read from the repository's manifests on 2026-12-09 (backend/pyproject.toml, engine.py, .env.example).
 technologies: [python, ollama, lightrag, rag-anything, rag, local-llms]
 skills: [ai-systems]

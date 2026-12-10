@@ -18,8 +18,8 @@ hook:
   pt-br: "Um radar self-hosted para descobrir, comparar e acompanhar pós-graduações gratuitas, editais e prazos."
 # proof from the repository and the dotfiles timer (08:00, 20:00) on 2026-12-09; owner to review
 proof:
-  en-us: "Checks the official sources twice a day · 95 backend tests + 39 e2e"
-  pt-br: "Confere as fontes oficiais duas vezes por dia · 95 testes de back end + 39 e2e"
+  en-us: "Sources checked 2×/day · 95 backend tests · 39 e2e tests"
+  pt-br: "Fontes conferidas 2×/dia · 95 testes de back end · 39 e2e"
 links:
   - { label: pos.v1cferr.dev, url: "https://pos.v1cferr.dev", kind: website }
 # Stack read from the repository's manifests on 2026-12-09 (backend/pyproject.toml, frontend/web/package.json, compose).

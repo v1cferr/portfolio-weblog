@@ -23,8 +23,8 @@ hook:
   pt-br: "Finanças pessoais com IA que construo com um colaborador, para ter clareza e controle sobre os meus gastos."
 # proof counted on origin/development on 2026-12-09; owner to review
 proof:
-  en-us: "1,781 backend + 466 frontend tests · 37 migrations replayed in CI"
-  pt-br: "1.781 testes de back end + 466 de front end · 37 migrações reaplicadas no CI"
+  en-us: "1,781 backend tests · 466 frontend tests · 37 migrations in CI"
+  pt-br: "1.781 testes de back end · 466 de front end · 37 migrações no CI"
 description:
   en-us: >-
     SpendFlow imports financial statements, processes and categorizes transactions, generates

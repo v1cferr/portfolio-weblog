@@ -17,8 +17,8 @@ hook:
   pt-br: "Um flake NixOS descreve as minhas máquinas, então colocar exatamente o meu sistema em outra é fácil."
 # proof counted in the repository on 2026-12-09 (flake.nix, hosts/, modules/, docs/decisions); owner to review
 proof:
-  en-us: "2 NixOS hosts · router, phone and watch declared as data · 188 modules · 22 ADRs"
-  pt-br: "2 hosts NixOS · roteador, celular e relógio declarados como dados · 188 módulos · 22 ADRs"
+  en-us: "2 NixOS hosts · 3 devices as data · 188 modules · 22 ADRs"
+  pt-br: "2 hosts NixOS · 3 aparelhos como dados · 188 módulos · 22 ADRs"
 links:
   - { label: dotfiles.v1cferr.dev, url: "https://dotfiles.v1cferr.dev", kind: website }
 # Arch Linux is where the repository started (first commit 2025-08-29, docs/arch-linux.md) before the

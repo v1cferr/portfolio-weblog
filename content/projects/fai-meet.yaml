@@ -21,8 +21,8 @@ hook:
   pt-br: "Grave a reunião, ou envie uma gravação, e receba a transcrição, um resumo e a ata."
 # proof counted in the source on 2026-12-09; owner to review
 proof:
-  en-us: "272 tests (167 pytest + 105 Vitest) · 32 ADRs · v0.8.2"
-  pt-br: "272 testes (167 pytest + 105 Vitest) · 32 ADRs · v0.8.2"
+  en-us: "167 pytest + 105 Vitest · 32 ADRs · v0.8.2"
+  pt-br: "167 pytest + 105 Vitest · 32 ADRs · v0.8.2"
 # Stack read from the source on 2026-12-09: API and ASR services, desktop app (Tauri) and site (Astro)
 technologies: [python, fastapi, faster-whisper, ollama, litellm, open-webui, postgresql, tauri, react, astro, docker, gitlab-ci]
 description:
