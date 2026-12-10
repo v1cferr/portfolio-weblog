@@ -9,6 +9,7 @@ import { PageHeader, SectionHeading } from "@/components/page-header";
 import { PageTransition } from "@/components/page-transition";
 import { SessionDetails } from "@/components/session-disclosure";
 import { SourceLink } from "@/components/source-link";
+import { ModelsInUseSection } from "@/features/now/models-in-use";
 import { NowList } from "@/features/now/now-list";
 import { NowStamp } from "@/features/now/now-stamp";
 import { Link } from "@/i18n/navigation";
@@ -38,7 +39,8 @@ export default async function NowPage() {
   const locale = await getLocale();
   const t = await getTranslations("Now");
   const latest = latestNow(locale);
-  const earlier = getNow().entries.slice(1);
+  const { entries, models } = getNow();
+  const earlier = entries.slice(1);
 
   return (
     <PageTransition>
@@ -93,6 +95,8 @@ export default async function NowPage() {
               </footer>
             )}
           </article>
+
+          {models !== undefined && <ModelsInUseSection models={models} />}
 
           {earlier.length > 0 && (
             <section aria-labelledby="earlier">

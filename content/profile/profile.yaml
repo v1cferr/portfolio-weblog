@@ -35,12 +35,36 @@ languages:
 headline:
   en-us: AI Systems Analyst
 
-specialties: [AI Engineering, LLMOps, RAG/GraphRAG, Agents, MCP, Local LLMs, Structured outputs]
+# Grouped and given the accent color on 2026-12-09, when the owner found the single muted
+# line too easy to miss. The same day they listed what else they do every day, checked
+# against the vocabulary of current Google and Anthropic AI job descriptions: multi-agent
+# systems and AI coworkers (agent bots such as OpenBot), secure enterprise agents for
+# organizations, evals and guardrails, context engineering, and the A2A protocol next to
+# MCP. "Agentic dev environments" is spelled out, since "ADE" also means "application
+# development environment". Capped near 15 chips: Intelligent UI folds into Generative UI
+# and observability stays under LLMOps. Also on 2026-12-09, the owner traded "Decision
+# models" and "Local LLMs" for "Model routing" and "Local + API LLMs", since they use
+# hosted models through gateways such as OpenRouter every day; classifying and routing
+# before generating stays in the summary. "Local + API LLMs" then became "Self-hosted
+# inference": the owner serves models with Ollama and vLLM on GPU machines and cloud
+# VPSs, while hosted APIs stay under "Model routing".
+specialties:
+  - label: { en-us: Build, pt-br: Construo }
+    items: [Multi-agent systems, Enterprise AI agents, Generative UI, MCP · A2A]
+  - label: { en-us: Ship, pt-br: Entrego }
+    items: [AI Engineering, LLMOps, Evals, Guardrails, Structured outputs]
+  - label: { en-us: Ground, pt-br: Fundamento }
+    items: [RAG/GraphRAG, Context engineering, Model routing, Self-hosted inference]
+  - label: { en-us: Daily, pt-br: Dia a dia }
+    items: [Agentic dev environments, AI coworkers]
 
 stack:
   - { label: Python/FastAPI, technologies: [python, fastapi] }
   - { label: TypeScript/React, technologies: [typescript, react] }
   - { label: Nix/NixOS, technologies: [nix, nixos] }
+  # Added on 2026-12-09: the owner runs models daily through Ollama and vLLM, and hosted
+  # ones through OpenRouter.
+  - { label: Ollama/vLLM/OpenRouter, technologies: [ollama, vllm, openrouter] }
 
 summary:
   en-us: >-

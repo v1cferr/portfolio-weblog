@@ -177,6 +177,7 @@
   },
   "Home": {
     "stack": "Daily stack",
+    "focus": "What I work on",
     "featured": "Selected projects",
     "latest": "Latest writing",
     "recent": "Recently",
@@ -587,7 +588,10 @@
     "earlier": "Earlier updates",
     "empty": "No updates are published yet.",
     "next": "What comes next",
-    "items": "Now"
+    "items": "Now",
+    "models": "Models I'm using now",
+    "modelsInfo": "Refreshed every week from my OpenRouter usage, then reviewed by hand before it goes live. The local ones I add myself.",
+    "modelRuns": "Runs on"
   },
   "Decisions": {
     "title": "Decision log",

@@ -5,6 +5,7 @@ import type { Locale } from "@workspace/content";
 import { buildRetrievalPassages, createRetriever, type Passage, type Retriever } from "@workspace/search";
 
 import { getContent } from "@/lib/content";
+import { getNow } from "@/lib/now";
 
 /** The Vercel WAF rule this route checks (ADR 0011 has its settings). */
 export const RATE_LIMIT_ID = "profile-chat";
@@ -14,12 +15,12 @@ const sites = new Map<string, { passages: readonly Passage[]; retriever: Retriev
 /** Every public passage of a locale and its index, built on first use from the public registry. */
 function site(locale: Locale) {
   if (process.env.NODE_ENV === "development") {
-    const passages = buildRetrievalPassages(getContent(), locale);
+    const passages = buildRetrievalPassages(getContent(), locale, { models: getNow().models });
     return { passages, retriever: createRetriever(passages) };
   }
   let built = sites.get(locale);
   if (built === undefined) {
-    const passages = buildRetrievalPassages(getContent(), locale);
+    const passages = buildRetrievalPassages(getContent(), locale, { models: getNow().models });
     built = { passages, retriever: createRetriever(passages) };
     sites.set(locale, built);
   }

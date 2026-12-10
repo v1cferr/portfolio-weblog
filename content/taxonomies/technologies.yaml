@@ -75,6 +75,8 @@
 - { id: gemini-api, name: Gemini API, category: ai, icon: "si:googlegemini" }
 - { id: hugging-face, name: Hugging Face, category: ai, icon: "si:huggingface" }
 - { id: ollama, name: Ollama, category: ai, url: "https://ollama.com/", icon: "si:ollama" }
+- { id: vllm, name: vLLM, category: ai, url: "https://vllm.ai/", icon: "si:vllm" }
+- { id: openrouter, name: OpenRouter, category: ai, url: "https://openrouter.ai/", icon: "si:openrouter" }
 - { id: lightrag, name: LightRAG, category: ai, icon: "lucide:network" }
 - { id: rag-anything, name: RAG-Anything, category: ai, url: "https://github.com/HKUDS/RAG-Anything", icon: "lucide:layers" }
 - { id: faster-whisper, name: faster-whisper, category: ai, url: "https://github.com/SYSTRAN/faster-whisper", icon: "lucide:audio-lines" }

@@ -19,6 +19,7 @@
     "spotify:token": "tsx scripts/spotify-token.ts",
     "wow:addons": "tsx scripts/wow-addons.ts",
     "wow:sync": "tsx scripts/wow-sync.ts",
+    "now:models": "tsx scripts/sync-models.ts",
     "linguist:colors": "tsx scripts/linguist-colors.ts"
   },
   "dependencies": {
