@@ -18,6 +18,12 @@ export const Profile = z.strictObject({
    * "Ship"): each item is one chip, e.g. "LLMOps". Items are terms of art, not translated.
    */
   specialties: z.array(z.strictObject({ label: LocalizedText, items: z.array(z.string().min(1)).min(1) })).default([]),
+  /**
+   * What a focus chip means, keyed by its term ("LLMOps"): a one-line note shown when
+   * the chip is opened, and the entities that show the owner doing it. A separate map
+   * so `specialties` keeps its shape for the profile README that reads it.
+   */
+  specialtyNotes: z.record(z.string().min(1), z.strictObject({ note: LocalizedText, refs: z.array(Id).default([]) })).default({}),
   /** The daily stack on the home hero: each entry is one chip, e.g. "Python/FastAPI", with its technologies' icons. */
   stack: z.array(z.strictObject({ label: z.string().min(1), technologies: z.array(Id).min(1) })).default([]),
   /** "What drives me" on the About page: why this work, in the owner's words. One paragraph per entry. */

@@ -42,6 +42,16 @@ export function validateContent(content: RawContent): ValidationResult {
       else if (target.isPrivate)
         errors.push({ file, message: `trajectory → "${step.ref}": public content cannot reference private content` });
     }
+    const terms = new Set(value.specialties.flatMap((group) => group.items));
+    for (const [term, note] of Object.entries(value.specialtyNotes)) {
+      if (!terms.has(term)) errors.push({ file, message: `specialtyNotes "${term}": no focus chip with this term` });
+      for (const ref of note.refs) {
+        const target = byId.get(ref);
+        if (target === undefined) errors.push({ file, message: `specialtyNotes "${term}" → "${ref}": no entity with this id` });
+        else if (target.isPrivate)
+          errors.push({ file, message: `specialtyNotes "${term}" → "${ref}": public content cannot reference private content` });
+      }
+    }
     for (const chip of value.stack) {
       for (const id of chip.technologies) {
         const target = byId.get(id);

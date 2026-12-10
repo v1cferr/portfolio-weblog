@@ -161,6 +161,26 @@ describe("profile trajectory", () => {
   });
 });
 
+describe("profile specialty notes", () => {
+  it("rejects notes for missing chips and refs to missing entities", () => {
+    const profile = {
+      id: "me",
+      name: "N",
+      handle: "h",
+      headline: { "en-us": "H" },
+      summary: { "en-us": "S" },
+      specialties: [{ label: { "en-us": "Ship" }, items: ["LLMOps"] }],
+      specialtyNotes: {
+        LLMOps: { note: { "en-us": "Running LLMs." }, refs: ["nope"] },
+        Gone: { note: { "en-us": "Renamed." } },
+      },
+    };
+    const errors = check({ "profile/profile.yaml": profile }).errors.join();
+    expect(errors).toContain('specialtyNotes "LLMOps" → "nope"');
+    expect(errors).toContain('specialtyNotes "Gone": no focus chip');
+  });
+});
+
 describe("profile stack", () => {
   it("rejects chips pointing at unknown technologies", () => {
     const profile = {
