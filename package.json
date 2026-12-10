@@ -20,6 +20,7 @@
     "avatar:build": "pnpm --filter @workspace/content avatar:build",
     "vscode:icons": "pnpm --filter @workspace/content vscode:icons",
     "wow:sync": "pnpm --filter web wow:sync",
+    "now:models": "pnpm --filter web now:models",
     "linkedin:import": "pnpm --filter web linkedin:import",
     "knip": "knip"
   },

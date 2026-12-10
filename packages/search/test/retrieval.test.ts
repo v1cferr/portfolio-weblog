@@ -37,6 +37,31 @@ describe("buildRetrievalPassages", () => {
     expect(JSON.stringify(passages)).not.toContain("Secret plans");
   });
 
+  it("adds the models in use as one passage, in the owner's words", () => {
+    const models = {
+      updatedAt: "2026-12-09",
+      status: "published" as const,
+      visibility: "public" as const,
+      items: [
+        {
+          name: "Big Model",
+          url: "https://example.com/big",
+          runs: ["python"],
+          why: { "en-us": "Local default." },
+          source: "manual" as const,
+        },
+        { name: "Hosted Model", url: "https://example.com/hosted", runs: ["unknown-runtime"], source: "openrouter" as const },
+      ],
+      exclude: [],
+    };
+    const withModels = buildRetrievalPassages(registry, "en-us", { models });
+    const passage = withModels.find((item) => item.entityId === "now-models");
+    expect(passage).toMatchObject({ type: "page", url: "/en-us/now#models", title: "Models I'm using now" });
+    expect(passage?.text).toContain("I use Big Model (runs on Python). Local default.");
+    expect(passage?.text).toContain("I use Hosted Model (runs on unknown-runtime).");
+    expect(passages.some((item) => item.entityId === "now-models")).toBe(false);
+  });
+
   it("splits posts by heading and keeps the document id and URL on every chunk", () => {
     const chunks = passages.filter((passage) => passage.entityId === "hello");
     expect(chunks.map((chunk) => chunk.title)).toEqual(["Hello", "Hello", "Hello › Declarative machines", "Hello › Gardening"]);

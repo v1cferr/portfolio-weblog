@@ -6,7 +6,7 @@ import type { z } from "zod";
 
 import type { ContentIssue } from "../loaders/errors";
 import { ContentValidationError } from "../loaders/errors";
-import { NextPlans, NowEntry } from "../schemas";
+import { ModelsInUse, NextPlans, NowEntry } from "../schemas";
 
 /*
  * The "now" log and the "next" plans (ADR 0013). They are a dated log, not
@@ -18,6 +18,8 @@ export interface NowLog {
   /** Newest first. */
   entries: NowEntry[];
   next: NextPlans | undefined;
+  /** The models in use (models.yaml). */
+  models: ModelsInUse | undefined;
 }
 
 export interface NowLoadResult {
@@ -27,12 +29,13 @@ export interface NowLoadResult {
 
 const DAY_FILE = /^(\d{4}-\d{2}-\d{2})\.yaml$/;
 const NEXT_FILE = "next.yaml";
+const MODELS_FILE = "models.yaml";
 
 /** Reads content/now/. Never throws for invalid content: problems come back as issues. */
 export function loadNowContent(root: string): NowLoadResult {
   const dir = path.join(root, "now");
   const issues: ContentIssue[] = [];
-  const log: NowLog = { entries: [], next: undefined };
+  const log: NowLog = { entries: [], next: undefined, models: undefined };
   if (!existsSync(dir)) return { log, issues };
 
   function parse<T>(schema: z.ZodType<T>, file: string): T | undefined {
@@ -60,9 +63,16 @@ export function loadNowContent(root: string): NowLoadResult {
       log.next = parse(NextPlans, file);
       continue;
     }
+    if (name === MODELS_FILE) {
+      log.models = parse(ModelsInUse, file);
+      continue;
+    }
     const day = DAY_FILE.exec(name)?.[1];
     if (day === undefined) {
-      issues.push({ file: path.relative(root, file), message: `now entries are named <YYYY-MM-DD>.yaml (or ${NEXT_FILE})` });
+      issues.push({
+        file: path.relative(root, file),
+        message: `now entries are named <YYYY-MM-DD>.yaml (or ${NEXT_FILE}, ${MODELS_FILE})`,
+      });
       continue;
     }
     const entry = parse(NowEntry, file);
@@ -85,7 +95,21 @@ export function publicNow(log: NowLog): NowLog {
   return {
     entries: log.entries.filter(isPublic),
     next: log.next !== undefined && isPublic(log.next) ? log.next : undefined,
+    models: log.models !== undefined && isPublic(log.models) ? log.models : undefined,
   };
+}
+
+/** Issues for models whose `runs` name a technology that is not in the taxonomy. */
+export function modelIssues(models: ModelsInUse | undefined, technologyIds: ReadonlySet<string>): ContentIssue[] {
+  if (models === undefined) return [];
+  return models.items.flatMap((item, index) =>
+    item.runs
+      .filter((id) => !technologyIds.has(id))
+      .map((id) => ({
+        file: path.join("now", MODELS_FILE),
+        message: `items.${String(index)}.runs: unknown technology "${id}" (${item.name})`,
+      }))
+  );
 }
 
 /** Loads the public log; throws with every problem when the files are invalid. */

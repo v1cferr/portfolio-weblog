@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ContentValidationError, daysSince, loadNow, loadNowContent } from "../src";
+import { ContentValidationError, daysSince, loadNow, loadNowContent, modelIssues } from "../src";
 import { makeContent } from "./fixture";
 
 const entry = (date: string, overrides: Record<string, unknown> = {}) => ({
@@ -24,7 +24,7 @@ describe("now log", () => {
   });
 
   it("is empty without a now/ folder", () => {
-    expect(loadNow(makeContent({}))).toEqual({ entries: [], next: undefined });
+    expect(loadNow(makeContent({}))).toEqual({ entries: [], next: undefined, models: undefined });
   });
 
   it("hides drafts and private updates", () => {
@@ -60,5 +60,50 @@ describe("now log", () => {
     expect(daysSince("2026-11-23", new Date("2026-11-23T23:59:00Z"))).toBe(0);
     expect(daysSince("2026-08-25", new Date("2026-11-23T01:00:00Z"))).toBe(90);
     expect(daysSince("2026-12-01", new Date("2026-11-23T00:00:00Z"))).toBe(0);
+  });
+
+  it("loads the models in use with their defaults", () => {
+    const root = makeContent({
+      "now/models.yaml": {
+        updatedAt: "2026-12-09",
+        items: [{ name: "Some Model", url: "https://example.com/model", runs: ["vllm"], why: { "en-us": "Fast" } }],
+      },
+    });
+    const log = loadNow(root);
+    expect(log.models?.updatedAt).toBe("2026-12-09");
+    expect(log.models?.items).toEqual([
+      { name: "Some Model", url: "https://example.com/model", runs: ["vllm"], why: { "en-us": "Fast" }, source: "manual" },
+    ]);
+  });
+
+  it("hides private models and rejects bad ones", () => {
+    const hidden = makeContent({
+      "now/models.yaml": {
+        updatedAt: "2026-12-09",
+        visibility: "private",
+        items: [{ name: "M", url: "https://example.com", runs: ["vllm"] }],
+      },
+    });
+    expect(loadNow(hidden).models).toBeUndefined();
+
+    const bad = makeContent({
+      "now/models.yaml": { updatedAt: "2026-12-09", items: [{ name: "M", url: "http://example.com", runs: [] }] },
+    });
+    const messages = loadNowContent(bad).issues.map((issue) => issue.message);
+    expect(messages).toEqual([expect.stringMatching(/items\.0\.url: .*items\.0\.runs: /)]);
+  });
+
+  it("flags models that run on an unknown technology", () => {
+    const models = {
+      updatedAt: "2026-12-09",
+      status: "published" as const,
+      visibility: "public" as const,
+      items: [{ name: "M", url: "https://example.com", runs: ["vllm", "nope"], source: "manual" as const }],
+      exclude: [],
+    };
+    expect(modelIssues(models, new Set(["vllm"]))).toEqual([
+      { file: "now/models.yaml", message: 'items.0.runs: unknown technology "nope" (M)' },
+    ]);
+    expect(modelIssues(undefined, new Set())).toEqual([]);
   });
 });

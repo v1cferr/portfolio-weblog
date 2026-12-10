@@ -17,6 +17,7 @@ import {
   loadNowContent,
   loadTattoosContent,
   loadWowContent,
+  modelIssues,
   publicNow,
   publicTattoos,
   publicWow,
@@ -35,8 +36,9 @@ const mediaIssues = await checkMedia(content, path.join(root, "..", "apps", "web
   ...wowMedia(wow.wow),
 ]);
 const now = loadNowContent(root);
+const nowModels = modelIssues(now.log.models, new Set(content.technologies.map((technology) => technology.value.id)));
 const decisions = loadDecisionsContent(root);
-const all = [...issues, ...errors, ...mediaIssues, ...now.issues, ...wow.issues, ...tattoos.issues, ...decisions.issues];
+const all = [...issues, ...errors, ...mediaIssues, ...now.issues, ...nowModels, ...wow.issues, ...tattoos.issues, ...decisions.issues];
 
 if (warnings.length > 0) console.warn(`Warnings (${warnings.length}):\n${formatIssues(warnings)}\n`);
 

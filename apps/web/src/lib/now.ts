@@ -121,6 +121,24 @@ export async function nowSearchDocuments(locale: Locale): Promise<SearchDocument
       url: `/${locale}/next`,
     });
   }
+  if (log.models !== undefined) {
+    const content = getContent();
+    const names = log.models.items.map((model) => model.name);
+    const runtimes = [...new Set(log.models.items.flatMap((model) => model.runs))].map((id) => content.getTechnology(id)?.name ?? id);
+    const whys = log.models.items.flatMap((model) => (model.why === undefined ? [] : [localize(model.why, locale).value]));
+    docs.push({
+      id: `page:now-models:${locale}`,
+      entityId: "now-models",
+      type: "page",
+      locale,
+      section: "now",
+      title: now("models"),
+      keywords: [...names, ...runtimes].join(" "),
+      text: [...names, ...whys].join(" \n"),
+      excerpt: names.join(", "),
+      url: `/${locale}/now#models`,
+    });
+  }
   return docs;
 }
 
