@@ -1,7 +1,8 @@
 id: grad-radar
 title: grad-radar
 repository: v1cferr/grad-radar
-state: active
+# archived by the owner on 2026-12-09, repository archived on GitHub too: the owner starts graduate school at USP in Q3 2027
+state: archived
 category: personal
 # 'scholarships' removed on 2026-12-09: no scholarship entity exists in the models yet
 summary:
