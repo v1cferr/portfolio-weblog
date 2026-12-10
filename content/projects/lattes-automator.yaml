@@ -1,0 +1,37 @@
+# Source: read on 2026-12-10 from the project's private repo on FAI's server (README,
+# manifests, git history): 200 commits from 2026-03-24, 181 by the owner (~90%); 19 test
+# files; CI. Described with generic data only: it reads public academic CVs (Lattes).
+# hook, proof and description drafted by Claude; owner to review.
+id: lattes-automator
+title: Lattes Automator AI
+state: active
+category: professional
+featured: false
+startedAt: 2026-03
+summary:
+  en-us: >-
+    Finds, collects and summarizes researchers' public Lattes CVs with AI, one at a time or in
+    batches, so a team can review profiles in minutes instead of hours.
+  pt-br: >-
+    Busca, coleta e resume com IA os currículos Lattes públicos de pesquisadores, um a um ou em
+    lote, para a equipe analisar perfis em minutos em vez de horas.
+hook:
+  en-us: "Searches, collects and summarizes public Lattes CVs with AI, one by one or in batches, with live progress."
+  pt-br: "Busca, coleta e resume currículos Lattes públicos com IA, um a um ou em lote, com o progresso ao vivo."
+proof:
+  en-us: "200 commits, 90% mine · 19 test files · CI"
+  pt-br: "200 commits, 90% meus · 19 arquivos de teste · CI"
+description:
+  en-us: >-
+    A FastAPI service drives a headless browser (Playwright) to fetch each CV, streams the
+    progress to a Next.js screen, keeps the results in Supabase and writes the summaries with
+    a local model (Ollama) or a hosted one (OpenAI, Gemini). Built with coding agents (Claude
+    Code) and reviewed by me.
+  pt-br: >-
+    Um serviço FastAPI conduz um navegador headless (Playwright) para buscar cada currículo,
+    transmite o progresso para uma tela em Next.js, guarda os resultados no Supabase e escreve
+    os resumos com um modelo local (Ollama) ou hospedado (OpenAI, Gemini). Feito com agentes
+    de código (Claude Code) e revisado por mim.
+technologies: [python, fastapi, playwright, nextjs, typescript, supabase, ollama, openai-api, gemini-api, docker]
+skills: [ai-systems]
+experiences: [fai-ufscar-2026]

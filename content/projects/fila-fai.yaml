@@ -1,0 +1,37 @@
+# Source: read on 2026-12-10 from the library's private repo on FAI's server (README,
+# pyproject, git history): version 0.6.1, 12 commits from 2026-11-10, 11 by the owner; tests
+# and a test bench. Used by the platform's model gateway, Ollama and Docling.
+# hook, proof and description drafted by Claude; owner to review.
+id: fila-fai
+title: fila-fai
+state: active
+category: professional
+featured: false
+startedAt: 2026-11
+summary:
+  en-us: >-
+    A small library that lets every system on the server share one GPU fairly: priorities,
+    reserved slots and separate lanes for light and heavy jobs.
+  pt-br: >-
+    Uma biblioteca pequena que deixa todos os sistemas do servidor dividirem uma GPU com
+    justiça: prioridades, vagas reservadas e filas separadas para trabalhos leves e pesados.
+hook:
+  en-us: "Shares one GPU across every system: priorities, reserved slots and light and heavy lanes, on plain RabbitMQ."
+  pt-br: "Divide uma GPU entre todos os sistemas: prioridades, vagas reservadas e filas leve e pesada, só com RabbitMQ."
+proof:
+  en-us: "v0.6.1 · 4 priority levels · used by the model gateway, Ollama and Docling"
+  pt-br: "v0.6.1 · 4 níveis de prioridade · usada pelo gateway de modelos, Ollama e Docling"
+description:
+  en-us: >-
+    It builds only on native RabbitMQ features (priorities, consumer limits, exclusive queues)
+    to give four priority levels, a daytime reserve for interactive use, and separate lanes so
+    a long transcription never blocks a quick chat answer. Built with coding agents (Claude
+    Code) and reviewed by me.
+  pt-br: >-
+    Usa só recursos nativos do RabbitMQ (prioridades, limite de consumidores, filas exclusivas)
+    para dar quatro níveis de prioridade, uma reserva diurna para uso interativo e filas
+    separadas, para uma transcrição longa nunca travar a resposta rápida de um chat. Feita com
+    agentes de código (Claude Code) e revisada por mim.
+technologies: [python, rabbitmq, litellm, ollama, docling]
+skills: [ai-systems]
+experiences: [fai-ufscar-2026]

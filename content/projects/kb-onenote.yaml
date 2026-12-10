@@ -1,0 +1,42 @@
+# Source: read on 2026-12-10 from the project's private repo on FAI's server (README,
+# evaluation notes, manifests, git history): 7 commits from 2026-10-16, all by the owner;
+# a 15-question evaluation with a written comparison of RAG alone vs RAG plus a graph. The
+# notes it indexes are private work notes of the owner and João Pedro da Silva: never shown.
+# hook, proof and description drafted by Claude; owner to review.
+id: kb-onenote
+title: Base de conhecimento do OneNote
+state: active
+category: professional
+featured: false
+startedAt: 2026-10
+summary:
+  en-us: >-
+    Makes our team's OneNote notes answerable in the chat, with retrieval plus a time-aware
+    graph of who did what and when.
+  pt-br: >-
+    Deixa as notas do OneNote da equipe respondíveis no chat, com recuperação e um grafo
+    temporal de quem fez o quê e quando.
+hook:
+  en-us: "Asks our OneNote notes in the chat: retrieval plus a time-aware graph of people, work and dates."
+  pt-br: "Pergunta às notas do OneNote no chat: recuperação e um grafo temporal de pessoas, trabalhos e datas."
+proof:
+  en-us: "RAG + temporal graph · 15-question evaluation"
+  pt-br: "RAG + grafo temporal · avaliação com 15 perguntas"
+description:
+  en-us: >-
+    The notes are exported through Microsoft Graph, read with Docling and indexed twice: as
+    chunks for retrieval and as a time-aware graph (Graphiti on FalkorDB) of people, relations
+    and dates. An Open WebUI tool asks both through LiteLLM, and a fixed set of 15 questions
+    with expected answers compares RAG alone against RAG plus the graph. Built with coding
+    agents (Claude Code) and reviewed by me.
+  pt-br: >-
+    As notas são exportadas pelo Microsoft Graph, lidas com o Docling e indexadas duas vezes:
+    em trechos para a recuperação e num grafo temporal (Graphiti sobre FalkorDB) de pessoas,
+    relações e datas. Uma ferramenta do Open WebUI consulta os dois pelo LiteLLM, e um conjunto
+    fixo de 15 perguntas com respostas esperadas compara só RAG com RAG mais o grafo. Feito com
+    agentes de código (Claude Code) e revisado por mim.
+technologies: [python, graphiti, falkordb, docling, litellm, open-webui, rag, prometheus]
+skills: [ai-systems]
+experiences: [fai-ufscar-2026]
+collaborators:
+  - { name: João Pedro da Silva, url: "https://www.linkedin.com/in/jo%C3%A3o-pedro-silva-754613196/" }
