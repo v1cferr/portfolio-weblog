@@ -10,5 +10,6 @@ summary:
 hook:
   en-us: "My hands-on path through React and Next.js, from the fundamentals to modern web apps."
   pt-br: "Minha trilha prática de React e Next.js, dos fundamentos a aplicações web modernas."
-technologies: [react, nextjs, javascript]
+# html added on 2026-12-09: the first four lessons are plain HTML pages
+technologies: [react, nextjs, javascript, html]
 skills: [web-development]
