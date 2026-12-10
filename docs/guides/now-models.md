@@ -41,8 +41,9 @@ or updates the pull request "chore(now): models in use". Review it, add a `why`
 before merging, and move what should not be public to `exclude` (its OpenRouter
 id, e.g. `particle-ai/particle-1`) so the next run does not bring it back.
 
-The ranking counts every request on the account, this site's chat included: its
-free fallback models show up there too.
+The ranking counts every request on the account: every API key (this site's chat
+has its own) and the OpenRouter chatroom. On 2026-12-09 the site's key had no
+usage, so it does not skew the list; filter by `api_key_hash` if it ever does.
 
 A pull request opened with `GITHUB_TOKEN` does not start CI: close and reopen it
 to run the checks, or later swap the token for a fine-grained PAT or a GitHub
