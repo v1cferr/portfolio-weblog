@@ -58,6 +58,8 @@
 - { id: gemini-api, name: Gemini API, category: ai, icon: "si:googlegemini" }
 - { id: hugging-face, name: Hugging Face, category: ai, icon: "si:huggingface" }
 - { id: ollama, name: Ollama, category: ai, url: "https://ollama.com/", icon: "si:ollama" }
+- { id: vllm, name: vLLM, category: ai, url: "https://vllm.ai/", icon: "si:vllm" }
+- { id: openrouter, name: OpenRouter, category: ai, url: "https://openrouter.ai/", icon: "si:openrouter" }
 - { id: lightrag, name: LightRAG, category: ai, icon: "lucide:network" }
 - { id: rag, name: Retrieval-augmented generation (RAG), category: practice, icon: "lucide:file-search" }
 - { id: llm, name: Large language models (LLMs), category: ai, icon: "lucide:brain" }

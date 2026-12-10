@@ -196,11 +196,16 @@ test.describe("hero identity", () => {
     const hero = page.locator("main section").first();
     // The title comes from the current role in the career, without the employer.
     await expect(hero.getByText("Analista de Sistemas de IA", { exact: true })).toBeVisible();
-    await expect(hero.getByText(/LLMOps · RAG\/GraphRAG/)).toBeVisible();
+    // The focus is grouped under short labels, the terms kept in English.
+    const focus = hero.getByLabel("No que trabalho");
+    await expect(focus.getByText("Construo", { exact: true })).toBeVisible();
+    await expect(focus.getByText("LLMOps", { exact: true })).toBeVisible();
+    await expect(focus.getByText("Generative UI", { exact: true })).toBeVisible();
     await expect(hero.getByRole("list", { name: "Stack do dia a dia" }).getByRole("listitem")).toHaveText([
       "Python/FastAPI",
       "TypeScript/React",
       "Nix/NixOS",
+      "Ollama/vLLM/OpenRouter",
     ]);
     await expect(hero).not.toContainText("FAI");
   });

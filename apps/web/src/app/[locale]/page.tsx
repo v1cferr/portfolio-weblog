@@ -25,6 +25,7 @@ import { StartHere } from "@/features/home/start-here";
 import { NowCard } from "@/features/now/now-card";
 import { Avatar } from "@/features/profile/avatar";
 import { featuredRecommendations, RecommendationCard } from "@/features/profile/recommendations";
+import { SpecialtyGroups } from "@/features/profile/specialty-groups";
 import { StackChips } from "@/features/profile/stack-chips";
 import { SectionHeading, StorePath } from "@/components/page-header";
 import { SocialLinks } from "@/components/social-links";
@@ -116,11 +117,7 @@ export default async function HomePage() {
               </span>
             </h1>
             {/* Role, areas and daily stack only; where the owner works shows in the proof line and the career. */}
-            {profile.specialties.length > 0 && (
-              <p className="max-w-2xl font-mono text-sm text-balance text-muted-foreground" lang="en-us">
-                {profile.specialties.join(" · ")}
-              </p>
-            )}
+            <SpecialtyGroups groups={profile.specialties} locale={locale} label={t("focus")} />
             <StackChips stack={profile.stack} label={t("stack")} />
             <p className="max-w-2xl text-lg text-pretty" lang={summary.locale}>
               {summary.value}

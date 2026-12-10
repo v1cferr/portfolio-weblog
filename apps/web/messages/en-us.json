@@ -177,6 +177,7 @@
   },
   "Home": {
     "stack": "Daily stack",
+    "focus": "What I work on",
     "featured": "Selected projects",
     "latest": "Latest writing",
     "recent": "Recently",

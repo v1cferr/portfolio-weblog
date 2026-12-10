@@ -230,7 +230,7 @@ export function buildRetrievalPassages(content: ContentRegistry, locale: Locale)
       profile.aliases,
       profile.handle,
       profile.location,
-      profile.specialties,
+      profile.specialties.flatMap((group) => group.items),
       profile.stack.map((entry) => entry.label)
     ),
     text: lines(
