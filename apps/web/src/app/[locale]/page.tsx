@@ -129,14 +129,14 @@ export default async function HomePage() {
               {summary.value}
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <AskButton from="hero" size="lg" className="h-11 rounded-full px-5 text-base">
-                <SparklesIcon aria-hidden className="size-4" />
+              <AskButton from="hero" size="lg" className="group/link h-11 rounded-full px-5 text-base">
+                <SparklesIcon aria-hidden className="icon-spin size-4" />
                 {t("askAi")}
               </AskButton>
               {email !== undefined && (
-                <Button asChild variant="outline" size="lg" className="h-11 rounded-full px-5 text-base">
+                <Button asChild variant="outline" size="lg" className="group/link h-11 rounded-full px-5 text-base">
                   <TrackedAnchor href={email} event="cta_contact">
-                    <MailIcon aria-hidden className="size-4" />
+                    <MailIcon aria-hidden className="icon-wiggle size-4" />
                     {t("contact")}
                   </TrackedAnchor>
                 </Button>

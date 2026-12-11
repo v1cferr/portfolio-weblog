@@ -153,13 +153,13 @@ export function AskDock() {
         // Set once the dock listens for openAsk() and has its saved conversation back.
         data-ready={ready ? "" : undefined}
         className={cn(
-          "glass-float fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-14 items-center justify-center gap-2 rounded-full px-5 max-sm:w-14 max-sm:px-0 text-sm font-medium text-foreground transition-[translate,opacity,background-color] hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none",
+          "group/link glass-float fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-14 items-center justify-center gap-2 rounded-full px-5 max-sm:w-14 max-sm:px-0 text-sm font-medium text-foreground transition-[translate,opacity,background-color] hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none",
           // The open sheet covers the launcher on phones, and the drawer has its own minimize button.
           open && "max-sm:invisible max-sm:opacity-0",
           open && expanded && "invisible opacity-0"
         )}
       >
-        <SparklesIcon aria-hidden className="size-4 text-primary" />
+        <SparklesIcon aria-hidden className="icon-spin size-4 text-primary" />
         {/* A 56px circle on phones, where it floats over the text; the word from sm up. */}
         <span className="max-sm:sr-only">{t("open")}</span>
         {unread && (

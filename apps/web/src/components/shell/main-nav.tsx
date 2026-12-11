@@ -36,7 +36,7 @@ export function MainNav() {
                 transitionTypes={NAV_SECTION}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative isolate inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm whitespace-nowrap xl:px-2.5 text-muted-foreground transition-colors hover:text-foreground",
+                  "group/link relative isolate inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm whitespace-nowrap xl:px-2.5 text-muted-foreground transition-colors hover:text-foreground",
                   active ? "text-accent-foreground" : "hover:bg-accent"
                 )}
               >
@@ -51,7 +51,7 @@ export function MainNav() {
                     transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
                   />
                 )}
-                <item.icon aria-hidden className="size-4" />
+                <item.icon aria-hidden className={cn("size-4", item.motion)} />
                 {t(item.key)}
               </Link>
             </li>
@@ -97,11 +97,11 @@ export function MobileNav({ explorer }: { explorer: ExplorerFolder }) {
                         setOpen(false);
                       }}
                       className={cn(
-                        "flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-base hover:bg-accent",
+                        "group/link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-base hover:bg-accent",
                         active && "bg-accent font-medium"
                       )}
                     >
-                      <item.icon aria-hidden className="size-4 text-muted-foreground" />
+                      <item.icon aria-hidden className={cn("size-4 text-muted-foreground", item.motion)} />
                       {t(item.key)}
                     </Link>
                   </li>

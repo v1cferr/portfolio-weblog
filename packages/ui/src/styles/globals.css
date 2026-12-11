@@ -472,6 +472,94 @@
 }
 
 /*
+ * Animated icons (ADR 0007, 2026-12-11): the gestures of Animate UI's icons,
+ * as CSS keyframes, so they cost no JavaScript and work in server components.
+ * Same trigger as above (a `group/link` hovered or focused); each plays once
+ * per hover and never under reduced motion.
+ *
+ *   .icon-spin    compass, sparkles: a turn        .icon-wiggle  bell, briefcase, cap: a sway
+ *   .icon-pop     house, user, monitor: a bounce   .icon-write   pen: a scribble
+ *
+ * Chips (IconChip) settle in as their heading scrolls into view, where the
+ * browser has view timelines; elsewhere they simply show.
+ */
+@layer components {
+  @keyframes icon-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+  @keyframes icon-wiggle {
+    30% {
+      rotate: -12deg;
+    }
+    65% {
+      rotate: 9deg;
+    }
+  }
+  @keyframes icon-pop {
+    40% {
+      scale: 1.2;
+    }
+  }
+  @keyframes icon-write {
+    30% {
+      translate: -1.5px 1px;
+      rotate: -10deg;
+    }
+    65% {
+      translate: 1.5px -1px;
+      rotate: 7deg;
+    }
+  }
+  @keyframes chip-in {
+    from {
+      scale: 0.8;
+      opacity: 0.4;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .group\/link:is(:focus-visible, :has(:focus-visible)) {
+      .icon-spin {
+        animation: icon-spin 600ms var(--ease-out-micro);
+      }
+      .icon-wiggle {
+        animation: icon-wiggle 500ms var(--ease-out-micro);
+      }
+      .icon-pop {
+        animation: icon-pop 400ms var(--ease-out-micro);
+      }
+      .icon-write {
+        animation: icon-write 500ms var(--ease-out-micro);
+      }
+    }
+    @media (hover: hover) {
+      .group\/link:hover {
+        .icon-spin {
+          animation: icon-spin 600ms var(--ease-out-micro);
+        }
+        .icon-wiggle {
+          animation: icon-wiggle 500ms var(--ease-out-micro);
+        }
+        .icon-pop {
+          animation: icon-pop 400ms var(--ease-out-micro);
+        }
+        .icon-write {
+          animation: icon-write 500ms var(--ease-out-micro);
+        }
+      }
+    }
+    @supports (animation-timeline: view()) {
+      [data-icon-chip] {
+        animation: chip-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+    }
+  }
+}
+
+/*
  * A rail that draws itself as its section scrolls by, with CSS scroll-driven
  * animations (no JavaScript). Browsers without them, or visitors who reduce
  * motion, get the rail fully drawn.
