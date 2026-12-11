@@ -70,11 +70,11 @@ function useActiveHeading(ids: string[]): string | undefined {
 }
 
 /** Desktop: sticky in the gutter beside the text, marking the current section. */
-export function PostTocAside({ entries, label }: { entries: TocEntry[]; label: string }) {
+export function PostTocAside({ entries, label, testId = "post-toc" }: { entries: TocEntry[]; label: string; testId?: string }) {
   const [ids] = useState(() => entries.map((entry) => entry.id));
   const active = useActiveHeading(ids);
   return (
-    <nav aria-label={label} data-testid="post-toc" className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto">
+    <nav aria-label={label} data-testid={testId} className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto">
       <p className="mb-3 font-mono text-xs tracking-wide text-muted-foreground uppercase">{label}</p>
       <div className="border-l">
         <TocList entries={entries} active={active} />
@@ -84,9 +84,19 @@ export function PostTocAside({ entries, label }: { entries: TocEntry[]; label: s
 }
 
 /** Phones and tablets: a disclosure at the top of the article, closed by default, kept per tab. */
-export function PostTocDisclosure({ entries, label, stateId }: { entries: TocEntry[]; label: string; stateId: string }) {
+export function PostTocDisclosure({
+  entries,
+  label,
+  stateId,
+  testId = "post-toc-mobile",
+}: {
+  entries: TocEntry[];
+  label: string;
+  stateId: string;
+  testId?: string;
+}) {
   return (
-    <nav aria-label={label} data-testid="post-toc-mobile" className="mb-8 rounded-xl border lg:hidden">
+    <nav aria-label={label} data-testid={testId} className="mb-8 rounded-xl border lg:hidden">
       <SessionCollapsible stateId={stateId} className="group/toc">
         <CollapsibleTrigger className="flex min-h-11 w-full items-center gap-2 px-4 text-sm font-medium">
           <ListIcon aria-hidden className="size-4 text-lane-writing" />
