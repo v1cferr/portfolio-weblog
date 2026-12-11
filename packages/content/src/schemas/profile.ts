@@ -39,6 +39,11 @@ export const Profile = z.strictObject({
   pronouns: LocalizedText.optional(),
   /** Spoken languages and the level in each, for the About page. */
   languages: z.array(z.strictObject({ name: LocalizedText, level: LocalizedText })).default([]),
+  /**
+   * The owner's public Duolingo profile (ADR 0023). About reads its streak live and
+   * always credits `project`, the bot that keeps the streak alive, beside the number.
+   */
+  duolingo: z.strictObject({ username: z.string().min(1), project: Id }).optional(),
   /** Path under apps/web/public; must be stripped of EXIF metadata. */
   photo: z.string().startsWith("/").optional(),
   links: z.array(Link).default([]),

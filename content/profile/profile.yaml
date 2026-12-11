@@ -24,6 +24,10 @@ languages:
   - name: { en-us: English, pt-br: Inglês }
     level: { en-us: Professional, pt-br: Profissional }
 
+# Given by the owner on 2026-12-10 (ADR 0023). About shows the streak from this public
+# profile, always next to the credit to duo-streak-daemon, the bot that keeps it alive.
+duolingo: { username: VictorWrynn, project: duo-streak-daemon }
+
 # Home hero, chosen by the owner on 2026-11-23 from their LinkedIn headline ("AI Systems
 # Analyst | AI Engineering • LLMOps • RAG/GraphRAG • Agents | Python/FastAPI •
 # TypeScript/React • Nix/NixOS") plus what they do in practice: local models, MCP,

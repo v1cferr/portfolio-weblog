@@ -52,6 +52,13 @@ export function validateContent(content: RawContent): ValidationResult {
           errors.push({ file, message: `specialtyNotes "${term}" → "${ref}": public content cannot reference private content` });
       }
     }
+    if (value.duolingo !== undefined) {
+      // ADR 0023: the streak is never shown without the bot that keeps it, so its project must be public.
+      const target = byId.get(value.duolingo.project);
+      if (target?.type !== "project") errors.push({ file, message: `duolingo → "${value.duolingo.project}": no project with this id` });
+      else if (target.isPrivate)
+        errors.push({ file, message: `duolingo → "${value.duolingo.project}": public content cannot reference private content` });
+    }
     for (const chip of value.stack) {
       for (const id of chip.technologies) {
         const target = byId.get(id);

@@ -195,6 +195,20 @@ describe("profile stack", () => {
   });
 });
 
+describe("profile duolingo", () => {
+  it("rejects a credit that is not a project", () => {
+    const profile = {
+      id: "me",
+      name: "N",
+      handle: "h",
+      headline: { "en-us": "H" },
+      summary: { "en-us": "S" },
+      duolingo: { username: "someone", project: "nope" },
+    };
+    expect(check({ "profile/profile.yaml": profile }).errors.join()).toContain('duolingo → "nope": no project');
+  });
+});
+
 describe("dates", () => {
   it("rejects an end before the start", () => {
     const result = check({

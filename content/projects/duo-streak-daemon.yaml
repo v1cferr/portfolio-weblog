@@ -1,0 +1,27 @@
+# Source: the owner, 2026-12-10 (ADR 0023), plus the private repository's README and the
+# dotfiles module that deploys it (modules/nixos/services/duo.nix), read the same day. The
+# repository is private, so the page has no code link. The web console stays on the LAN and
+# is not linked. Owner to review.
+id: duo-streak-daemon
+title: duo-streak-daemon
+state: active
+category: personal
+summary:
+  en-us: >-
+    A headless daemon that keeps my Duolingo streak alive: once a day it opens a practice
+    session in a real browser and a local model answers the exercises.
+  pt-br: >-
+    Um daemon headless que mantém minha ofensiva do Duolingo: uma vez por dia ele abre uma
+    sessão de prática num navegador de verdade e um modelo local responde os exercícios.
+# hook drafted from the README (2026-12-10); owner to review
+hook:
+  en-us: "A bot I built does my daily Duolingo practice, with a local model answering the exercises."
+  pt-br: "Um bot que eu construí faz minha prática diária no Duolingo, com um modelo local respondendo os exercícios."
+# proof from the README's "Status atual" and the dotfiles module on 2026-12-10; owner to review
+proof:
+  en-us: "1 run a day · local model, no API quota · declared in Nix"
+  pt-br: "1 execução por dia · modelo local, sem cota de API · declarado em Nix"
+# Stack read from the repository (pyproject, src/daemon, src/api, src/web, docker-compose.yml)
+# and the dotfiles module on 2026-12-10.
+technologies: [python, playwright, ollama, gemini-api, fastapi, nextjs, postgresql, docker, nix, ntfy]
+skills: [automation, ai-systems]
