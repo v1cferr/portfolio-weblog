@@ -1,9 +1,10 @@
 import { localize, type Source } from "@workspace/content";
-import { ArchiveIcon, ExternalLinkIcon } from "lucide-react";
+import { ArchiveIcon, BookMarkedIcon, ExternalLinkIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { ExternalLink } from "@/components/external-link";
 import { InfoTip } from "@/components/info-tip";
+import { IconChip } from "@/components/icon-chip";
 
 /**
  * The public documents behind a page, as numbered references: title,
@@ -17,7 +18,8 @@ export async function SourceList({ sources }: { sources: readonly Source[] }) {
   return (
     <section aria-labelledby="sources" className="space-y-3">
       <div className="flex items-center gap-1">
-        <h2 id="sources" className="text-xl font-semibold">
+        <h2 id="sources" className="flex items-center gap-2.5 text-xl font-semibold">
+          <IconChip icon={BookMarkedIcon} size="sm" />
           {t("sources")}
         </h2>
         <InfoTip align="start">{t("sourcesNote")}</InfoTip>

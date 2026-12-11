@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CopyLink } from "@/components/anchor/copy-link";
+import { IconChip } from "@/components/icon-chip";
 import { InfoTip } from "@/components/info-tip";
 import { storePath } from "@/lib/store-path";
 
@@ -82,15 +83,16 @@ export function SectionHeading({
   const linkable = anchor && id !== undefined;
   const Tag = level === 3 ? "h3" : "h2";
   return (
-    <div className={cn("relative mb-5 flex items-baseline justify-between gap-4", linkable && "group/anchor")}>
+    <div className={cn("relative mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1", linkable && "group/anchor")}>
       {branch}
       <Tag
         id={id}
         data-anchor={linkable ? "" : undefined}
+        data-section-heading=""
         className={cn("flex items-center gap-2.5 font-display font-semibold tracking-tight", level === 3 ? "text-xl" : "text-2xl")}
       >
         {Glyph !== undefined && (
-          <Glyph aria-hidden className={cn("size-5 self-center text-muted-foreground", branch !== undefined && "lg:hidden")} />
+          <IconChip icon={Glyph} size={level === 3 ? "sm" : "md"} className={cn(branch !== undefined && "lg:hidden")} />
         )}
         {children}
       </Tag>

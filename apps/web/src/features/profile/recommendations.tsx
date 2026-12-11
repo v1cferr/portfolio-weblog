@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/av
 import { Card, CardContent, CardFooter } from "@workspace/ui/components/card";
 import { CollapsibleContent, CollapsibleTrigger } from "@workspace/ui/components/collapsible";
 import { cn } from "@workspace/ui/lib/utils";
-import { ArrowUpRightIcon, ChevronDownIcon, LanguagesIcon } from "lucide-react";
+import { ArrowUpRightIcon, ChevronDownIcon, LanguagesIcon, MessageSquareQuoteIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { AnchorHeading } from "@/components/anchor/anchor-heading";
@@ -184,7 +184,7 @@ export async function RecommendationLinks({ items }: { items: readonly Published
   const t = await getTranslations("Recommendations");
   return (
     <section aria-labelledby="recommendations-here" className="space-y-3">
-      <AnchorHeading id="recommendations-here" className="text-xl font-semibold">
+      <AnchorHeading id="recommendations-here" icon={MessageSquareQuoteIcon} className="text-xl font-semibold">
         {t("fromThisPeriod")}
       </AnchorHeading>
       <ul className="grid gap-2 sm:grid-cols-2">

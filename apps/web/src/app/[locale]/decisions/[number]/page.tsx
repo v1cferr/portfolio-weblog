@@ -7,7 +7,7 @@ import {
   BreadcrumbSeparator,
 } from "@workspace/ui/components/breadcrumb";
 import { localize } from "@workspace/content";
-import { ExternalLinkIcon, FolderGit2Icon } from "lucide-react";
+import { CircleHelpIcon, ExternalLinkIcon, FolderGit2Icon } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -26,6 +26,7 @@ import { pageAlternates } from "@/lib/i18n";
 import { pageOpenGraph, siteOpenGraphImages } from "@/lib/metadata";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { IconLabel } from "@/components/icon-chip";
 
 /** The records are written in English only. */
 const RECORD_LOCALE = "en-us";
@@ -106,9 +107,9 @@ export default async function DecisionPage({ params }: PageProps<"/[locale]/deci
         </Morph>
         {why !== undefined && (
           <section aria-labelledby="why" className="glass space-y-1.5 rounded-2xl border p-5">
-            <h2 id="why" className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
+            <IconLabel as="h2" id="why" icon={CircleHelpIcon}>
               {t("why")}
-            </h2>
+            </IconLabel>
             <p className="text-lg text-pretty" lang={why.locale}>
               {why.value}
             </p>

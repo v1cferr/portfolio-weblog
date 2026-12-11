@@ -10,7 +10,20 @@ import {
 } from "@workspace/ui/components/breadcrumb";
 import { Separator } from "@workspace/ui/components/separator";
 import { localize, localizeList, type LocalizedList, type Resolved } from "@workspace/content";
-import { BookOpenTextIcon, ExternalLinkIcon } from "lucide-react";
+import {
+  BookOpenTextIcon,
+  ExternalLinkIcon,
+  FolderGit2Icon,
+  GitPullRequestIcon,
+  InfoIcon,
+  LayersIcon,
+  LightbulbIcon,
+  ListChecksIcon,
+  PaperclipIcon,
+  RotateCcwIcon,
+  TrendingUpIcon,
+  type LucideIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -65,12 +78,24 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/career/[
   };
 }
 
-function ListSection({ id, title, list, locale }: { id: string; title: string; list: LocalizedList; locale: Locale }): ReactNode {
+function ListSection({
+  id,
+  title,
+  list,
+  locale,
+  icon,
+}: {
+  id: string;
+  title: string;
+  list: LocalizedList;
+  locale: Locale;
+  icon: LucideIcon;
+}): ReactNode {
   const items = localizeList(list, locale);
   if (items === undefined) return null;
   return (
     <section aria-labelledby={id} className="space-y-3">
-      <AnchorHeading id={id} className="text-xl font-semibold">
+      <AnchorHeading id={id} icon={icon} className="text-xl font-semibold">
         {title}
       </AnchorHeading>
       <ul className="list-disc space-y-1.5 pl-5 marker:text-lane-career">
@@ -195,13 +220,19 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ca
       <div className="space-y-10">
         {context && (
           <section aria-labelledby="context" className="space-y-3">
-            <AnchorHeading id="context" className="text-xl font-semibold">
+            <AnchorHeading id="context" icon={InfoIcon} className="text-xl font-semibold">
               {t("context")}
             </AnchorHeading>
             <p lang={context.locale}>{context.value}</p>
           </section>
         )}
-        <ListSection id="responsibilities" title={t("responsibilities")} list={experience.responsibilities} locale={locale} />
+        <ListSection
+          id="responsibilities"
+          icon={ListChecksIcon}
+          title={t("responsibilities")}
+          list={experience.responsibilities}
+          locale={locale}
+        />
         {[...experience.positions]
           .reverse()
           .map((position) =>
@@ -211,15 +242,22 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ca
                 id={anchorId("responsibilities", position.start ?? localize(position.title, "en-us").value)}
                 title={t("positionResponsibilities", { title: localize(position.title, locale).value })}
                 list={position.responsibilities}
+                icon={ListChecksIcon}
                 locale={locale}
               />
             )
           )}
-        <ListSection id="contributions" title={t("contributions")} list={experience.contributions} locale={locale} />
-        <ListSection id="learnings" title={t("learnings")} list={experience.learnings} locale={locale} />
+        <ListSection
+          id="contributions"
+          icon={GitPullRequestIcon}
+          title={t("contributions")}
+          list={experience.contributions}
+          locale={locale}
+        />
+        <ListSection id="learnings" icon={LightbulbIcon} title={t("learnings")} list={experience.learnings} locale={locale} />
         {hindsight && (
           <section aria-labelledby="hindsight" className="space-y-3">
-            <AnchorHeading id="hindsight" className="text-xl font-semibold">
+            <AnchorHeading id="hindsight" icon={RotateCcwIcon} className="text-xl font-semibold">
               {t("hindsight")}
             </AnchorHeading>
             <p lang={hindsight.locale}>{hindsight.value}</p>
@@ -227,7 +265,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ca
         )}
         {impact && (
           <section aria-labelledby="impact" className="space-y-3">
-            <AnchorHeading id="impact" className="text-xl font-semibold">
+            <AnchorHeading id="impact" icon={TrendingUpIcon} className="text-xl font-semibold">
               {t("impact")}
             </AnchorHeading>
             <p lang={impact.locale}>{impact.value}</p>
@@ -236,7 +274,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ca
 
         {projects.length > 0 && (
           <section aria-labelledby="projects-here" className="space-y-3">
-            <AnchorHeading id="projects-here" className="text-xl font-semibold">
+            <AnchorHeading id="projects-here" icon={FolderGit2Icon} className="text-xl font-semibold">
               {t("projectsHere")}
             </AnchorHeading>
             <ul className="grid gap-4 sm:grid-cols-2">
@@ -253,7 +291,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ca
 
         {experience.technologies.length > 0 && (
           <section aria-labelledby="technologies" className="space-y-3">
-            <AnchorHeading id="technologies" className="text-xl font-semibold">
+            <AnchorHeading id="technologies" icon={LayersIcon} className="text-xl font-semibold">
               {common("technologies")}
             </AnchorHeading>
             <TechList ids={experience.technologies} label={common("technologies")} />
@@ -262,7 +300,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ca
 
         {experience.evidence.length > 0 && (
           <section aria-labelledby="evidence" className="space-y-3">
-            <AnchorHeading id="evidence" className="text-xl font-semibold">
+            <AnchorHeading id="evidence" icon={PaperclipIcon} className="text-xl font-semibold">
               {common("evidence")}
             </AnchorHeading>
             <ul className="space-y-1">

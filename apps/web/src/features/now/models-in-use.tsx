@@ -1,3 +1,4 @@
+import { BotIcon } from "lucide-react";
 import { localize, type ModelsInUse } from "@workspace/content";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@workspace/ui/components/item";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -19,7 +20,7 @@ export async function ModelsInUseSection({ models }: { models: ModelsInUse }) {
   const content = getContent();
   return (
     <section aria-labelledby="models">
-      <SectionHeading id="models" info={t("modelsInfo")}>
+      <SectionHeading id="models" icon={BotIcon} info={t("modelsInfo")}>
         {t("models")}
       </SectionHeading>
       <NowStamp date={models.updatedAt} className="-mt-3 mb-4" />

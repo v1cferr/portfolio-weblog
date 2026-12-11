@@ -3,7 +3,7 @@
 import { Button } from "@workspace/ui/components/button";
 import { type ChatContainerContext, ChatContainerContent, ChatContainerRoot } from "@workspace/ui/components/chat-container";
 import { PromptInput, PromptInputActions, PromptInputTextarea } from "@workspace/ui/components/prompt-input";
-import { ArrowUpIcon, SquareIcon, UserRoundIcon } from "lucide-react";
+import { ArrowUpIcon, LightbulbIcon, SquareIcon, UserRoundIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -77,7 +77,10 @@ export default function AskConversation({ onNavigate, onSearch }: { onNavigate: 
         <ChatContainerContent className="px-3 py-3 sm:px-4">
           {turns.length === 0 ? (
             <div className="flex flex-col gap-3">
-              <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t("suggestionsTitle")}</h3>
+              <h3 className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                <LightbulbIcon aria-hidden className="size-3.5 text-primary" />
+                {t("suggestionsTitle")}
+              </h3>
               <ul className="flex flex-col gap-2">
                 {suggestions.map((suggestion) => (
                   <li key={suggestion}>

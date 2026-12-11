@@ -1,4 +1,4 @@
-import { FolderGit2Icon } from "lucide-react";
+import { ArchiveIcon, FolderGit2Icon } from "lucide-react";
 import type { GitHubRepo } from "@workspace/github";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -76,7 +76,7 @@ export default async function ProjectsPage() {
 
       {uncurated.length > 0 && (
         <section aria-labelledby="uncurated" className="mt-20">
-          <SectionHeading id="uncurated" info={t("uncuratedDescription")}>
+          <SectionHeading id="uncurated" icon={ArchiveIcon} info={t("uncuratedDescription")}>
             {t("uncurated")}
           </SectionHeading>
           {/* The first few stay in view; the rest fold away, newest first either way. */}

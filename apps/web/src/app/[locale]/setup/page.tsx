@@ -1,5 +1,15 @@
 import { localize, type SetupPhotoKind } from "@workspace/content";
-import { ExternalLinkIcon, MonitorIcon } from "lucide-react";
+import {
+  ArchiveIcon,
+  CameraIcon,
+  CpuIcon,
+  ExternalLinkIcon,
+  KeyboardIcon,
+  ListTodoIcon,
+  MonitorIcon,
+  PackageIcon,
+  type LucideIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -37,6 +47,14 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { type: "website", ...pageOpenGraph(locale, "/setup") },
   };
 }
+
+/** The icon of each parts group on this page; a group added later falls back to a box. */
+const GROUP_ICONS: Partial<Record<string, LucideIcon>> = {
+  components: CpuIcon,
+  peripherals: KeyboardIcon,
+  planned: ListTodoIcon,
+  retired: ArchiveIcon,
+};
 
 export default async function SetupPage() {
   const locale = await getLocale();
@@ -80,7 +98,7 @@ export default async function SetupPage() {
             const title = localize(group.title, locale);
             return (
               <section key={group.id} aria-labelledby={`setup-${group.id}`}>
-                <SectionHeading id={`setup-${group.id}`}>
+                <SectionHeading id={`setup-${group.id}`} icon={GROUP_ICONS[group.id] ?? PackageIcon}>
                   <span lang={title.locale}>{title.value}</span>
                 </SectionHeading>
                 {group.items.some((item) => item.until !== undefined) ? (
@@ -196,7 +214,9 @@ export default async function SetupPage() {
       {setup.vscodeExtensions !== undefined && <VscodeExtensions extensions={setup.vscodeExtensions} />}
       {photos.length > 0 && (
         <section aria-labelledby="setup-photos" className="mt-14">
-          <SectionHeading id="setup-photos">{t("photos")}</SectionHeading>
+          <SectionHeading id="setup-photos" icon={CameraIcon}>
+            {t("photos")}
+          </SectionHeading>
           <PhotoTabs
             legacy={{ gallery: "setup", photos: legacyPhotos }}
             tabs={photoTabs.map(({ kind, photos: entries }) => ({

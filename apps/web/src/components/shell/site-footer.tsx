@@ -1,9 +1,22 @@
-import { ArrowUpIcon } from "lucide-react";
+import {
+  ArrowUpIcon,
+  CompassIcon,
+  FolderGit2Icon,
+  HammerIcon,
+  MilestoneIcon,
+  MonitorIcon,
+  RadioIcon,
+  RssIcon,
+  ScrollTextIcon,
+  WrenchIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { cn } from "@workspace/ui/lib/utils";
 
+import { GITHUB_MARK, Icon } from "@/components/icon";
 import { NAV_SECTION } from "@/components/page-transition";
 import { SocialLinks } from "@/components/social-links";
 import { Link } from "@/i18n/navigation";
@@ -14,14 +27,17 @@ import { REPOSITORY_URL } from "@/lib/site";
 import { ExternalLink } from "@/components/external-link";
 
 // At least 24px tall (WCAG 2.2, 2.5.8): these links sit in lists, not inside a sentence.
-const linkClass = "inline-flex min-h-6 items-center hover:text-foreground";
+const linkClass = "group/link inline-flex min-h-6 items-center gap-2 hover:text-foreground";
+/** A footer link's icon: muted until the link is hovered or focused, then it lifts (ADR 0007). */
+const iconClass = "icon-lift icon-muted size-3.5";
 const inlineLinkClass = "underline underline-offset-4 hover:text-foreground";
 
 /** A titled group of footer links: its own <nav>, named by the title. */
-function FooterGroup({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function FooterGroup({ id, title, icon: Glyph, children }: { id: string; title: string; icon: LucideIcon; children: ReactNode }) {
   return (
     <nav aria-labelledby={id} className="space-y-2">
-      <p id={id} className="text-xs font-medium tracking-wide text-foreground/80 uppercase">
+      <p id={id} className="flex items-center gap-2 text-xs font-medium tracking-wide text-foreground/80 uppercase">
+        <Glyph aria-hidden strokeWidth={1.75} className="size-3.5 text-primary" />
         {title}
       </p>
       <ul className="space-y-1">{children}</ul>
@@ -48,41 +64,48 @@ export async function SiteFooter() {
           {/* One row, never wrapped: seven 32px buttons fit in 260px. */}
           <SocialLinks links={profile.links} label={t("elsewhere")} size="sm" className="flex-nowrap" />
         </div>
-        <FooterGroup id="footer-follow" title={t("follow")}>
+        <FooterGroup id="footer-follow" icon={RadioIcon} title={t("follow")}>
           <li>
             <Link className={linkClass} href="/now" transitionTypes={NAV_SECTION}>
+              <CompassIcon aria-hidden className={iconClass} />
               {t("now")}
             </Link>
           </li>
           <li>
             <Link className={linkClass} href="/next" transitionTypes={NAV_SECTION}>
+              <MilestoneIcon aria-hidden className={iconClass} />
               {t("next")}
             </Link>
           </li>
           <li>
             <a className={linkClass} href={`/${locale}/weblog/rss.xml`}>
+              <RssIcon aria-hidden className={iconClass} />
               {t("rss")}
             </a>
           </li>
         </FooterGroup>
-        <FooterGroup id="footer-behind" title={t("behindTheScenes")}>
+        <FooterGroup id="footer-behind" icon={WrenchIcon} title={t("behindTheScenes")}>
           <li>
             <Link className={linkClass} href="/weblog/how-this-site-is-built" transitionTypes={NAV_SECTION}>
+              <HammerIcon aria-hidden className={iconClass} />
               {t("howBuilt")}
             </Link>
           </li>
           <li>
             <Link className={linkClass} href="/decisions" transitionTypes={NAV_SECTION}>
+              <ScrollTextIcon aria-hidden className={iconClass} />
               {t("decisions")}
             </Link>
           </li>
           <li>
             <Link className={linkClass} href="/setup" transitionTypes={NAV_SECTION}>
+              <MonitorIcon aria-hidden className={iconClass} />
               {nav("setup")}
             </Link>
           </li>
           <li>
             <ExternalLink className={linkClass} href={REPOSITORY_URL}>
+              <Icon icon={GITHUB_MARK} fallback={FolderGit2Icon} className={iconClass} />
               {t("repository")}
             </ExternalLink>
           </li>
@@ -150,7 +173,7 @@ export async function SiteFooter() {
           It sits level with the first colophon line, above the Ask launcher floating in the bottom corner.
         */}
         <a className={cn(linkClass, "shrink-0 gap-1.5 sm:mt-4")} href="#top">
-          <ArrowUpIcon aria-hidden className="size-3.5" />
+          <ArrowUpIcon aria-hidden className="icon-up size-3.5" />
           {t("backToTop")}
         </a>
       </div>

@@ -1,5 +1,5 @@
 import { cn } from "@workspace/ui/lib/utils";
-import { ArrowRightIcon, ChevronRightIcon, CompassIcon, MapPinIcon } from "lucide-react";
+import { ArrowRightIcon, ChevronRightIcon, CompassIcon, HistoryIcon, MapPinIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
@@ -100,7 +100,9 @@ export default async function NowPage() {
 
           {earlier.length > 0 && (
             <section aria-labelledby="earlier">
-              <SectionHeading id="earlier">{t("earlier")}</SectionHeading>
+              <SectionHeading id="earlier" icon={HistoryIcon}>
+                {t("earlier")}
+              </SectionHeading>
               <ol className="divide-y border-y">
                 {earlier.map((entry) => {
                   const written = writtenNow(entry, locale);

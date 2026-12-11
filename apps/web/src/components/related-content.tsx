@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon } from "lucide-react";
+import { ArrowUpRightIcon, Link2Icon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
@@ -30,7 +30,9 @@ export async function RelatedContent({ id, exclude = [] }: { id: string; exclude
   if (items.length === 0) return null;
   return (
     <section aria-labelledby="related" className="mt-14">
-      <SectionHeading id="related">{t("related")}</SectionHeading>
+      <SectionHeading id="related" icon={Link2Icon}>
+        {t("related")}
+      </SectionHeading>
       <ul className="grid gap-3 sm:grid-cols-2">
         {items.map((entity) => {
           if (entity?.href === undefined) return null;

@@ -179,7 +179,7 @@ export default async function EducationPage() {
       <SectionJsonLd namespace="Education" path="/education" />
       <PageHeader source={{ path: "education" }} icon={GraduationCapIcon} title={t("title")} description={t("description")} />
 
-      {education.length === 0 && certifications.length === 0 && <p className="text-muted-foreground">{t("empty")}</p>}
+      {education.length === 0 && certifications.length === 0 && <EmptyState icon={GraduationCapIcon} title={t("empty")} />}
 
       {group("degrees", GraduationCapIcon, t("degrees"), degrees)}
 
