@@ -9,7 +9,23 @@ import {
 } from "@workspace/ui/components/breadcrumb";
 import { Button } from "@workspace/ui/components/button";
 import { localize, localizeList } from "@workspace/content";
-import { ArrowRightIcon, FolderGit2Icon, InfoIcon, LayersIcon, LightbulbIcon, ScrollTextIcon, TargetIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  Building2Icon,
+  CalendarCheckIcon,
+  CalendarPlusIcon,
+  CodeXmlIcon,
+  FolderGit2Icon,
+  GitBranchPlusIcon,
+  GitCommitHorizontalIcon,
+  InfoIcon,
+  LayersIcon,
+  LightbulbIcon,
+  ScrollTextIcon,
+  TargetIcon,
+  UsersIcon,
+  type LucideIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -68,10 +84,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
   };
 }
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
+function Fact({ label, icon: Glyph, children }: { label: string; icon: LucideIcon; children: ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-4 py-2">
-      <dt className="shrink-0 text-sm text-muted-foreground">{label}</dt>
+      <dt className="flex shrink-0 items-center gap-1.5 self-center text-sm text-muted-foreground">
+        <Glyph aria-hidden strokeWidth={1.75} className="size-3.5 text-primary" />
+        {label}
+      </dt>
       <dd className="text-right text-sm">{children}</dd>
     </div>
   );
@@ -280,7 +299,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <dl className="divide-y border-y">
             {builtAt.length > 0 && (
-              <Fact label={t("builtAt")}>
+              <Fact label={t("builtAt")} icon={Building2Icon}>
                 <span className="inline-flex flex-col items-end gap-0.5">
                   {builtAt.map((job) => (
                     <Link key={job.id} href={job.href} className="underline underline-offset-4 hover:text-lane-career">
@@ -291,30 +310,36 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               </Fact>
             )}
             {caseStudy === undefined && project.startedAt !== undefined && (
-              <Fact label={t("started")}>
+              <Fact label={t("started")} icon={CalendarPlusIcon}>
                 <PartialDate date={project.startedAt} />
               </Fact>
             )}
             {caseStudy === undefined && project.endedAt !== undefined && (
-              <Fact label={t("ended")}>
+              <Fact label={t("ended")} icon={CalendarCheckIcon}>
                 <PartialDate date={project.endedAt} />
               </Fact>
             )}
             {repo !== undefined && (
               <>
-                {repo.language !== null && languages === undefined && <Fact label={t("language")}>{repo.language}</Fact>}
-                <Fact label={t("repositoryCreated")}>
+                {repo.language !== null && languages === undefined && (
+                  <Fact label={t("language")} icon={CodeXmlIcon}>
+                    {repo.language}
+                  </Fact>
+                )}
+                <Fact label={t("repositoryCreated")} icon={GitBranchPlusIcon}>
                   <PartialDate date={repo.created_at.slice(0, 10)} />
                 </Fact>
                 {repo.pushed_at !== null && (
-                  <Fact label={t("lastPush")}>
+                  <Fact label={t("lastPush")} icon={GitCommitHorizontalIcon}>
                     <PartialDate date={repo.pushed_at.slice(0, 10)} />
                   </Fact>
                 )}
               </>
             )}
             {project.collaborators.length > 0 && (
-              <Fact label={t("collaborators")}>{project.collaborators.map((person) => person.name).join(", ")}</Fact>
+              <Fact label={t("collaborators")} icon={UsersIcon}>
+                {project.collaborators.map((person) => person.name).join(", ")}
+              </Fact>
             )}
           </dl>
 

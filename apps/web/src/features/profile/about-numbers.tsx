@@ -1,4 +1,4 @@
-import { HashIcon } from "lucide-react";
+import { AwardIcon, BriefcaseBusinessIcon, FolderGit2Icon, HashIcon, PenLineIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { SectionHeading } from "@/components/page-header";
@@ -19,10 +19,10 @@ export async function AboutNumbers() {
     .sort()[0]
     ?.slice(0, 4);
   const stats = [
-    { value: experiences.length, label: t("numbers.experiences"), href: "/career" },
-    { value: content.getProjects().length, label: t("numbers.projects"), href: "/projects" },
-    { value: content.getPosts(locale).length, label: t("numbers.posts"), href: "/weblog" },
-    { value: content.getCertifications().length, label: t("numbers.certificates"), href: "/education#certifications" },
+    { value: experiences.length, label: t("numbers.experiences"), href: "/career", icon: BriefcaseBusinessIcon },
+    { value: content.getProjects().length, label: t("numbers.projects"), href: "/projects", icon: FolderGit2Icon },
+    { value: content.getPosts(locale).length, label: t("numbers.posts"), href: "/weblog", icon: PenLineIcon },
+    { value: content.getCertifications().length, label: t("numbers.certificates"), href: "/education#certifications", icon: AwardIcon },
   ].filter((stat) => stat.value > 0);
   if (stats.length === 0) return null;
 
@@ -35,7 +35,8 @@ export async function AboutNumbers() {
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {stats.map((stat) => (
           <li key={stat.href} className="glass rounded-xl border">
-            <Link href={stat.href} className="flex flex-col gap-0.5 p-3 hover:text-foreground">
+            <Link href={stat.href} className="group/link flex flex-col gap-0.5 p-3 hover:text-foreground">
+              <stat.icon aria-hidden strokeWidth={1.75} className="icon-lift size-4 text-primary" />
               <span className="font-mono text-2xl font-semibold tabular-nums">{stat.value}</span>
               <span className="text-xs text-muted-foreground">{stat.label}</span>
             </Link>

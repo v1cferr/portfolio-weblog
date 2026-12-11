@@ -2,7 +2,7 @@
 
 import { Button } from "@workspace/ui/components/button";
 import { Markdown } from "@workspace/ui/components/markdown";
-import { InfoIcon, SearchIcon, SparklesIcon } from "lucide-react";
+import { BookMarkedIcon, InfoIcon, MessageCircleQuestionIcon, SearchIcon, SparklesIcon } from "lucide-react";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { type ComponentProps, useMemo } from "react";
@@ -160,7 +160,10 @@ function FollowUps({ questions, heading }: { questions: string[]; heading?: stri
   const { ask, busy } = useAsk();
   return (
     <section className="flex flex-col gap-2" data-testid="ask-follow-ups">
-      <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{heading ?? t("more")}</h3>
+      <h3 className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+        <MessageCircleQuestionIcon aria-hidden className="size-3.5 text-primary" />
+        {heading ?? t("more")}
+      </h3>
       <ul className="flex flex-wrap gap-2">
         {questions.map((question) => (
           <li key={question} className="max-w-full">
@@ -229,7 +232,10 @@ function SourceList({ sources, heading, onNavigate }: { sources: AskSource[]; he
   if (sources.length === 0) return null;
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{heading}</h3>
+      <h3 className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+        <BookMarkedIcon aria-hidden className="size-3.5 text-primary" />
+        {heading}
+      </h3>
       <ul className="flex flex-col gap-2">
         {sources.map((source) => (
           <li key={source.url}>
