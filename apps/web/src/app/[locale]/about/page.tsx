@@ -41,6 +41,7 @@ import { RecommendationCard } from "@/features/profile/recommendations";
 import { Trajectory } from "@/features/profile/trajectory";
 import { Volunteering } from "@/features/profile/volunteering";
 import { PostTocAside, PostTocDisclosure } from "@/features/weblog/post-toc";
+import { ReadingProgress } from "@/features/weblog/reading-progress";
 import { Link } from "@/i18n/navigation";
 import { getContent } from "@/lib/content";
 import { ownerTitle } from "@/lib/current-role";
@@ -161,6 +162,7 @@ export default async function AboutPage() {
         {profile.photo !== undefined && <Avatar name={profile.name} caption="victor@hub:~$ whoami" className="w-44" />}
       </div>
 
+      <ReadingProgress targetId="about-chapters" />
       <PostTocDisclosure entries={chapters} label={t("onThisPage")} stateId="about-toc" testId="about-toc-mobile" />
 
       <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-start lg:gap-14">
@@ -168,7 +170,7 @@ export default async function AboutPage() {
           <PostTocAside entries={chapters} label={t("onThisPage")} testId="about-toc" />
         </aside>
 
-        <div className="space-y-14">
+        <div id="about-chapters" className="space-y-14">
           <Chapter id="who" icon={UserRoundIcon} title={t("chapters.who")}>
             <div className="max-w-3xl space-y-5 text-lg leading-relaxed" lang={about?.locale}>
               {about?.value.map((paragraph) => (
