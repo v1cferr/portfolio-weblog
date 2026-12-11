@@ -9,7 +9,7 @@ import {
 } from "@workspace/ui/components/breadcrumb";
 import { Button } from "@workspace/ui/components/button";
 import { localize, localizeList } from "@workspace/content";
-import { ArrowRightIcon, FolderGit2Icon, InfoIcon, ScrollTextIcon } from "lucide-react";
+import { ArrowRightIcon, FolderGit2Icon, InfoIcon, LayersIcon, LightbulbIcon, ScrollTextIcon, TargetIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -39,6 +39,7 @@ import { pageOpenGraph } from "@/lib/metadata";
 import { ExternalLink } from "@/components/external-link";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { IconChip } from "@/components/icon-chip";
 
 /** This site's own project: its case study links the "how this site is built" post. */
 const SITE_PROJECT = "portfolio-weblog";
@@ -237,7 +238,10 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             <div className="space-y-10">
               {problem && (
                 <section className="space-y-3">
-                  <h2 className="text-xl font-semibold">{t("problem")}</h2>
+                  <h2 className="flex items-center gap-2.5 text-xl font-semibold">
+                    <IconChip icon={TargetIcon} size="sm" />
+                    {t("problem")}
+                  </h2>
                   <p lang={problem.locale}>{problem.value}</p>
                 </section>
               )}
@@ -248,7 +252,10 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               )}
               {learnings && (
                 <section className="space-y-3">
-                  <h2 className="text-xl font-semibold">{t("learnings")}</h2>
+                  <h2 className="flex items-center gap-2.5 text-xl font-semibold">
+                    <IconChip icon={LightbulbIcon} size="sm" />
+                    {t("learnings")}
+                  </h2>
                   <ul className="list-disc space-y-1.5 pl-5 marker:text-lane-project" lang={learnings.locale}>
                     {learnings.value.map((item) => (
                       <li key={item}>{item}</li>
@@ -258,7 +265,10 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               )}
               {project.technologies.length > 0 && (
                 <section className="space-y-3">
-                  <h2 className="text-xl font-semibold">{common("technologies")}</h2>
+                  <h2 className="flex items-center gap-2.5 text-xl font-semibold">
+                    <IconChip icon={LayersIcon} size="sm" />
+                    {common("technologies")}
+                  </h2>
                   <TechList ids={project.technologies} label={common("technologies")} />
                 </section>
               )}

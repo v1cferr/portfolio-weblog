@@ -1,6 +1,18 @@
 import { Card, CardContent, CardHeader } from "@workspace/ui/components/card";
 import { localize, localizeList, type CaseStudy, type Locale, type LocalizedList, type LocalizedText } from "@workspace/content";
-import { ChevronDownIcon, ExternalLinkIcon, ScrollTextIcon } from "lucide-react";
+import {
+  ChevronDownIcon,
+  CompassIcon,
+  ExternalLinkIcon,
+  HammerIcon,
+  LightbulbIcon,
+  LockIcon,
+  MilestoneIcon,
+  ScaleIcon,
+  ScrollTextIcon,
+  SparklesIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
@@ -8,6 +20,7 @@ import { ExternalLink } from "@/components/external-link";
 import { SessionDetails } from "@/components/session-disclosure";
 import { Link } from "@/i18n/navigation";
 import { onSiteDecisionPath } from "@/lib/decision-links";
+import { IconChip } from "@/components/icon-chip";
 
 /*
  * A project's case study in two layers (ADR 0014): the TL;DR card on the first
@@ -127,10 +140,11 @@ export async function CaseStudySummary({
   );
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Section({ id, title, icon, children }: { id: string; title: string; icon: LucideIcon; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="space-y-3">
-      <h2 id={id} className="text-xl font-semibold">
+      <h2 id={id} className="flex items-center gap-2.5 text-xl font-semibold">
+        <IconChip icon={icon} size="sm" />
         {title}
       </h2>
       {children}
@@ -174,14 +188,14 @@ export async function CaseStudyDeepDive({
   return (
     <div className="space-y-10">
       {motivation !== undefined && (
-        <Section id="motivation" title={t("motivation")}>
+        <Section id="motivation" icon={SparklesIcon} title={t("motivation")}>
           <p className="leading-relaxed text-pretty" lang={motivation.locale}>
             {motivation.value}
           </p>
         </Section>
       )}
       {(constraints !== undefined || nonGoals !== undefined) && (
-        <Section id="constraints" title={t("constraints")}>
+        <Section id="constraints" icon={LockIcon} title={t("constraints")}>
           {constraints !== undefined && <Bullets items={constraints} />}
           {nonGoals !== undefined && (
             <>
@@ -192,13 +206,13 @@ export async function CaseStudyDeepDive({
         </Section>
       )}
       {approach !== undefined && (
-        <Section id="approach" title={t("approach")}>
+        <Section id="approach" icon={CompassIcon} title={t("approach")}>
           <p className="leading-relaxed text-pretty" lang={approach.locale}>
             {approach.value}
           </p>
         </Section>
       )}
-      <Section id="decisions" title={t("decisions")}>
+      <Section id="decisions" icon={ScaleIcon} title={t("decisions")}>
         <ul className="space-y-3">
           {caseStudy.decisions.map((decision, index) => {
             const title = localize(decision.title, locale);
@@ -251,7 +265,7 @@ export async function CaseStudyDeepDive({
         </ul>
       </Section>
       {(howBuilt !== undefined || quality !== undefined) && (
-        <Section id="how-built" title={t("howBuilt")}>
+        <Section id="how-built" icon={HammerIcon} title={t("howBuilt")}>
           {howBuilt !== undefined && (
             <p className="leading-relaxed text-pretty" lang={howBuilt.locale}>
               {howBuilt.value}
@@ -267,12 +281,12 @@ export async function CaseStudyDeepDive({
         </Section>
       )}
       {lessons !== undefined && (
-        <Section id="lessons" title={t("lessons")}>
+        <Section id="lessons" icon={LightbulbIcon} title={t("lessons")}>
           <Bullets items={lessons} />
         </Section>
       )}
       {next !== undefined && (
-        <Section id="next" title={t("next")}>
+        <Section id="next" icon={MilestoneIcon} title={t("next")}>
           <Bullets items={next} />
         </Section>
       )}

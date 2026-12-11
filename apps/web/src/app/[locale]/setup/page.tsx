@@ -1,5 +1,5 @@
 import { localize, type SetupPhotoKind } from "@workspace/content";
-import { ExternalLinkIcon, MonitorIcon } from "lucide-react";
+import { CameraIcon, ExternalLinkIcon, MonitorIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -196,7 +196,9 @@ export default async function SetupPage() {
       {setup.vscodeExtensions !== undefined && <VscodeExtensions extensions={setup.vscodeExtensions} />}
       {photos.length > 0 && (
         <section aria-labelledby="setup-photos" className="mt-14">
-          <SectionHeading id="setup-photos">{t("photos")}</SectionHeading>
+          <SectionHeading id="setup-photos" icon={CameraIcon}>
+            {t("photos")}
+          </SectionHeading>
           <PhotoTabs
             legacy={{ gallery: "setup", photos: legacyPhotos }}
             tabs={photoTabs.map(({ kind, photos: entries }) => ({

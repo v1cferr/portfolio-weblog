@@ -1,3 +1,4 @@
+import { TagIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -46,7 +47,7 @@ export default async function TagPage({ params }: PageProps<"/[locale]/weblog/ta
   if (posts.length === 0) notFound();
   return (
     <PageTransition>
-      <PageHeader source={{ path: "weblog" }} title={t("taggedWith", { tag })}>
+      <PageHeader source={{ path: "weblog" }} icon={TagIcon} title={t("taggedWith", { tag })}>
         <Link href="/weblog" transitionTypes={NAV_BACK} className="text-sm text-muted-foreground hover:text-foreground">
           ← {t("title")}
         </Link>
