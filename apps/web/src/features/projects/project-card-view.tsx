@@ -59,16 +59,19 @@ export interface ProjectCardData {
  * link so their tooltips still open.
  *
  * `eager` is for the first row on screen: its cover loads at once with high
- * priority, every other one lazily.
+ * priority, every other one lazily. `morph` is off where another copy of the
+ * same project carries the view-transition name (a hidden catalog tab).
  */
 export function ProjectCardView({
   project,
   techLimit = 4,
   eager = false,
+  morph = true,
 }: {
   project: ProjectCardData;
   techLimit?: number;
   eager?: boolean;
+  morph?: boolean;
 }) {
   const t = useTranslations("Common");
   // One icon per distinct logo (Nix and NixOS share one); the limit and "+N" count icons.
@@ -106,7 +109,7 @@ export function ProjectCardView({
             </Badge>
           )}
         </div>
-        <Morph kind="project" id={project.id}>
+        <Morph kind="project" id={project.id} enabled={morph}>
           <h3 className="w-fit text-lg leading-snug font-semibold text-balance">
             <Link
               href={`/projects/${project.id}`}

@@ -186,7 +186,7 @@ export function ProjectCatalog({ projects, technologies }: CatalogProps) {
                   {shown.map((project, index) => (
                     <li key={project.id}>
                       {/* The first row is on screen at load: its covers come first; the rest wait. */}
-                      <ProjectCardView project={project} eager={index < 3} />
+                      <ProjectCardView project={project} eager={index < 3} morph={key === view} />
                     </li>
                   ))}
                 </ul>
@@ -204,6 +204,9 @@ export function ProjectCatalog({ projects, technologies }: CatalogProps) {
             ) : (
               <Timeline
                 projects={shown}
+                // Every panel is in the HTML, so a project shows up in several of them; only the
+                // visible one names its entries, or React sees the same view-transition name twice.
+                morph={key === view}
                 locale={locale}
                 label={t(`tabs.${key}`)}
                 headerless={count === shown.length}
@@ -234,6 +237,7 @@ export function ProjectCatalog({ projects, technologies }: CatalogProps) {
 /** A tab's projects on a newest-first timeline grouped by year. */
 function Timeline({
   projects,
+  morph,
   locale,
   label,
   headerless,
@@ -242,6 +246,8 @@ function Timeline({
   empty,
 }: {
   projects: ProjectCardData[];
+  /** Whether this tab is the visible one, the only one whose entries carry view-transition names. */
+  morph: boolean;
   locale: string;
   label: string;
   /** The tab already says how many: no count line unless a technology narrows it. */
@@ -279,9 +285,7 @@ function Timeline({
               entries={items.map((project) => ({
                 key: project.id,
                 node: project.date === undefined || project.dateFromRepository ? "undated" : "past",
-                children: (
-                  <ProjectRow project={project} date={project.date && formatDayMonth(project.date, locale)} morph={!project.featured} />
-                ),
+                children: <ProjectRow project={project} date={project.date && formatDayMonth(project.date, locale)} morph={morph} />,
               }))}
             />
           </section>
