@@ -307,3 +307,26 @@ renders were the runners-up.
 An e2e test checks, in both themes, that the dither layer is hidden from
 assistive technology, uses that theme's mask, and that the mask stays under 10
 KB; and that focus shows the whole photo.
+
+## Revision (2026-12-11, icon system)
+
+The owner found the site's icons uneven: some section headings had one, their
+siblings did not, and labels, footer links and facts had none. After comparing
+three treatments in a prototype, the owner chose the chip.
+
+- **One family:** Lucide for every interface icon, stroke 1.75 where the icon is
+  new. Brand marks stay official (Simple Icons, Devicon), never a Lucide
+  stand-in.
+- **Headings:** every section heading carries its icon in a soft accent tile
+  (`IconChip` in `components/icon-chip.tsx`): `size-8` beside an h2, `size-7`
+  beside an h3 or a compact title such as the career and project detail
+  sections, the icon in `--primary`. `SectionHeading` and `AnchorHeading` take
+  it through their `icon` prop.
+- **Labels:** small uppercase labels (footer group titles, the Ask chat's
+  suggestions, follow-ups and sources, an ADR's "why") pair a `size-3.5` icon in
+  `--primary` with the text (`IconLabel`).
+- **Links and facts:** footer links and the About number tiles carry a muted
+  icon that lifts on hover (`icon-lift icon-muted`); project facts get a
+  `size-3.5` accent icon. Back to top uses `icon-up`.
+- **Decorative:** every icon is `aria-hidden`; the text beside it names the
+  thing. No icon replaces a label.

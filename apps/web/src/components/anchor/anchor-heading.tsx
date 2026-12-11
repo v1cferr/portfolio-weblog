@@ -29,7 +29,7 @@ export function AnchorHeading({
 }) {
   return (
     <div className={cn("group/anchor flex items-baseline gap-1", wrapperClassName)}>
-      <Tag id={id} data-anchor="" className={cn(icon !== undefined && "flex items-center gap-2.5", className)}>
+      <Tag id={id} data-anchor="" data-section-heading="" className={cn(icon !== undefined && "flex items-center gap-2.5", className)}>
         {icon !== undefined && <IconChip icon={icon} size="sm" />}
         {children}
       </Tag>
