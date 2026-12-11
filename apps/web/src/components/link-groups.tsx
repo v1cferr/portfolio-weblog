@@ -30,7 +30,7 @@ export async function LinkGroups({ links }: { links: readonly Link[] }) {
     <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[11rem_minmax(0,1fr)]" data-testid="link-groups">
       {groups.map(({ id, icon: Glyph, links: items }) => (
         <div key={id} className="contents">
-          <dt className="flex items-center gap-2 pt-1.5 text-sm text-muted-foreground">
+          <dt className="flex items-center gap-2 self-start pt-2 text-sm text-muted-foreground">
             <Glyph aria-hidden className="size-4 text-primary" />
             {t(id)}
           </dt>

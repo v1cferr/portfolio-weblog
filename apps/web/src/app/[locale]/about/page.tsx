@@ -149,26 +149,26 @@ export default async function AboutPage() {
       {about?.isFallback === true && <FallbackNotice requested={locale} actual={about.locale} />}
 
       {/* The TL;DR: who, what and where to follow, before any chapter. */}
-      <div className="mb-12 grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_14rem]">
+      <div className="mb-12 grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_11rem]">
         <div className="space-y-5">
           <p className="max-w-2xl text-xl leading-relaxed text-pretty" lang={summary.locale} data-testid="about-summary">
             {summary.value}
           </p>
           <SocialLinks links={profile.links} label={t("elsewhere")} size="sm" tinted />
         </div>
-        {profile.photo !== undefined && <Avatar name={profile.name} caption="victor@hub:~$ whoami" className="w-56" />}
+        {profile.photo !== undefined && <Avatar name={profile.name} caption="victor@hub:~$ whoami" className="w-44" />}
       </div>
 
       <PostTocDisclosure entries={chapters} label={t("onThisPage")} stateId="about-toc" testId="about-toc-mobile" />
 
-      <div className="lg:grid lg:grid-cols-[12rem_minmax(0,46rem)] lg:items-start lg:gap-14">
+      <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-start lg:gap-14">
         <aside className="hidden h-full lg:block">
           <PostTocAside entries={chapters} label={t("onThisPage")} testId="about-toc" />
         </aside>
 
         <div className="space-y-14">
           <Chapter id="who" icon={UserRoundIcon} title={t("chapters.who")}>
-            <div className="space-y-5 text-lg leading-relaxed" lang={about?.locale}>
+            <div className="max-w-3xl space-y-5 text-lg leading-relaxed" lang={about?.locale}>
               {about?.value.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -179,7 +179,7 @@ export default async function AboutPage() {
                 <SectionHeading id="motivation" level={3} icon={SparklesIcon}>
                   {t("motivation")}
                 </SectionHeading>
-                <div className="space-y-5 text-lg leading-relaxed" lang={motivation.locale}>
+                <div className="max-w-3xl space-y-5 text-lg leading-relaxed" lang={motivation.locale}>
                   {motivation.value.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -311,10 +311,7 @@ export default async function AboutPage() {
 
           <Chapter id="path" icon={RouteIcon} title={t("chapters.path")}>
             {profile.trajectory.length > 0 && (
-              <section aria-labelledby="trajectory">
-                <SectionHeading id="trajectory" level={3} icon={RouteIcon}>
-                  {t("trajectory")}
-                </SectionHeading>
+              <section id="trajectory" aria-label={t("trajectory")}>
                 <Trajectory steps={profile.trajectory} label={t("trajectory")} />
               </section>
             )}
@@ -338,7 +335,7 @@ export default async function AboutPage() {
 
           <Chapter id="personal" icon={CoffeeIcon} title={t("chapters.personal")}>
             {profile.quotes.length > 0 && (
-              <section aria-labelledby="quotes">
+              <section aria-labelledby="quotes" className="max-w-3xl">
                 <SectionHeading id="quotes" level={3} icon={QuoteIcon}>
                   {t("quotes")}
                 </SectionHeading>
