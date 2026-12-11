@@ -68,8 +68,11 @@ export const Link = z.strictObject({
   url: z.url({ protocol: /^https?$|^mailto$/ }),
   kind: z.enum(["website", "repository", "demo", "article", "profile", "email", "certificate", "other"]).default("other"),
   icon: IconRef.optional(),
+  /** Why someone would follow a profile link; the About page groups its "Elsewhere" list by it. */
+  group: z.enum(["code", "writing", "social", "credentials", "other", "contact"]).optional(),
 });
 export type Link = z.infer<typeof Link>;
+export type LinkGroup = NonNullable<Link["group"]>;
 
 /**
  * A dated step inside a longer entry (a module finished, a phase passed),

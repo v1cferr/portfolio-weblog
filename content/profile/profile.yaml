@@ -253,35 +253,53 @@ focus:
     - Automação de fluxos do dia a dia
 
 links:
-  - { label: GitHub, url: "https://github.com/v1cferr", kind: profile, icon: "si:github" }
-  - { label: LinkedIn, url: "https://www.linkedin.com/in/v1cferr", kind: profile, icon: "dv:linkedin" }
-  - { label: X, url: "https://x.com/v1cferr", kind: profile, icon: "si:x" }
-  - { label: Email, url: "mailto:dev.victorferreira@gmail.com", kind: email, icon: "lucide:mail" }
-  - { label: Microsoft Learn, url: "https://learn.microsoft.com/en-us/users/v1cferr", kind: profile, icon: "lucide:graduation-cap" }
-  - { label: Frontend Mentor, url: "https://www.frontendmentor.io/profile/v1cferr", kind: profile, icon: "si:frontendmentor" }
-  - { label: Monkeytype, url: "https://monkeytype.com/profile/v1cferr", kind: profile, icon: "si:monkeytype" }
+  - { label: GitHub, url: "https://github.com/v1cferr", kind: profile, icon: "si:github", group: code }
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/v1cferr", kind: profile, icon: "dv:linkedin", group: social }
+  - { label: X, url: "https://x.com/v1cferr", kind: profile, icon: "si:x", group: social }
+  - { label: Email, url: "mailto:dev.victorferreira@gmail.com", kind: email, icon: "lucide:mail", group: contact }
+  - {
+      label: Microsoft Learn,
+      url: "https://learn.microsoft.com/en-us/users/v1cferr",
+      kind: profile,
+      icon: "lucide:graduation-cap",
+      group: credentials,
+    }
+  - {
+      label: Frontend Mentor,
+      url: "https://www.frontendmentor.io/profile/v1cferr",
+      kind: profile,
+      icon: "si:frontendmentor",
+      group: credentials,
+    }
+  - { label: Monkeytype, url: "https://monkeytype.com/profile/v1cferr", kind: profile, icon: "si:monkeytype", group: other }
 
 # More profiles that confirm who I am, given by the owner on 2026-12-09: on the About page and
 # in sameAs, not in the icon rows (docs/guides/entity-presence.md). Lattes has no official mark
 # in Simple Icons or Devicon, so it uses the generic icon like Microsoft Learn.
 identities:
-  - { label: YouTube, url: "https://www.youtube.com/@v1cferr", kind: profile, icon: "si:youtube" }
-  - { label: ORCID, url: "https://orcid.org/0009-0000-4178-1964", kind: profile, icon: "si:orcid" }
-  - { label: Currículo Lattes, url: "https://lattes.cnpq.br/6829118725080357", kind: profile, icon: "lucide:graduation-cap" }
-  - { label: Credly, url: "https://www.credly.com/users/v1cferr", kind: profile, icon: "si:credly" }
+  - { label: YouTube, url: "https://www.youtube.com/@v1cferr", kind: profile, icon: "si:youtube", group: writing }
+  - { label: ORCID, url: "https://orcid.org/0009-0000-4178-1964", kind: profile, icon: "si:orcid", group: credentials }
+  - {
+      label: Currículo Lattes,
+      url: "https://lattes.cnpq.br/6829118725080357",
+      kind: profile,
+      icon: "lucide:graduation-cap",
+      group: credentials,
+    }
+  - { label: Credly, url: "https://www.credly.com/users/v1cferr", kind: profile, icon: "si:credly", group: credentials }
   # Checked on 2026-12-09 (the owner uses @v1cferr everywhere): Bluesky's handle is the verified
   # domain; dev.to and Docker Hub link back to v1cferr.dev; GitLab, Hugging Face and HackerRank
   # show the same name. Medium, Twitch and Chess.com stay out (empty accounts).
-  - { label: Bluesky, url: "https://bsky.app/profile/v1cferr.dev", kind: profile, icon: "si:bluesky" }
+  - { label: Bluesky, url: "https://bsky.app/profile/v1cferr.dev", kind: profile, icon: "si:bluesky", group: social }
   # Social accounts the owner asked to include on 2026-12-09.
-  - { label: Instagram, url: "https://www.instagram.com/v1cferr", kind: profile, icon: "si:instagram" }
-  - { label: Threads, url: "https://www.threads.com/@v1cferr", kind: profile, icon: "si:threads" }
-  - { label: Mastodon, url: "https://mastodon.social/@v1cferr", kind: profile, icon: "si:mastodon" }
-  - { label: DEV, url: "https://dev.to/v1cferr", kind: profile, icon: "si:devdotto" }
-  - { label: GitLab, url: "https://gitlab.com/v1cferr", kind: profile, icon: "si:gitlab" }
-  - { label: Hugging Face, url: "https://huggingface.co/v1cferr", kind: profile, icon: "si:huggingface" }
-  - { label: Docker Hub, url: "https://hub.docker.com/u/v1cferr", kind: profile, icon: "si:docker" }
-  - { label: HackerRank, url: "https://www.hackerrank.com/profile/v1cferr", kind: profile, icon: "si:hackerrank" }
+  - { label: Instagram, url: "https://www.instagram.com/v1cferr", kind: profile, icon: "si:instagram", group: social }
+  - { label: Threads, url: "https://www.threads.com/@v1cferr", kind: profile, icon: "si:threads", group: social }
+  - { label: Mastodon, url: "https://mastodon.social/@v1cferr", kind: profile, icon: "si:mastodon", group: social }
+  - { label: DEV, url: "https://dev.to/v1cferr", kind: profile, icon: "si:devdotto", group: writing }
+  - { label: GitLab, url: "https://gitlab.com/v1cferr", kind: profile, icon: "si:gitlab", group: code }
+  - { label: Hugging Face, url: "https://huggingface.co/v1cferr", kind: profile, icon: "si:huggingface", group: code }
+  - { label: Docker Hub, url: "https://hub.docker.com/u/v1cferr", kind: profile, icon: "si:docker", group: code }
+  - { label: HackerRank, url: "https://www.hackerrank.com/profile/v1cferr", kind: profile, icon: "si:hackerrank", group: code }
 
 # Personal facts for the end of the About page. `href` points at the exact element when
 # there is one (`/setup#<item id>`, see docs/guides/deep-links.md). The tattoo's meaning is the owner's
