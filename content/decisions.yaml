@@ -274,3 +274,15 @@
       nunca dependeram dessa configuração. Em troca, o Google também pode usar as
       páginas públicas para treinar o Gemini; as outras empresas de IA continuam
       sendo orientadas a não fazer isso.
+
+"0023":
+  why:
+    en-us: >-
+      My Duolingo streak shows on the About page, always with the note that a bot I
+      built keeps it alive, so the number never passes for daily study. The site reads
+      my public profile a few times a day and hides the line if Duolingo stops answering.
+    pt-br: >-
+      Minha ofensiva do Duolingo aparece na página Sobre, sempre com o aviso de que um
+      bot que eu construí a mantém, para o número nunca passar por estudo diário. O site
+      lê meu perfil público algumas vezes por dia e esconde a linha se o Duolingo parar
+      de responder.

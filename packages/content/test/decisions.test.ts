@@ -111,6 +111,6 @@ describe("loadDecisions", () => {
     const { decisions, issues } = loadDecisionsContent(findContentRoot());
     expect(issues).toEqual([]);
     expect(decisions.length).toBeGreaterThanOrEqual(15);
-    expect(decisions.find((d) => d.number === "0004")).toMatchObject({ supersededBy: ["0008", "0015"], partlySuperseded: true });
+    expect(decisions.find((d) => d.number === "0004")).toMatchObject({ supersededBy: ["0008", "0015", "0023"], partlySuperseded: true });
   });
 });
