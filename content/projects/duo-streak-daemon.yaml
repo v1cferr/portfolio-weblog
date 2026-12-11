@@ -5,6 +5,8 @@
 id: duo-streak-daemon
 title: duo-streak-daemon
 state: active
+# first commit in the repository
+startedAt: 2026-06
 category: personal
 summary:
   en-us: >-
@@ -23,5 +25,163 @@ proof:
   pt-br: "1 execução por dia · modelo local, sem cota de API · declarado em Nix"
 # Stack read from the repository (pyproject, src/daemon, src/api, src/web, docker-compose.yml)
 # and the dotfiles module on 2026-12-10.
-technologies: [python, playwright, ollama, gemini-api, fastapi, nextjs, postgresql, docker, nix, ntfy]
+# SQLite holds the answer memory; the history moved to Postgres on 2026-07-06.
+technologies: [python, playwright, ollama, gemini-api, fastapi, nextjs, postgresql, sqlite, docker, nix, ntfy]
 skills: [automation, ai-systems]
+# Case study drafted on 2026-12-11 from the repository's README and commit history (47 commits,
+# 2026-06-25 to 2026-11-08, ticket V1C-71) and the dotfiles notes (docs/notes/services/duo.md).
+# Owner to review. `outcome` and `lessons` stay out until the owner states them (ADR 0014).
+caseStudy:
+  problem:
+    en-us: >-
+      My Duolingo streak depends on doing something every single day, and on busy days it is easy
+      to forget. I wanted it kept on its own, by going through the app the way a person does: no
+      private API and no touching the streak outside the normal flow.
+    pt-br: >-
+      Minha ofensiva do Duolingo depende de fazer algo todo santo dia, e em dia corrido é fácil
+      esquecer. Eu queria que ela se mantivesse sozinha, passando pelo app como uma pessoa passa:
+      sem API privada e sem mexer na ofensiva fora do fluxo normal.
+  role:
+    en-us: Solo, owner and only user
+    pt-br: Solo, dono e único usuário
+  constraints:
+    en-us:
+      - At most one successful run a day, even if the container restarts many times.
+      - The answers come from a model on my own GPU; the cloud is only a fallback, within a free quota.
+      - A free account, without Super, so mistakes cost hearts.
+      - The console exposes the automation, so it never leaves my home network.
+    pt-br:
+      - No máximo uma execução bem-sucedida por dia, mesmo que o container reinicie várias vezes.
+      - As respostas vêm de um modelo na minha própria GPU; a nuvem é só reserva, dentro de uma cota grátis.
+      - Uma conta grátis, sem Super, então errar custa vidas.
+      - O console expõe a automação, então ele nunca sai da minha rede de casa.
+  nonGoals:
+    en-us:
+      - Audio and speaking exercises; they are skipped, which a practice session tolerates.
+      - Calling Duolingo's private API or editing the streak directly.
+    pt-br:
+      - Exercícios de áudio e de fala; eles são pulados, o que uma sessão de prática tolera.
+      - Chamar a API privada do Duolingo ou editar a ofensiva diretamente.
+  approach:
+    en-us: >-
+      A Python daemon drives a headless Chromium with Playwright once a day, from 08:00 in my time
+      zone, and catches up later if the machine was off. For each exercise it reads the prompt, the
+      sentence and the choices from the page, a model decides the answer as JSON, and the code
+      applies it. Every answer Duolingo accepts goes into a SQLite memory: a repeated exercise is
+      answered from it, and the most similar ones become few-shot examples. A FastAPI service and a
+      Next.js console show the history, a live view of the run and the answer accuracy; Postgres
+      keeps the history and ntfy warns me after 20:00 if the streak is still at risk. The whole
+      stack is declared in my NixOS config and comes up on its own after boot.
+    pt-br: >-
+      Um daemon em Python conduz um Chromium headless com o Playwright uma vez por dia, a partir das
+      08:00 no meu fuso, e compensa mais tarde se a máquina estava desligada. Em cada exercício ele
+      lê da página o enunciado, a frase e as alternativas, um modelo decide a resposta em JSON e o
+      código a aplica. Toda resposta que o Duolingo aceita vai para uma memória em SQLite: um
+      exercício repetido é respondido por ela, e os mais parecidos viram exemplos few-shot. Um
+      serviço FastAPI e um console em Next.js mostram o histórico, a execução ao vivo e a taxa de
+      acerto; o Postgres guarda o histórico e o ntfy me avisa depois das 20:00 se a ofensiva ainda
+      estiver em risco. A stack inteira é declarada na minha config do NixOS e sobe sozinha depois
+      do boot.
+  decisions:
+    - title:
+        en-us: Text from the page and a small local model, not screenshots
+        pt-br: Texto da página e um modelo local pequeno, não capturas de tela
+      chosen:
+        en-us: the exercise read as text from the DOM, answered by qwen3:4b on Ollama
+        pt-br: o exercício lido como texto do DOM, respondido pelo qwen3:4b no Ollama
+      alternatives:
+        en-us: [screenshots sent to a vision model, a cloud model for every exercise]
+        pt-br: [capturas de tela enviadas a um modelo de visão, um modelo na nuvem para todo exercício]
+      why:
+        en-us: >-
+          the prompt, the sentence and the choices are all in the page as text, so a small text
+          model is enough: fast, with no quota and no exercise leaving my machine.
+        pt-br: >-
+          o enunciado, a frase e as alternativas já estão na página como texto, então um modelo de
+          texto pequeno basta: rápido, sem cota e sem nenhum exercício saindo da minha máquina.
+      cost:
+        en-us: >-
+          Audio, speaking and some picture exercises cannot be answered from text. Thinking models
+          also spent the whole generation reasoning and returned nothing, so thinking is turned off,
+          and after one answer looped for two hours the output is capped at 512 tokens and 120 s.
+        pt-br: >-
+          Exercícios de áudio, de fala e alguns de imagem não se resolvem só com texto. Modelos
+          "thinking" também gastavam a geração inteira raciocinando e não devolviam nada, então o
+          raciocínio fica desligado, e depois que uma resposta entrou em loop por duas horas a saída
+          tem teto de 512 tokens e 120 s.
+    - title:
+        en-us: Practice, not path lessons, keeps the streak
+        pt-br: A prática, e não as lições da trilha, mantém a ofensiva
+      chosen:
+        en-us: a practice session by default
+        pt-br: uma sessão de prática por padrão
+      alternatives:
+        en-us: [a lesson on the path]
+        pt-br: [uma lição da trilha]
+      why:
+        en-us: >-
+          on a free account a lesson spends hearts and fails after a few mistakes, while practice
+          spends none, so a wrong answer only sends the exercise back to the queue. That is what
+          first made the real streak go up end to end, from 491 to 492.
+        pt-br: >-
+          numa conta grátis a lição gasta vidas e falha depois de poucos erros, enquanto a prática
+          não gasta nenhuma, então uma resposta errada só devolve o exercício para a fila. Foi isso
+          que fez a ofensiva real subir de ponta a ponta pela primeira vez, de 491 para 492.
+      cost:
+        en-us: >-
+          A wrong answer comes back as "fix your earlier mistake", so the queue has to drain; when
+          lessons run out of hearts they fall back to practice.
+        pt-br: >-
+          Uma resposta errada volta como "corrija o erro de antes", então a fila precisa esvaziar;
+          quando as lições ficam sem vidas, elas caem para a prática.
+    - title:
+        en-us: The cloud only for what the local model got wrong
+        pt-br: A nuvem só para o que o modelo local errou
+      chosen:
+        en-us: >-
+          Gemini only on re-queued exercises, plus replaying the answer Duolingo reveals after a
+          mistake
+        pt-br: >-
+          o Gemini só nos exercícios re-enfileirados, mais o replay da resposta que o Duolingo revela
+          depois de um erro
+      alternatives:
+        en-us: [Gemini for every exercise, the local model alone]
+        pt-br: [o Gemini em todo exercício, só o modelo local]
+      why:
+        en-us: >-
+          the free quota is 20 requests a day per model, enough for the few exercises the local
+          model missed but not for a whole session, and those are the ones that block the end of a
+          practice on harder content.
+        pt-br: >-
+          a cota grátis é de 20 requisições por dia por modelo, suficiente para os poucos exercícios
+          que o modelo local errou mas não para uma sessão inteira, e são justamente eles que travam
+          o fim de uma prática em conteúdo mais avançado.
+      cost:
+        en-us: >-
+          When the quota runs out, the 429 is caught and the run falls back to the local model and
+          to the revealed answers. Replaying those answers once failed 97% of the time, because the
+          previous exercise was still in the page during the transition; every read and click is now
+          scoped to the current exercise.
+        pt-br: >-
+          Quando a cota acaba, o 429 é tratado e a execução cai para o modelo local e para as
+          respostas reveladas. O replay dessas respostas chegou a errar 97% das vezes, porque o
+          exercício anterior continuava na página durante a transição; hoje toda leitura e todo
+          clique ficam restritos ao exercício atual.
+  quality:
+    en-us:
+      - "41 API tests (pytest) and Playwright end-to-end tests of the console, on desktop and mobile"
+      - "Daily idempotency: the last success is persisted, so restarts never run the routine twice"
+      - "Success only when the practice finished or the streak went up, read again from the path page"
+      - "ntfy alerts when the streak is still at risk at night, and a logical Postgres dump before each backup"
+    pt-br:
+      - "41 testes da API (pytest) e testes end-to-end do console com Playwright, no desktop e no celular"
+      - "Idempotência diária: o último sucesso é persistido, então reiniciar nunca roda a rotina duas vezes"
+      - "Sucesso só quando a prática terminou ou a ofensiva subiu, lida de novo na página da trilha"
+      - "Alertas pelo ntfy quando a ofensiva ainda está em risco à noite, e um dump lógico do Postgres antes de cada backup"
+  howBuilt:
+    en-us: >-
+      Built with Claude Code. I owned the scope, the rules (no private API, one run a day) and the
+      review, and validated the changes on my real account.
+    pt-br: >-
+      Feito com o Claude Code. O escopo, as regras (sem API privada, uma execução por dia) e a
+      revisão foram meus, e validei as mudanças na minha conta real.
