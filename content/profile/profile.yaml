@@ -299,6 +299,7 @@ identities:
   - { label: Instagram, url: "https://www.instagram.com/v1cferr", kind: profile, icon: "si:instagram", group: social }
   - { label: Threads, url: "https://www.threads.com/@v1cferr", kind: profile, icon: "si:threads", group: social }
   - { label: Mastodon, url: "https://mastodon.social/@v1cferr", kind: profile, icon: "si:mastodon", group: social }
+  - { label: Letterboxd, url: "https://letterboxd.com/v1cferr/", kind: profile, icon: "si:letterboxd", group: social }
   - { label: DEV, url: "https://dev.to/v1cferr", kind: profile, icon: "si:devdotto", group: writing }
   - { label: GitLab, url: "https://gitlab.com/v1cferr", kind: profile, icon: "si:gitlab", group: code }
   - { label: Hugging Face, url: "https://huggingface.co/v1cferr", kind: profile, icon: "si:huggingface", group: code }
