@@ -3,6 +3,7 @@
 import { CollapsibleContent, CollapsibleTrigger } from "@workspace/ui/components/collapsible";
 import { cn } from "@workspace/ui/lib/utils";
 import { ChevronDownIcon, ListIcon } from "lucide-react";
+import * as m from "motion/react-m";
 import { useEffect, useState } from "react";
 
 import { SessionCollapsible } from "@/components/session-disclosure";
@@ -13,13 +14,23 @@ function TocList({ entries, active }: { entries: TocEntry[]; active?: string | u
   return (
     <ol className="space-y-1 text-sm">
       {entries.map((entry) => (
-        <li key={entry.id} className={entry.depth === 3 ? "pl-3" : undefined}>
+        <li key={entry.id} className={cn("relative", entry.depth === 3 && "pl-3")}>
+          {/* One marker for the list: the shared layoutId slides it to the section being read (a jump with reduced motion). */}
+          {entry.id === active && (
+            <m.span
+              layoutId="toc-marker"
+              aria-hidden
+              data-toc-marker=""
+              className="absolute inset-y-0 -left-px w-0.5 rounded-full bg-lane-writing"
+              transition={{ type: "spring", bounce: 0.15, duration: 0.35 }}
+            />
+          )}
           <a
             href={`#${entry.id}`}
             aria-current={entry.id === active ? "location" : undefined}
             className={cn(
               "-ml-px block border-l-2 border-transparent py-1 pl-3 text-pretty text-muted-foreground transition-colors hover:text-foreground",
-              "aria-[current=location]:border-lane-writing aria-[current=location]:font-medium aria-[current=location]:text-foreground"
+              "aria-[current=location]:font-medium aria-[current=location]:text-foreground"
             )}
           >
             {entry.text}

@@ -1,6 +1,7 @@
 import { AwardIcon, BriefcaseBusinessIcon, FolderGit2Icon, HashIcon, PenLineIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { CountUp } from "@/components/motion/count-up";
 import { SectionHeading } from "@/components/page-header";
 import { Link } from "@/i18n/navigation";
 import { getContent } from "@/lib/content";
@@ -37,7 +38,7 @@ export async function AboutNumbers() {
           <li key={stat.href} className="glass rounded-xl border">
             <Link href={stat.href} className="group/link flex flex-col gap-0.5 p-3 hover:text-foreground">
               <stat.icon aria-hidden strokeWidth={1.75} className="icon-lift size-4 text-primary" />
-              <span className="font-mono text-2xl font-semibold tabular-nums">{stat.value}</span>
+              <CountUp value={stat.value} className="font-mono text-2xl font-semibold tabular-nums" />
               <span className="text-xs text-muted-foreground">{stat.label}</span>
             </Link>
           </li>

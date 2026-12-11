@@ -330,3 +330,30 @@ three treatments in a prototype, the owner chose the chip.
   `size-3.5` accent icon. Back to top uses `icon-up`.
 - **Decorative:** every icon is `aria-hidden`; the text beside it names the
   thing. No icon replaces a label.
+
+## Revision (2026-12-11, alive but elegant motion)
+
+The owner wanted the site to feel more alive and chose the "alive but elegant"
+level: short, purposeful motion, never a loop. Animate UI's icons were the
+reference, but they need Motion's full `motion` component, which the app's
+strict `LazyMotion` forbids (and which would add script to every page), so its
+gestures were adapted instead:
+
+- **Animated icons** are CSS keyframes in `globals.css` (`.icon-spin`,
+  `.icon-wiggle`, `.icon-pop`, `.icon-write`), triggered like the other icon
+  classes by a hovered or focused `group/link`: the main navigation (each item
+  has its gesture in `nav-items.ts`), the hero's Ask and Contact buttons and the
+  Ask launcher. No JavaScript, so server components keep them.
+- **Chips** settle in as their heading scrolls into view, where the browser has
+  view timelines (`animation-timeline: view()`); elsewhere they just show.
+- **Counting numbers** (`components/motion/count-up.tsx`): the About number
+  tiles count up from zero the first time they scroll into view. The server
+  renders the final value; only a number that starts below the fold resets, off
+  screen.
+- **The page index** (posts and About) slides one marker to the section being
+  read, with a shared `layoutId`.
+- **About** gets the posts' reading progress bar.
+
+Every effect plays once, animates only transform, scale, rotation or opacity,
+and stays still under `prefers-reduced-motion` (numbers keep their final value,
+the marker jumps). The Lighthouse budget still gates every change.
