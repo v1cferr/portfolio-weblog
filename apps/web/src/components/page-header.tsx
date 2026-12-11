@@ -63,6 +63,7 @@ export function SectionHeading({
   icon: Glyph,
   branch,
   anchor = true,
+  level = 2,
 }: {
   children: ReactNode;
   /** Anchor id: the heading can be linked to (`/page#id`) and gets a copy-link button. */
@@ -75,21 +76,24 @@ export function SectionHeading({
   branch?: ReactNode;
   /** False for a heading that is only a label (no copy-link button). */
   anchor?: boolean;
+  /** 3 for a sub-section inside a chapter (About): an h3, one size smaller. */
+  level?: 2 | 3;
 }) {
   const linkable = anchor && id !== undefined;
+  const Tag = level === 3 ? "h3" : "h2";
   return (
     <div className={cn("relative mb-5 flex items-baseline justify-between gap-4", linkable && "group/anchor")}>
       {branch}
-      <h2
+      <Tag
         id={id}
         data-anchor={linkable ? "" : undefined}
-        className="flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight"
+        className={cn("flex items-center gap-2.5 font-display font-semibold tracking-tight", level === 3 ? "text-xl" : "text-2xl")}
       >
         {Glyph !== undefined && (
           <Glyph aria-hidden className={cn("size-5 self-center text-muted-foreground", branch !== undefined && "lg:hidden")} />
         )}
         {children}
-      </h2>
+      </Tag>
       {linkable && <CopyLink id={id} nameId={id} className={cn("-ml-2 self-center", info === undefined && "mr-auto")} />}
       {info !== undefined && (
         <InfoTip className="mr-auto -ml-2 self-center" align="start">

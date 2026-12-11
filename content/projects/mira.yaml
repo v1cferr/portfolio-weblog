@@ -1,0 +1,50 @@
+# Source: read on 2026-12-10 from the project's private repo on FAI's server (README, files,
+# git history): 16 commits from 2026-06-30 to 2026-08-10, 11 by the owner and 5 by João Pedro
+# da Silva; 19 test files plus Playwright end-to-end tests. It is inspired by sandeco's MIRA
+# (mira-animator), and its animation blueprints are ported from MIRA's templates, so the card
+# credits it under `sources`. The upstream repo declares no standard license, and no code is
+# published here. The owner asked for this card on 2026-12-10.
+# hook, proof and description drafted by Claude; owner to review.
+id: mira
+title: Mira
+state: active
+category: professional
+featured: false
+startedAt: 2026-06
+summary:
+  en-us: >-
+    Send documents and get an animated presentation back: a staged AI pipeline reads them,
+    plans the slides, writes the copy and builds a self-contained HTML deck.
+  pt-br: >-
+    Envie documentos e receba uma apresentação animada: um pipeline de IA em etapas lê tudo,
+    planeja os slides, escreve os textos e monta um deck em HTML autocontido.
+hook:
+  en-us: "Documents in, animated HTML deck out: an agent reads, a planner outlines, a deterministic build draws."
+  pt-br: "Documentos entram, deck animado em HTML sai: um agente lê, um planner estrutura, um build determinístico desenha."
+proof:
+  en-us: "7 bounded steps · 19 test files + e2e · local by default"
+  pt-br: "7 etapas curtas · 19 arquivos de teste + e2e · local por padrão"
+description:
+  en-us: >-
+    Apache Tika turns any file into text; an agent with tool calling writes a briefing; a
+    planner turns it into a slide plan with structured output, which I can review and edit
+    before anything is drawn; then a deterministic build makes the deck with looping D3
+    animations, a theme and navigation. Charts from pasted data never pass through the model,
+    so numbers are not invented. It runs free and local on Ollama by default, or on Claude,
+    OpenAI or Gemini with your own key. Built with coding agents (Claude Code) and reviewed by
+    me; inspired by sandeco's MIRA, whose animation templates it adapts.
+  pt-br: >-
+    O Apache Tika transforma qualquer arquivo em texto; um agente com tool calling escreve um
+    briefing; um planner o transforma num plano de slides com saída estruturada, que dá para
+    revisar e editar antes de desenhar; depois um build determinístico monta o deck com
+    animações D3 em loop, tema e navegação. Gráficos a partir de dados colados nunca passam
+    pelo modelo, então número nenhum é inventado. Roda local e de graça no Ollama por padrão,
+    ou no Claude, OpenAI ou Gemini com a sua chave. Feito com agentes de código (Claude Code) e
+    revisado por mim; inspirado no MIRA do sandeco, cujos templates de animação ele adapta.
+technologies: [javascript, nodejs, d3, threejs, apache-tika, ollama, anthropic-api, openai-api, gemini-api, playwright, docker]
+skills: [ai-systems]
+experiences: [fai-ufscar-2026]
+collaborators:
+  - { name: João Pedro da Silva, url: "https://www.linkedin.com/in/jo%C3%A3o-pedro-silva-754613196/" }
+sources:
+  - { title: "MIRA (mira-animator)", publisher: sandeco, url: "https://github.com/sandeco/mira-animator" }

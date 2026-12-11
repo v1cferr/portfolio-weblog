@@ -234,7 +234,7 @@
     "description": "Who I am, where I came from and what I focus on.",
     "trajectory": "Trajectory",
     "focus": "Focus",
-    "elsewhere": "Elsewhere",
+    "elsewhere": "Where to find me",
     "languages": "Languages",
     "duolingoStreak": "{days, plural, one {# day} other {# days}} Duolingo streak",
     "duolingoSince": "Since {date, date, long}",
@@ -267,7 +267,22 @@
       "certificates": "certificates",
       "since": "Working since {year}, from industry to AI."
     },
-    "howBuilt": "How this site is built"
+    "howBuilt": "How this site is built",
+    "chapters": {
+      "who": "Who I am",
+      "path": "Path and education",
+      "personal": "Outside work"
+    },
+    "onThisPage": "On this page",
+    "updatedAt": "Updated {date}",
+    "groups": {
+      "code": "Code",
+      "writing": "Writing and video",
+      "social": "Social",
+      "credentials": "Credentials and study",
+      "other": "Other",
+      "contact": "Contact"
+    }
   },
   "Recommendations": {
     "title": "Recommendations",

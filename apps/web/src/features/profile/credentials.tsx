@@ -13,7 +13,7 @@ import { formatPartialDate } from "@/lib/dates";
  * linking to its entry on the Studies page. Everything comes from content:
  * nothing to write here when a new degree or certificate is added.
  */
-export async function Credentials() {
+export async function Credentials({ level = 2 }: { level?: 2 | 3 } = {}) {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("About")]);
   const content = getContent();
   const degrees = content
@@ -28,7 +28,7 @@ export async function Credentials() {
 
   return (
     <section aria-labelledby="credentials" data-testid="about-credentials">
-      <SectionHeading id="credentials" icon={GraduationCapIcon}>
+      <SectionHeading id="credentials" level={level} icon={GraduationCapIcon}>
         {t("credentials")}
       </SectionHeading>
       <ul className="grid gap-3 sm:grid-cols-2">

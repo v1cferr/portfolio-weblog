@@ -24,6 +24,10 @@
 - { id: fastapi, name: FastAPI, category: framework, url: "https://fastapi.tiangolo.com/", icon: "si:fastapi" }
 - { id: vite, name: Vite, category: tool, url: "https://vite.dev/", icon: "si:vite" }
 - { id: leaflet, name: Leaflet, category: library, url: "https://leafletjs.com/", icon: "si:leaflet" }
+# Added 2026-12-10 for Mira (read from its source).
+- { id: d3, name: D3.js, category: library, url: "https://d3js.org/", icon: "si:d3" }
+- { id: threejs, name: Three.js, category: library, url: "https://threejs.org/", icon: "si:threedotjs" }
+- { id: apache-tika, name: Apache Tika, category: library, url: "https://tika.apache.org/", icon: "si:apache" }
 - { id: playwright, name: Playwright, category: tool, url: "https://playwright.dev/", icon: "dv:playwright" }
 - { id: tauri, name: Tauri, category: framework, url: "https://tauri.app/", icon: "si:tauri" }
 - { id: pydantic, name: Pydantic, category: library, url: "https://docs.pydantic.dev/", icon: "si:pydantic" }
@@ -84,6 +88,7 @@
 - { id: openai-api, name: OpenAI API, category: ai, icon: "lucide:sparkles" }
 - { id: gemini-api, name: Gemini API, category: ai, icon: "si:googlegemini" }
 - { id: hugging-face, name: Hugging Face, category: ai, icon: "si:huggingface" }
+- { id: anthropic-api, name: Anthropic API, category: ai, url: "https://docs.anthropic.com/", icon: "si:anthropic" }
 - { id: ollama, name: Ollama, category: ai, url: "https://ollama.com/", icon: "si:ollama" }
 - { id: vllm, name: vLLM, category: ai, url: "https://vllm.ai/", icon: "si:vllm" }
 - { id: openrouter, name: OpenRouter, category: ai, url: "https://openrouter.ai/", icon: "si:openrouter" }

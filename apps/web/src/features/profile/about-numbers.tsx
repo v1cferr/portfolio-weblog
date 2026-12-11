@@ -1,6 +1,7 @@
 import { HashIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { SectionHeading } from "@/components/page-header";
 import { Link } from "@/i18n/navigation";
 import { getContent } from "@/lib/content";
 
@@ -27,12 +28,11 @@ export async function AboutNumbers() {
 
   return (
     <section aria-labelledby="numbers" data-testid="about-numbers">
-      <h2 id="numbers" className="mb-3 flex items-center gap-2 font-mono text-xs tracking-wide text-muted-foreground uppercase">
-        <HashIcon className="size-3.5" aria-hidden />
+      <SectionHeading id="numbers" level={3} icon={HashIcon}>
         {t("numbers.title")}
-      </h2>
+      </SectionHeading>
       {/* A list of links, not a <dl>: a definition list may not have links around its terms. */}
-      <ul className="grid grid-cols-2 gap-2">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {stats.map((stat) => (
           <li key={stat.href} className="glass rounded-xl border">
             <Link href={stat.href} className="flex flex-col gap-0.5 p-3 hover:text-foreground">
