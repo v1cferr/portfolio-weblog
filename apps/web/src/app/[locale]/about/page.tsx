@@ -14,6 +14,7 @@ import {
   UserRoundIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { PageTransition } from "@/components/page-transition";
@@ -26,6 +27,7 @@ import { Avatar } from "@/features/profile/avatar";
 import { AboutNumbers } from "@/features/profile/about-numbers";
 import { Credentials } from "@/features/profile/credentials";
 import { Curiosities } from "@/features/profile/curiosities";
+import { DuolingoStreak } from "@/features/profile/duolingo-streak";
 import { RecommendationCard } from "@/features/profile/recommendations";
 import { Trajectory } from "@/features/profile/trajectory";
 import { Volunteering } from "@/features/profile/volunteering";
@@ -263,6 +265,11 @@ export default async function AboutPage() {
                   );
                 })}
               </dl>
+              {profile.duolingo !== undefined && (
+                <Suspense>
+                  <DuolingoStreak username={profile.duolingo.username} project={profile.duolingo.project} />
+                </Suspense>
+              )}
             </section>
           )}
           <section aria-labelledby="elsewhere">
