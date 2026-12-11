@@ -14,7 +14,7 @@ import { getContent } from "@/lib/content";
  * cause, with what I did behind an "i" and its photos, when there are any. It is kept apart from the career, so
  * it has no page of its own.
  */
-export async function Volunteering() {
+export async function Volunteering({ level = 2 }: { level?: 2 | 3 } = {}) {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("About")]);
   const content = getContent();
   const items = content.getVolunteering();
@@ -22,7 +22,7 @@ export async function Volunteering() {
 
   return (
     <section aria-labelledby="volunteering" data-testid="about-volunteering">
-      <SectionHeading id="volunteering" icon={HandHeartIcon}>
+      <SectionHeading id="volunteering" level={level} icon={HandHeartIcon}>
         {t("volunteering")}
       </SectionHeading>
       <ul className="grid gap-3 sm:grid-cols-2">

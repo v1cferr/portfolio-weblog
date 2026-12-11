@@ -29,7 +29,7 @@ const isTattooStory = (href: string | undefined): href is string => href !== und
  * this site that tells more, down to the element (`/setup#<item>`). Each card
  * is a deep link itself: `/about#curiosity-<id>`.
  */
-export async function Curiosities({ items: all }: { items: Profile["curiosities"] }) {
+export async function Curiosities({ items: all, level = 2 }: { items: Profile["curiosities"]; level?: 2 | 3 }) {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("About")]);
   const items = all.filter((item) => shown(item.status)).map((item) => ({ ...item, href: visibleHref(item.href) }));
   if (items.length === 0) return null;
@@ -50,8 +50,8 @@ export async function Curiosities({ items: all }: { items: Profile["curiosities"
   });
 
   return (
-    <section aria-labelledby="curiosities" className="mt-16 max-w-4xl" data-testid="curiosities">
-      <SectionHeading id="curiosities" icon={LightbulbIcon}>
+    <section aria-labelledby="curiosities" data-testid="curiosities">
+      <SectionHeading id="curiosities" level={level} icon={LightbulbIcon}>
         {t("curiosities")}
       </SectionHeading>
       <Lightbox id={galleryId("curiosities")} items={lightboxItems}>
@@ -65,39 +65,36 @@ export async function Curiosities({ items: all }: { items: Profile["curiosities"
                 key={item.id}
                 id={`curiosity-${item.id}`}
                 data-anchor=""
-                className={`group/anchor glass relative flex flex-col overflow-hidden rounded-xl border ${item.media === undefined ? "" : "sm:col-span-2 sm:flex-row"}`}
+                className={`group/anchor glass relative flex overflow-hidden rounded-xl border ${item.media === undefined ? "flex-col" : "flex-row"}`}
               >
                 {item.media !== undefined &&
                   alt !== undefined &&
                   (isTattooStory(item.href) ? (
-                    <Link
-                      href={item.href}
-                      className="relative block aspect-[4/5] shrink-0 overflow-hidden border-b bg-muted sm:w-56 sm:border-r sm:border-b-0"
-                    >
+                    <Link href={item.href} className="relative block min-h-32 w-24 shrink-0 overflow-hidden border-r bg-muted sm:w-28">
                       <Image
                         src={item.media.src}
                         alt={alt.value}
                         fill
-                        sizes="(min-width: 640px) 224px, 100vw"
+                        sizes="112px"
                         className="object-cover transition-transform hover:scale-[1.02]"
                       />
                     </Link>
                   ) : (
                     <LightboxTrigger
                       index={photoIndex}
-                      className="relative block aspect-[4/5] shrink-0 overflow-hidden border-b bg-muted sm:w-56 sm:border-r sm:border-b-0"
+                      className="relative block min-h-32 w-24 shrink-0 overflow-hidden border-r bg-muted sm:w-28"
                       frameClassName="absolute inset-0"
                     >
                       <Image
                         src={item.media.src}
                         alt={alt.value}
                         fill
-                        sizes="(min-width: 640px) 224px, 100vw"
+                        sizes="112px"
                         className="object-cover transition-transform hover:scale-[1.02]"
                       />
                     </LightboxTrigger>
                   ))}
-                <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+                <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
                   <div className="flex items-start gap-1">
                     <p id={`curiosity-${item.id}-text`} lang={text.locale} className="flex-1">
                       {text.value}
