@@ -11,7 +11,7 @@ test.describe("volunteering", () => {
   test("About lists it newest first, with what I did behind an i", async ({ page }) => {
     await page.goto("/en-us/about");
     const section = page.getByTestId("about-volunteering");
-    await expect(section.getByRole("heading", { level: 2, name: "Volunteering" })).toBeVisible();
+    await expect(section.getByRole("heading", { level: 3, name: "Volunteering" })).toBeVisible();
     const items = section.locator(":scope > ul > li");
     await expect(items).toHaveCount(2);
     await expect(items.nth(0)).toContainText("Community Volunteer");
@@ -37,7 +37,7 @@ test.describe("volunteering", () => {
   test("is translated", async ({ page }) => {
     await page.goto("/pt-br/about");
     const section = page.getByTestId("about-volunteering");
-    await expect(section.getByRole("heading", { level: 2, name: "Voluntariado" })).toBeVisible();
+    await expect(section.getByRole("heading", { level: 3, name: "Voluntariado" })).toBeVisible();
     await expect(section).toContainText("Voluntário comunitário");
     await expect(section).toContainText("Combate à pobreza");
   });

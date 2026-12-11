@@ -97,7 +97,7 @@ export async function RecommendationCard({ item, full = false }: { item: Publish
       id={full ? recommendationAnchor(item.id) : undefined}
       data-anchor={full ? "" : undefined}
       data-recommendation={item.id}
-      className={cn("gap-5 rounded-2xl pb-0", full ? "group/anchor" : "h-full")}
+      className={cn("h-full gap-5 rounded-2xl pb-0", full && "group/anchor")}
     >
       <CardContent className="flex flex-1 flex-col gap-3">
         {collapsible ? (
@@ -135,7 +135,7 @@ export async function RecommendationCard({ item, full = false }: { item: Publish
           </p>
         )}
       </CardContent>
-      <CardFooter className="flex-col items-stretch gap-3 bg-transparent">
+      <CardFooter className="mt-auto flex-col items-stretch gap-3 bg-transparent">
         <div className="flex items-center gap-3">
           <RecommenderAvatar item={item} />
           <div className="min-w-0 flex-1">

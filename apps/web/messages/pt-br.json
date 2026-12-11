@@ -234,7 +234,7 @@
     "description": "Quem eu sou, de onde vim e no que foco.",
     "trajectory": "Trajetória",
     "focus": "Foco",
-    "elsewhere": "Em outros lugares",
+    "elsewhere": "Onde me encontrar",
     "languages": "Idiomas",
     "quotes": "Frases que guardo comigo",
     "now": "Agora",
@@ -264,7 +264,22 @@
       "certificates": "certificados",
       "since": "Trabalhando desde {year}, da indústria à IA."
     },
-    "howBuilt": "Como este site foi feito"
+    "howBuilt": "Como este site foi feito",
+    "chapters": {
+      "who": "Quem sou",
+      "path": "Trajetória e formação",
+      "personal": "Fora do trabalho"
+    },
+    "onThisPage": "Nesta página",
+    "updatedAt": "Atualizado em {date}",
+    "groups": {
+      "code": "Código",
+      "writing": "Escrita e vídeo",
+      "social": "Social",
+      "credentials": "Credenciais e estudo",
+      "other": "Outros",
+      "contact": "Contato"
+    }
   },
   "Recommendations": {
     "title": "Recomendações",
