@@ -1,4 +1,5 @@
 import { Alert, AlertDescription } from "@workspace/ui/components/alert";
+import { Avatar, AvatarImage } from "@workspace/ui/components/avatar";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -338,7 +339,29 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             )}
             {project.collaborators.length > 0 && (
               <Fact label={t("collaborators")} icon={UsersIcon}>
-                {project.collaborators.map((person) => person.name).join(", ")}
+                <ul className="flex flex-col items-end gap-2">
+                  {project.collaborators.map((person) => (
+                    <li key={person.name} className="flex items-center gap-2">
+                      <span className="flex flex-col items-end">
+                        {person.url === undefined ? (
+                          person.name
+                        ) : (
+                          <a href={person.url} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                            {person.name}
+                          </a>
+                        )}
+                        {person.role !== undefined && (
+                          <span className="text-xs text-muted-foreground">{localize(person.role, locale).value}</span>
+                        )}
+                      </span>
+                      {person.photo !== undefined && (
+                        <Avatar>
+                          <AvatarImage src={person.photo.src} alt="" />
+                        </Avatar>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </Fact>
             )}
           </dl>

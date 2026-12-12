@@ -16,6 +16,12 @@ export interface MediaReference {
 export function collectMedia(content: RawContent): MediaReference[] {
   const sources = [...content.experiences, ...content.projects, ...content.education];
   const media = sources.flatMap(({ value, file }) => value.media.map(({ src, width, height }) => ({ src, width, height, file })));
+  const photos = content.projects.flatMap(({ value, file }) =>
+    value.collaborators.flatMap(({ photo }) =>
+      photo === undefined ? [] : [{ src: photo.src, width: photo.width, height: photo.height, file }]
+    )
+  );
+  media.push(...photos);
   const setup = content.setup;
   if (setup === undefined) return media;
   const parts = setup.value.groups.flatMap((group) => group.items.flatMap((item) => (item.media === undefined ? [] : [item.media])));
