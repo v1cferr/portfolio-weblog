@@ -26,8 +26,10 @@ const SITE =
  * The best search score that is still word noise: a common word of the
  * question ("quanto", "like", "vai") found in some page scores about 4 to 7,
  * while a real match ("RAG", "tecnologias", "São Paulo") scores 10 or more.
+ * 9 leaves room for the corpus to grow: BM25 scores drift as pages are added,
+ * and on 2026-12-12 "capital" (only in the Anthropic share post) reached 8.02.
  */
-export const NOISE_SCORE = 8;
+export const NOISE_SCORE = 9;
 
 /** What the search found, as far as this check needs: the score, the matched terms and the page's keywords. */
 interface Hit {
