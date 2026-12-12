@@ -62,11 +62,14 @@ export async function Trajectory({ steps, label }: { steps: Profile["trajectory"
                 {station.label}
               </span>
               {station.organization !== undefined ? (
-                <span className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="flex items-start gap-2 text-sm text-muted-foreground">
                   <OrganizationMark organization={station.organization} size="sm" />
                   {/* Becomes the title of the experience's page. */}
                   <Morph kind="experience" id={station.entity?.id ?? ""} enabled={station.entity?.type === "experience"}>
-                    <span className="truncate">{station.organization.name}</span>
+                    {/* A long name wraps instead of being cut off. */}
+                    <span data-organization-name="" className="min-w-0 text-pretty">
+                      {station.organization.name}
+                    </span>
                   </Morph>
                 </span>
               ) : (

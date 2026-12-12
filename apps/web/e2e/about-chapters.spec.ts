@@ -85,4 +85,12 @@ test.describe("about chapters", () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
+
+  test("the trajectory shows every organization's name whole, never cut off", async ({ page }) => {
+    await page.goto("/pt-br/about");
+    const cut = await page
+      .locator("#trajectory [data-organization-name]")
+      .evaluateAll((nodes) => nodes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.textContent));
+    expect(cut).toEqual([]);
+  });
 });
