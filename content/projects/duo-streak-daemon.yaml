@@ -26,8 +26,11 @@ proof:
 # Stack read from the repository (pyproject, src/daemon, src/api, src/web, docker-compose.yml)
 # and the dotfiles module on 2026-12-10.
 # SQLite holds the answer memory; the history moved to Postgres on 2026-07-06.
-technologies: [python, playwright, ollama, gemini-api, fastapi, nextjs, postgresql, sqlite, docker, nix, ntfy]
+# On 2026-12-12 the solver moved from Ollama (qwen3:4b) to llama.cpp behind llama-swap
+# (qwen3.5-9b, bge-m3 embeddings), through an OpenAI-compatible API (dotfiles: "remove Ollama").
+technologies: [python, playwright, llama-cpp, gemini-api, fastapi, nextjs, postgresql, sqlite, docker, nix, ntfy]
 skills: [automation, ai-systems]
+# Reviewed on 2026-12-12: 48 commits up to 2026-12-12, 48 pytest tests and 5 e2e specs.
 # Case study drafted on 2026-12-11 from the repository's README and commit history (47 commits,
 # 2026-06-25 to 2026-11-08, ticket V1C-71) and the dotfiles notes (docs/notes/services/duo.md).
 # Owner to review. `outcome` and `lessons` stay out until the owner states them (ADR 0014).
@@ -87,8 +90,8 @@ caseStudy:
         en-us: Text from the page and a small local model, not screenshots
         pt-br: Texto da página e um modelo local pequeno, não capturas de tela
       chosen:
-        en-us: the exercise read as text from the DOM, answered by qwen3:4b on Ollama
-        pt-br: o exercício lido como texto do DOM, respondido pelo qwen3:4b no Ollama
+        en-us: the exercise read as text from the DOM, answered by a small local model (qwen3.5-9b on llama.cpp, first qwen3:4b on Ollama)
+        pt-br: o exercício lido como texto do DOM, respondido por um modelo local pequeno (qwen3.5-9b no llama.cpp, antes o qwen3:4b no Ollama)
       alternatives:
         en-us: [screenshots sent to a vision model, a cloud model for every exercise]
         pt-br: [capturas de tela enviadas a um modelo de visão, um modelo na nuvem para todo exercício]
@@ -169,12 +172,12 @@ caseStudy:
           clique ficam restritos ao exercício atual.
   quality:
     en-us:
-      - "41 API tests (pytest) and Playwright end-to-end tests of the console, on desktop and mobile"
+      - "48 tests (pytest) for the API and the solver, and Playwright end-to-end tests of the console, on desktop and mobile"
       - "Daily idempotency: the last success is persisted, so restarts never run the routine twice"
       - "Success only when the practice finished or the streak went up, read again from the path page"
       - "ntfy alerts when the streak is still at risk at night, and a logical Postgres dump before each backup"
     pt-br:
-      - "41 testes da API (pytest) e testes end-to-end do console com Playwright, no desktop e no celular"
+      - "48 testes (pytest) da API e do solver, e testes end-to-end do console com Playwright, no desktop e no celular"
       - "Idempotência diária: o último sucesso é persistido, então reiniciar nunca roda a rotina duas vezes"
       - "Sucesso só quando a prática terminou ou a ofensiva subiu, lida de novo na página da trilha"
       - "Alertas pelo ntfy quando a ofensiva ainda está em risco à noite, e um dump lógico do Postgres antes de cada backup"

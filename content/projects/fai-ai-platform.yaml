@@ -1,8 +1,13 @@
 # Source: read on 2026-12-10 from the platform's private repo and docs on FAI's server
 # (README, architecture notes, service catalog, git history), with the owner's approval to
 # publish architecture and numbers only: no hostnames, IPs, internal systems, use-case names
-# or keys. 601 commits from 2026-06-18 to 2026-12-10, 581 by the owner (~97%); co-admin
-# João Pedro da Silva has 20. 258 commits carry a Claude Code co-author trailer.
+# or keys. Reviewed again on 2026-12-12 against the code: 625 commits on main from 2026-06-18
+# to 2026-12-11, 607 by the owner (97%); co-admin João Pedro da Silva has 18. 256 carry a
+# Claude Code co-author trailer. 28 Compose stacks; 19 gateway routes, one of them a test
+# route. The GPU queue is active in the gateway since 2026-12-08 (13 days in shadow mode
+# first). The monthly restore test was retired with the external restic on 2026-10-29: today
+# there are daily database dumps plus an encrypted local restic repo inside the IT team's
+# whole-machine backup.
 # hook, proof and description drafted by Claude; owner to review.
 id: fai-ai-platform
 title: Plataforma de IA da FAI
@@ -21,27 +26,36 @@ hook:
   en-us: "One GPU server, one model gateway and every service declared as code, for the foundation's AI apps."
   pt-br: "Um servidor com GPU, um gateway de modelos e cada serviço declarado como código, para os apps de IA da fundação."
 proof:
-  en-us: "~600 commits, 97% mine · ~30 stacks · 19 model routes"
-  pt-br: "~600 commits, 97% meus · ~30 stacks · 19 rotas de modelo"
+  en-us: "~600 commits, 97% mine · 28 stacks · 18 model routes"
+  pt-br: "~600 commits, 97% meus · 28 stacks · 18 rotas de modelo"
 description:
   en-us: >-
-    About thirty Docker Compose stacks run on one RTX 5090 behind a single reverse proxy and
-    the foundation's Microsoft sign-in. A LiteLLM gateway gives every app the same 19 task
-    routes over about fifteen local models (Ollama, Whisper, a vLLM reranker), with a cloud
-    model as fallback, a RabbitMQ queue for the GPU and MLflow tracing. Ansible with a drift
-    check, GitLab CI and Coolify deploy it; OpenBao keeps the secrets; Prometheus, Grafana and
-    Loki watch it; backups run daily and are restored on a schedule. One service catalog
-    writes the docs and checks every day what is actually running. Built with coding agents
-    (Claude Code) and reviewed by me.
+    Services ran from five places, apps called the models directly with no attribution or
+    tracing, and the docs were written by hand and fell behind. Now 28 Docker Compose stacks
+    run on one RTX 5090 behind a single reverse proxy and the foundation's Microsoft sign-in,
+    under one rule: one need, one tool. A LiteLLM gateway gives every app the same 18 task
+    routes over about fifteen local models (Ollama, Whisper, a vLLM reranker), so a model can
+    change without touching the app; every call asks for its turn on the GPU through a
+    RabbitMQ queue, falls back to a cloud model when the GPU is busy, and is traced in
+    MLflow. Ansible with a daily drift check, GitLab CI and Coolify deploy it; OpenBao keeps
+    the secrets; Prometheus, Grafana, Loki, Tempo and Alertmanager watch it, in one daily
+    report instead of an email per alert. Databases are dumped every day into an encrypted
+    backup of the whole machine. One service catalog writes the docs and checks every morning
+    what is actually running. Built with coding agents (Claude Code) and reviewed by me.
   pt-br: >-
-    Cerca de trinta stacks Docker Compose rodam numa RTX 5090 atrás de um único proxy reverso e
-    do login Microsoft da fundação. Um gateway LiteLLM dá a todos os apps as mesmas 19 rotas
-    de tarefa sobre uns quinze modelos locais (Ollama, Whisper, um reranker no vLLM), com um
-    modelo na nuvem como reserva, uma fila RabbitMQ para a GPU e rastreamento no MLflow.
-    Ansible com checagem de desvio, GitLab CI e Coolify fazem o deploy; o OpenBao guarda os
-    segredos; Prometheus, Grafana e Loki observam tudo; os backups rodam todo dia e são
-    restaurados em teste. Um catálogo de serviços escreve a documentação e confere todo dia o
-    que está de fato rodando. Feito com agentes de código (Claude Code) e revisado por mim.
+    Os serviços rodavam de cinco lugares, os apps chamavam os modelos direto, sem atribuição
+    nem rastreamento, e a documentação era escrita à mão e ficava para trás. Hoje 28 stacks
+    Docker Compose rodam numa RTX 5090 atrás de um único proxy reverso e do login Microsoft da
+    fundação, com uma regra: uma necessidade, uma ferramenta. Um gateway LiteLLM dá a todos os
+    apps as mesmas 18 rotas de tarefa sobre uns quinze modelos locais (Ollama, Whisper, um
+    reranker no vLLM), então o modelo muda sem mexer no app; cada chamada pede a vez na GPU por
+    uma fila RabbitMQ, cai para um modelo na nuvem quando a GPU está ocupada e fica registrada
+    no MLflow. Ansible com checagem diária de desvio, GitLab CI e Coolify fazem o deploy; o
+    OpenBao guarda os segredos; Prometheus, Grafana, Loki, Tempo e Alertmanager observam tudo,
+    num relatório diário em vez de um e-mail por alerta. Os bancos são copiados todo dia para
+    um backup criptografado da máquina inteira. Um catálogo de serviços escreve a documentação
+    e confere toda manhã o que está de fato rodando. Feito com agentes de código (Claude Code)
+    e revisado por mim.
 technologies:
   [
     litellm,
@@ -60,6 +74,10 @@ technologies:
     openbao,
     prometheus,
     grafana,
+    loki,
+    tempo,
+    oauth2-proxy,
+    rustfs,
   ]
 skills: [ai-systems]
 experiences: [fai-ufscar-2026]

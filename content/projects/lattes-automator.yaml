@@ -1,6 +1,11 @@
 # Source: read on 2026-12-10 from the project's private repo on FAI's server (README,
-# manifests, git history): 200 commits from 2026-03-24, 181 by the owner (~90%); 19 test
-# files; CI. Described with generic data only: it reads public academic CVs (Lattes).
+# manifests, git history); reviewed again on 2026-12-12: 208 commits on main from 2026-03-24
+# to 2026-12-08, 190 by the owner (~91%); 16 backend test files (121 tests) and 3 e2e specs
+# (14 tests). Since 2026-12-08 the local model goes through the platform's LiteLLM gateway
+# (GPU queue, per-app attribution) instead of Ollama directly. Supabase runs self-hosted, only
+# as the PDF cache. GitLab CI: build, tests, homologation with a smoke test, manual deploy.
+# Described with generic data only: it reads public academic CVs (Lattes); the repo's real
+# names and CVs are never used for screenshots or examples.
 # hook, proof and description drafted by Claude; owner to review.
 id: lattes-automator
 title: Lattes Automator AI
@@ -19,19 +24,29 @@ hook:
   en-us: "Searches, collects and summarizes public Lattes CVs with AI, one by one or in batches, with live progress."
   pt-br: "Busca, coleta e resume currículos Lattes públicos com IA, um a um ou em lote, com o progresso ao vivo."
 proof:
-  en-us: "200 commits, 90% mine · 19 test files · CI"
-  pt-br: "200 commits, 90% meus · 19 arquivos de teste · CI"
+  en-us: "~200 commits, 91% mine · 135 tests · CI with homologation"
+  pt-br: "~200 commits, 91% meus · 135 testes · CI com homologação"
 description:
   en-us: >-
-    A FastAPI service drives a headless browser (Playwright) to fetch each CV, streams the
-    progress to a Next.js screen, keeps the results in Supabase and writes the summaries with
-    a local model (Ollama) or a hosted one (OpenAI, Gemini). Built with coding agents (Claude
-    Code) and reviewed by me.
+    A FastAPI service drives a headless browser (Playwright) through the CV site's captchas,
+    popups and instability, with retries and fallback selectors, and streams the progress to a
+    Next.js workbench. PDFs are cached in a self-hosted Supabase and only fetched again when
+    they change, so each CV keeps a version history and diff. Summaries are written section by
+    section by a local model through the AI platform's gateway, or by OpenAI or Gemini, and
+    profiles are enriched with OpenAlex citations and h-index. Results export to PDF, DOCX or
+    ZIP; requests are rate limited; GitLab CI builds, tests, deploys to homologation with a
+    smoke test, and promotes to production by hand. Built with coding agents (Claude Code) and
+    reviewed by me.
   pt-br: >-
-    Um serviço FastAPI conduz um navegador headless (Playwright) para buscar cada currículo,
-    transmite o progresso para uma tela em Next.js, guarda os resultados no Supabase e escreve
-    os resumos com um modelo local (Ollama) ou hospedado (OpenAI, Gemini). Feito com agentes
-    de código (Claude Code) e revisado por mim.
-technologies: [python, fastapi, playwright, nextjs, typescript, supabase, ollama, openai-api, gemini-api, docker]
+    Um serviço FastAPI conduz um navegador headless (Playwright) pelos captchas, popups e
+    instabilidades do site de currículos, com novas tentativas e seletores de reserva, e
+    transmite o progresso para uma bancada em Next.js. Os PDFs ficam em cache num Supabase
+    auto-hospedado e só são baixados de novo se mudarem, então cada currículo guarda histórico
+    e diferença entre versões. Os resumos saem por seção, de um modelo local pelo gateway da
+    plataforma de IA ou do OpenAI ou Gemini, e os perfis ganham citações e índice h do
+    OpenAlex. Os resultados saem em PDF, DOCX ou ZIP; as requisições têm limite de taxa; o
+    GitLab CI faz build, testes, deploy em homologação com smoke test e a promoção para
+    produção é manual. Feito com agentes de código (Claude Code) e revisado por mim.
+technologies: [python, fastapi, playwright, nextjs, typescript, supabase, litellm, openai-api, gemini-api, docker, gitlab-ci]
 skills: [ai-systems]
 experiences: [fai-ufscar-2026]

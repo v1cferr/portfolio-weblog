@@ -67,6 +67,18 @@
 - { id: elasticsearch, name: Elasticsearch, category: database, url: "https://www.elastic.co/elasticsearch", icon: "si:elasticsearch" }
 - { id: falkordb, name: FalkorDB, category: database, url: "https://www.falkordb.com/", icon: "lucide:database" }
 - { id: mlflow, name: MLflow, category: ai, url: "https://mlflow.org/", icon: "si:mlflow" }
+- { id: loki, name: Grafana Loki, category: infrastructure, url: "https://grafana.com/oss/loki/", icon: "lucide:scroll-text" }
+- { id: tempo, name: Grafana Tempo, category: infrastructure, url: "https://grafana.com/oss/tempo/", icon: "lucide:activity" }
+- { id: opentelemetry, name: OpenTelemetry, category: infrastructure, url: "https://opentelemetry.io/", icon: "si:opentelemetry" }
+- {
+    id: oauth2-proxy,
+    name: OAuth2 Proxy,
+    category: security,
+    url: "https://oauth2-proxy.github.io/oauth2-proxy/",
+    icon: "lucide:key-round",
+  }
+- { id: rustfs, name: RustFS, category: database, url: "https://rustfs.com/", icon: "si:rustfs" }
+- { id: llama-cpp, name: llama.cpp, category: ai, url: "https://github.com/ggml-org/llama.cpp", icon: "lucide:cpu" }
 - { id: graphiti, name: Graphiti, category: ai, url: "https://github.com/getzep/graphiti", icon: "lucide:network" }
 - { id: google-drive, name: Google Drive, category: platform, icon: "si:googledrive" }
 - { id: openstreetmap, name: OpenStreetMap, category: platform, url: "https://www.openstreetmap.org/", icon: "si:openstreetmap" }
