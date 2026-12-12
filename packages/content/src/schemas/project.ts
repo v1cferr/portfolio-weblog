@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { entityBase, Id, Link, LocalizedList, LocalizedText, mediaFields, PartialDate, Source } from "./common";
+import { entityBase, Id, Link, LocalizedList, LocalizedText, Media, mediaFields, PartialDate, Source } from "./common";
 
 /**
  * Editorial lifecycle of a project, set by hand. A quiet repository does not
@@ -13,6 +13,18 @@ export const ProjectCategory = z.enum(["personal", "professional", "academic", "
 export type ProjectCategory = z.infer<typeof ProjectCategory>;
 
 const HttpUrl = z.url({ protocol: /^https?$/ });
+
+/**
+ * Someone who built the project with me. `role` and `photo` are optional and
+ * only used with the person's consent; the photo goes through pnpm media:add.
+ */
+export const Collaborator = z.strictObject({
+  name: z.string().min(1),
+  url: z.url().optional(),
+  role: LocalizedText.optional(),
+  photo: Media.optional(),
+});
+export type Collaborator = z.infer<typeof Collaborator>;
 
 /** One architectural choice, told as "chose X over Y because…, at the cost of…". */
 export const CaseStudyDecision = z.strictObject({
@@ -104,7 +116,7 @@ export const Project = z.strictObject({
   skills: z.array(Id).default([]),
   experiences: z.array(Id).default([]),
   caseStudy: CaseStudy.optional(),
-  collaborators: z.array(z.strictObject({ name: z.string().min(1), url: z.url().optional() })).default([]),
+  collaborators: z.array(Collaborator).default([]),
   ...mediaFields,
 });
 export type Project = z.infer<typeof Project>;
