@@ -70,6 +70,22 @@ test.describe("recommendations", () => {
     await expect(page.locator("#recommendation-julio-cesar-raveli").getByRole("button", { name: "Ler tudo" })).toHaveCount(0);
   });
 
+  test("About folds every long text, so cards side by side stay close in height", async ({ page, isMobile }) => {
+    test.skip(isMobile, "one column on phones");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/pt-br/about");
+    for (const id of ["leonardo-galis-noronha", "joao-victor-sitta"]) {
+      await expect(page.locator(`#recommendation-${id}`).getByRole("button", { name: "Ler tudo" })).toBeVisible();
+    }
+    // In each row, the quotes differ by at most a few lines, so no card holds a large gap.
+    const heights = await page
+      .locator("[data-recommendation] blockquote")
+      .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
+    for (let index = 0; index + 1 < heights.length; index += 2) {
+      expect(Math.abs((heights[index] ?? 0) - (heights[index + 1] ?? 0))).toBeLessThan(160);
+    }
+  });
+
   test("About reads by rows on wide screens: the first two side by side", async ({ page, isMobile }) => {
     test.skip(isMobile, "one column on phones");
     await page.goto("/pt-br/about");
