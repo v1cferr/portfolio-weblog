@@ -1,0 +1,58 @@
+name: Profile README
+
+# Asks the profile README (v1cferr/v1cferr) to rebuild right after a
+# production deployment, so its hero, contact buttons and project cards follow
+# the hub within minutes instead of waiting for its daily run. The README's
+# refresh workflow listens for a repository_dispatch of type "hub-updated".
+#
+# It needs PROFILE_README_TOKEN: a fine-grained token scoped to v1cferr/v1cferr
+# only, with "Contents: read and write" (what repository_dispatch requires).
+# Without the secret the job skips with a notice instead of failing.
+# docs/guides/profile-readme.md has the setup.
+
+on:
+  # Vercel reports each deployment to GitHub; only a successful one to
+  # Production notifies (see the job's `if`).
+  deployment_status:
+  workflow_dispatch:
+
+concurrency:
+  group: profile-readme
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  notify:
+    name: Notify the profile README
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      TOKEN: ${{ secrets.PROFILE_README_TOKEN }}
+      SHA: ${{ github.event.deployment.sha || github.sha }}
+    steps:
+      - name: Send hub-updated
+        run: |
+          set -euo pipefail
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::PROFILE_README_TOKEN is not set; the README keeps its daily refresh."
+            exit 0
+          fi
+          # 204: accepted.
+          status=$(curl --silent --show-error --retry 3 --output response.txt --write-out '%{http_code}' \
+            --header "Authorization: Bearer $TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --header 'X-GitHub-Api-Version: 2022-11-28' \
+            --data "{\"event_type\":\"hub-updated\",\"client_payload\":{\"sha\":\"$SHA\"}}" \
+            https://api.github.com/repos/v1cferr/v1cferr/dispatches)
+          echo "GitHub answered HTTP $status"
+          if [ "$status" != 204 ]; then
+            cat response.txt
+            echo "::error::repository_dispatch answered HTTP $status"
+            exit 1
+          fi
