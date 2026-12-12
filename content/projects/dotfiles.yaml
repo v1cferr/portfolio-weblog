@@ -1,4 +1,14 @@
 id: dotfiles
+media:
+  - src: /projects/dotfiles/home.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "The dotfiles documentation site: a sidebar with the decisions, and the home page with sections for decisions, boot and storage, hardware, network, desktop and apps"
+      pt-br: "O site de documentação dos dotfiles: uma barra lateral com as decisões, e a página inicial com seções de decisões, boot e armazenamento, hardware, rede, desktop e apps"
+    caption:
+      en-us: "The docs site at dotfiles.v1cferr.dev."
+      pt-br: "O site de documentação em dotfiles.v1cferr.dev."
 title: dotfiles
 repository: v1cferr/dotfiles
 state: active

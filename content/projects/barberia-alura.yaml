@@ -1,4 +1,14 @@
 id: barberia-alura
+media:
+  - src: /projects/barberia-alura/home.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "The Barbearia Alura page: the logo and the menu (Home, Produtos, Contato) above a large photo of a vintage barbershop"
+      pt-br: "Página da Barbearia Alura: o logo e o menu (Home, Produtos, Contato) sobre uma foto grande de uma barbearia antiga"
+    caption:
+      en-us: "The home page."
+      pt-br: "A página inicial."
 title: barberia-alura
 repository: v1cferr/barberia-alura
 state: historical

@@ -4,6 +4,16 @@
 # `historical` and category `study`, confirmed by the owner on 2026-11-25; repository
 # and demo found on 2026-12-09: v1cferr/ip-address-tracker, live on GitHub Pages.
 id: ip-address-tracker
+media:
+  - src: /projects/ip-address-tracker/home.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "IP Address Tracker looking up 8.8.8.8: Mountain View, California, Google LLC as the provider and the time zone, above a map pinned on Google's campus"
+      pt-br: "IP Address Tracker consultando 8.8.8.8: Mountain View, Califórnia, Google LLC como provedor e o fuso horário, sobre um mapa marcado no campus do Google"
+    caption:
+      en-us: "Looking up a public IP (Google's DNS)."
+      pt-br: "Consultando um IP público (o DNS do Google)."
 title: IP Address Tracker
 # found on 2026-12-09
 repository: v1cferr/ip-address-tracker

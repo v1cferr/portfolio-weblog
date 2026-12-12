@@ -1,4 +1,14 @@
 id: technical-challenges
+media:
+  - src: /projects/technical-challenges/home.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: 'The Supersign challenge sign-in screen: email and password fields, a "Entrar" button and a "Entrar com Google" button'
+      pt-br: 'A tela de login do desafio da Supersign: campos de e-mail e senha, um botão "Entrar" e um botão "Entrar com Google"'
+    caption:
+      en-us: "The Supersign challenge, deployed."
+      pt-br: "O desafio da Supersign, publicado."
 title: technical-challenges
 repository: v1cferr/technical-challenges
 state: historical
