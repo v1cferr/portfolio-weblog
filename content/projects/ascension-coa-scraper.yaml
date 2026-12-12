@@ -1,4 +1,14 @@
 id: ascension-coa-scraper
+media:
+  - src: /projects/ascension-coa-scraper/viewer.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "The archive viewer on Body of Lightning, a Stormbringer talent: its icon, spell 500041, the description, the client's model and sound files with download links, and a player for its 5 cast sounds; the 42 classes are listed on the left"
+      pt-br: "O visualizador do arquivo em Body of Lightning, um talento do Stormbringer: o ícone, o spell 500041, a descrição, os arquivos de modelo e som do cliente com links de download, e um player com os 5 sons de conjuração; as 42 classes ficam listadas à esquerda"
+    caption:
+      en-us: One talent, with the effects and sounds the client plays for it.
+      pt-br: Um talento, com os efeitos e sons que o cliente toca para ele.
 title: ascension-coa-scraper
 repository: v1cferr/ascension-coa-scraper
 # archived by the owner on 2026-12-09: the Ascension realms closed in September 2026
