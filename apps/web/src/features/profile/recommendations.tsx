@@ -16,11 +16,16 @@ import { Link } from "@/i18n/navigation";
 import { getContent } from "@/lib/content";
 import { formatPartialDate } from "@/lib/dates";
 
-/** Texts longer than this, in more than one paragraph, open on their first paragraphs with "Read all". */
-const COLLAPSE_AFTER = 1000;
+/**
+ * Texts longer than this, in more than one paragraph, open on their first
+ * paragraphs with "Read all". With the lead below, a folded text runs about
+ * as long as a short one shown whole, so the cards side by side in a row stay
+ * close in height instead of one long text leaving a gap in its neighbour.
+ */
+const COLLAPSE_AFTER = 600;
 
 /** How much a collapsed text shows: whole paragraphs, until at least this many characters. */
-const LEAD_LENGTH = 280;
+const LEAD_LENGTH = 400;
 
 /** The opening paragraphs of a collapsed text, and the rest. */
 export function splitLead(paragraphs: readonly string[], min = LEAD_LENGTH): [string[], string[]] {
