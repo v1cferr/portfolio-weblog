@@ -1,7 +1,8 @@
 "use client";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
-import { type ReactNode, useCallback, useLayoutEffect, useState } from "react";
+import * as m from "motion/react-m";
+import { type ReactNode, useCallback, useId, useLayoutEffect, useState } from "react";
 
 import { PHOTO_PARAM, parsePhoto, urlWithPhoto } from "@/components/lightbox/photo-param";
 
@@ -28,6 +29,7 @@ export interface PhotoTab {
  */
 export function PhotoTabs({ tabs, legacy }: { tabs: readonly PhotoTab[]; legacy: { gallery: string; photos: readonly string[] } }) {
   const [value, setValue] = useState(tabs[0]?.value ?? "");
+  const pill = useId();
 
   const fromUrl = useCallback((): string | null => {
     const hash = decodeURIComponent(window.location.hash.slice(1));
@@ -75,9 +77,24 @@ export function PhotoTabs({ tabs, legacy }: { tabs: readonly PhotoTab[]; legacy:
     <Tabs value={value} onValueChange={change} className="gap-4">
       <TabsList className="w-full sm:w-fit">
         {tabs.map((tab) => (
-          <TabsTrigger key={tab.value} value={tab.value} className="px-3 text-foreground/80">
-            {tab.label}
-            <span className="font-mono text-xs tabular-nums">{tab.count}</span>
+          <TabsTrigger
+            key={tab.value}
+            value={tab.value}
+            // The active background is the sliding pill below, not the trigger's own.
+            className="px-3 text-foreground/80 data-active:bg-transparent data-active:shadow-none dark:data-active:border-transparent dark:data-active:bg-transparent"
+          >
+            {/* One pill for the list: the shared layoutId slides it to the chosen tab (a plain swap with reduced motion). */}
+            {tab.value === value && (
+              <m.span
+                layoutId={pill}
+                data-tab-pill=""
+                aria-hidden
+                className="absolute inset-0 rounded-md bg-background shadow-sm dark:bg-input/30 dark:ring-1 dark:ring-input"
+                transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+              />
+            )}
+            <span className="relative">{tab.label}</span>
+            <span className="relative font-mono text-xs tabular-nums">{tab.count}</span>
           </TabsTrigger>
         ))}
       </TabsList>

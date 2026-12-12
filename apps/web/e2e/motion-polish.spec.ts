@@ -56,6 +56,17 @@ test.describe("motion polish", () => {
     expect(marker && link && Math.abs(marker.y - link.y)).toBeLessThan(12);
   });
 
+  test("the Setup photo tabs have one pill that moves to the chosen tab", async ({ page }) => {
+    await page.goto("/en-us/setup");
+    const tabs = page.getByRole("tablist").last();
+    const triggers = tabs.getByRole("tab");
+    test.skip((await triggers.count()) < 2, "only one photo tab");
+    await expect(tabs.locator("[data-tab-pill]")).toHaveCount(1);
+    await triggers.nth(1).click();
+    await expect(triggers.nth(1).locator("[data-tab-pill]")).toHaveCount(1);
+    await expect(tabs.locator("[data-tab-pill]")).toHaveCount(1);
+  });
+
   test("About shows a reading progress bar that fills with the page", async ({ page }) => {
     await page.goto("/en-us/about");
     await page.evaluate(() => {
