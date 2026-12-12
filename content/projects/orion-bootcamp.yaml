@@ -1,4 +1,14 @@
 id: orion-bootcamp
+media:
+  - src: /projects/orion-bootcamp/home.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "The Orion Bootcamp exercises page: a vowel counter and a table of scientists (Ada Lovelace, Alan Turing, Nikola Tesla, Nicolau Copérnico) with forms to look up a biography or a name by ID"
+      pt-br: "Página de exercícios do Orion Bootcamp: um contador de vogais e uma tabela de cientistas (Ada Lovelace, Alan Turing, Nikola Tesla, Nicolau Copérnico) com formulários para buscar biografia ou nome pelo ID"
+    caption:
+      en-us: "Exercises 1 to 3."
+      pt-br: "Exercícios 1 a 3."
 title: orion-bootcamp
 repository: v1cferr/orion-bootcamp
 state: historical

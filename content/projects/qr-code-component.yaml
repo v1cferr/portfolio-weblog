@@ -1,4 +1,14 @@
 id: qr-code-component
+media:
+  - src: /projects/qr-code-component/home.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: 'The QR code card centered on a light blue background, with the title "Improve your front-end skills by building projects"'
+      pt-br: 'O card do QR code centralizado num fundo azul-claro, com o título "Improve your front-end skills by building projects"'
+    caption:
+      en-us: "The finished challenge."
+      pt-br: "O desafio pronto."
 title: qr-code-component
 repository: v1cferr/qr-code-component
 state: historical
