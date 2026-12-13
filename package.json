@@ -25,11 +25,11 @@
     "knip": "knip"
   },
   "devDependencies": {
-    "knip": "^6.49.0",
-    "lint-staged": "^17.6.3",
-    "prettier": "^3.10.1",
+    "knip": "^6.52.0",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
     "simple-git-hooks": "^2.14.0",
-    "turbo": "2.11.13",
+    "turbo": "2.11.14",
     "vercel": "66.6.0"
   },
   "lint-staged": {
