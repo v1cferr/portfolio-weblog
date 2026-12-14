@@ -8,6 +8,16 @@
 # names and CVs are never used for screenshots or examples.
 # hook, proof and description drafted by Claude; owner to review.
 id: lattes-automator
+media:
+  - src: /projects/lattes-automator/architecture.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "Architecture diagram of Lattes Automator: a Next.js workbench sends a CV or a batch to a rate-limited FastAPI, which streams live progress back over SSE and drives a Playwright headless browser on the public Lattes CV site; the API also keeps a PDF cache in self-hosted Supabase, writes summaries section by section, enriches with OpenAlex and exports PDF, DOCX or ZIP; GitLab CI builds and tests, deploys to homologation with a smoke test, and production is promoted by hand"
+      pt-br: "Diagrama de arquitetura do Lattes Automator: uma bancada em Next.js manda um currículo ou um lote para uma API FastAPI com limite de requisições, que devolve o progresso ao vivo por SSE e conduz um navegador headless (Playwright) no site público do Lattes; a API também guarda um cache de PDFs num Supabase próprio, escreve resumos seção por seção, enriquece com o OpenAlex e exporta PDF, DOCX ou ZIP; o GitLab CI faz build e testes, publica em homologação com smoke test, e a produção é promovida à mão"
+    caption:
+      en-us: "How a CV is collected and summarized. Architecture only, no real CVs."
+      pt-br: "Como um currículo é coletado e resumido. Só a arquitetura, sem currículos reais."
 title: Lattes Automator AI
 state: active
 category: professional

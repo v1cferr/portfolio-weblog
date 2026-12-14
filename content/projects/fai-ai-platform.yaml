@@ -10,6 +10,16 @@
 # whole-machine backup.
 # hook, proof and description drafted by Claude; owner to review.
 id: fai-ai-platform
+media:
+  - src: /projects/fai-ai-platform/architecture.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "Architecture diagram of FAI's AI platform: people sign in with their Microsoft account through OAuth2 Proxy, Caddy routes them to the apps (28 Compose stacks), and the apps call the LiteLLM gateway (18 task routes, a trace per call in MLflow), which takes a turn on the GPU queue in front of the RTX 5090 or falls back to a cloud model; around it, deploy (Ansible, GitLab CI, Coolify), secrets (OpenBao), observability, backups and a service catalog"
+      pt-br: "Diagrama de arquitetura da plataforma de IA da FAI: as pessoas entram com a conta Microsoft pelo OAuth2 Proxy, o Caddy leva aos apps (28 stacks Compose), e os apps chamam o gateway LiteLLM (18 rotas por tarefa, um trace por chamada no MLflow), que pega a vez na fila da GPU antes da RTX 5090 ou recorre a um modelo na nuvem; em volta, deploy (Ansible, GitLab CI, Coolify), segredos (OpenBao), observabilidade, backups e um catálogo de serviços"
+    caption:
+      en-us: "How a request reaches the GPU, and what runs around it. Architecture only."
+      pt-br: "Como um pedido chega à GPU, e o que roda em volta. Só a arquitetura."
 title: Plataforma de IA da FAI
 state: active
 category: professional
