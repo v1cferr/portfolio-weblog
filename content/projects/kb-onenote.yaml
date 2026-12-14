@@ -7,6 +7,16 @@
 # notes it indexes are private work notes of the owner and João Pedro da Silva: never shown.
 # hook, proof and description drafted by Claude; owner to review.
 id: kb-onenote
+media:
+  - src: /projects/kb-onenote/architecture.png
+    width: 2400
+    height: 1440
+    alt:
+      en-us: "Architecture diagram of kb-onenote: OneNote notebooks exported incrementally through Microsoft Graph and indexed twice, a daily RAG (Docling and Elasticsearch hybrid search) and a weekly time-aware graph (Graphiti on FalkorDB through LiteLLM); 15 fixed questions decided the design, with RAG winning 10 of 13; an Open WebUI tool limited to two people queries both"
+      pt-br: "Diagrama de arquitetura do kb-onenote: cadernos do OneNote exportados de forma incremental pelo Microsoft Graph e indexados duas vezes, um RAG diário (Docling e busca híbrida no Elasticsearch) e um grafo temporal semanal (Graphiti no FalkorDB, via LiteLLM); 15 perguntas fixas decidiram o desenho, com o RAG vencendo 10 de 13; uma ferramenta do Open WebUI restrita a duas pessoas consulta os dois"
+    caption:
+      en-us: "Two indexes over the same notes. No note is shown."
+      pt-br: "Dois índices sobre as mesmas anotações. Nenhuma anotação aparece."
 title: Base de conhecimento do OneNote
 state: active
 category: professional
