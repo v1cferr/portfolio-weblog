@@ -11,6 +11,16 @@
 # published here. The owner asked for this card on 2026-12-10.
 # hook, proof and description drafted by Claude; owner to review.
 id: mira
+media:
+  - src: /projects/mira/architecture.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "Architecture diagram of Mira: documents go through Apache Tika, an agent with tool calling writes a briefing, a planner makes a slide plan, a plan review (added by João Pedro) comes before a copywriter and a deterministic build that outputs a self-contained HTML deck with a live preview over SSE; models: Ollama by default, or Claude, OpenAI and Gemini with your own key"
+      pt-br: "Diagrama de arquitetura do Mira: os documentos passam pelo Apache Tika, um agente com tool calling escreve um briefing, um planner faz o plano de slides, uma revisão do plano (do João Pedro) vem antes do copywriter e do build determinístico, que gera um deck HTML autocontido com preview ao vivo por SSE; modelos: Ollama por padrão, ou Claude, OpenAI e Gemini com a sua chave"
+    caption:
+      en-us: "How documents become a deck. Architecture only."
+      pt-br: "Como os documentos viram um deck. Só a arquitetura."
 title: Mira
 state: paused
 category: professional

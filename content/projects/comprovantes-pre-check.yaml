@@ -10,6 +10,16 @@
 # documents and volumes stay out (owner, 2026-12-12: naming the partner is fine).
 # hook, proof and description drafted by Claude; owner to review.
 id: comprovantes-pre-check
+media:
+  - src: /projects/comprovantes-pre-check/architecture.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "Architecture diagram of the receipts pre-check: an expense form's receipts go through a FastAPI gateway on WebSensors, Docling reads them, seven rule checks set a confidence band and a local vision model can only lower it; then pages are split into receipts, fields are extracted through LiteLLM and duplicates are found, before the staff review; storage below: files at the source, S3 parquet, Elasticsearch for duplicates, RabbitMQ for GPU work only"
+      pt-br: "Diagrama de arquitetura da pré-análise de comprovantes: os comprovantes de um formulário de despesa passam por um gateway FastAPI sobre o WebSensors, o Docling lê, sete checagens por regra definem uma faixa de confiança e um modelo de visão local só pode baixá-la; depois as páginas viram comprovantes, os campos são extraídos via LiteLLM e as duplicatas são encontradas, antes da revisão da equipe; embaixo, o armazenamento: arquivos na origem, S3 em parquet, Elasticsearch para duplicatas, RabbitMQ só para trabalho de GPU"
+    caption:
+      en-us: "How a receipt is checked. Architecture only."
+      pt-br: "Como um comprovante é conferido. Só a arquitetura."
 title: Pré-análise de comprovantes
 state: experimental
 category: professional
