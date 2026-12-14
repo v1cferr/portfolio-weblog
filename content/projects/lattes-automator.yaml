@@ -9,6 +9,15 @@
 # hook, proof and description drafted by Claude; owner to review.
 id: lattes-automator
 media:
+  - src: /projects/lattes-automator/home.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: 'Lattes Automator''s start page, in Portuguese: "Pesquisar, processar e revisar", a three-step progress bar on step 1, the choice between searching one person and sending a CSV list, and a notice to start by searching a name; no names or CVs on screen'
+      pt-br: 'Tela inicial do Lattes Automator: "Pesquisar, processar e revisar", a barra de 3 etapas na etapa 1, a escolha entre buscar uma pessoa e enviar uma lista em CSV, e o aviso para começar pesquisando um nome; nenhum nome nem currículo na tela'
+    caption:
+      en-us: "The start page, before any search."
+      pt-br: "A tela inicial, antes de qualquer busca."
   - src: /projects/lattes-automator/architecture.png
     width: 2400
     height: 1500
