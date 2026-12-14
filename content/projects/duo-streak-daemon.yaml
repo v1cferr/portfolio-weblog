@@ -3,6 +3,16 @@
 # repository is private, so the page has no code link. The web console stays on the LAN and
 # is not linked. Owner to review.
 id: duo-streak-daemon
+media:
+  - src: /projects/duo-streak-daemon/console.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "The duo-streak-daemon console, in Portuguese: a 655-day streak, today's routine already done, 24 of 24 days completed, 63% solver accuracy, 1,019 exercises solved and 4h21m of active time, above a chart of right and wrong answers per day with the streak line"
+      pt-br: "O console do duo-streak-daemon: ofensiva de 655 dias, a rotina de hoje já concluída, 24 de 24 dias concluídos, 63% de precisão do solver, 1.019 exercícios resolvidos e 4h21m de tempo ativo, sobre um gráfico de acertos e erros por dia com a linha da ofensiva"
+    caption:
+      en-us: "The console, on my home network (2026-12-13)."
+      pt-br: "O console, na minha rede de casa (2026-12-13)."
 title: duo-streak-daemon
 state: active
 # first commit in the repository
