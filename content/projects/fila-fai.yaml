@@ -6,6 +6,16 @@
 # the GPU on behalf of the local models. Ollama and Docling do not use it.
 # hook, proof and description drafted by Claude; owner to review.
 id: fila-fai
+media:
+  - src: /projects/fila-fai/architecture.png
+    width: 2400
+    height: 1440
+    alt:
+      en-us: "Architecture diagram of fila-fai: the model gateway, interactive use and batch jobs each ask for their turn with one context manager; RabbitMQ, using only native features, applies four priority levels, a weekday daytime reserve and two lanes (heavy for chat models and transcription, light for embeddings and reranking); the work goes to the RTX 5090, falls back to the cloud when the GPU is busy, and leaves a trace in OpenTelemetry"
+      pt-br: "Diagrama de arquitetura do fila-fai: o gateway de modelos, o uso interativo e os jobs em lote pedem a vez com um context manager; o RabbitMQ, só com recursos nativos, aplica quatro níveis de prioridade, uma reserva diurna em dias úteis e duas faixas (pesada para modelos de chat e transcrição, leve para embeddings e reranking); o trabalho vai para a RTX 5090, cai para a nuvem quando a GPU está ocupada e deixa um trace no OpenTelemetry"
+    caption:
+      en-us: "How the queue shares the GPU. Architecture only."
+      pt-br: "Como a fila divide a GPU. Só a arquitetura."
 title: fila-fai
 state: active
 category: professional
