@@ -549,6 +549,17 @@
     "readPost": "The whole story",
     "readPostDescription": "Dissecting the trident, where USB came from, the language of machines and a message to my future self."
   },
+  "Cv": {
+    "title": "CV",
+    "description": "My résumé as a PDF, to open or download. The same story is on the site too.",
+    "pdf": "Résumé (PDF)",
+    "open": "Open PDF",
+    "download": "Download",
+    "onTheSite": "Also on the site",
+    "career": "Career: where I have worked and what I did",
+    "education": "Education: degrees and courses",
+    "projects": "Projects: what I have built"
+  },
   "NotFound": {
     "title": "Page not found",
     "description": "Nothing lives at this address. It may have moved when the hub was rebuilt.",

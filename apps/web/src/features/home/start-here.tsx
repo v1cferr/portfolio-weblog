@@ -42,9 +42,9 @@ export async function StartHere({ email, cv }: { email?: string | undefined; cv?
             </TrackedAnchor>
           )}
           {cv !== undefined && (
-            <TrackedAnchor href={cv} event="cta_cv" target="_blank" rel="noopener" className={pathLink}>
+            <TrackedLink href="/cv" event="cta_cv" transitionTypes={NAV_SECTION} className={pathLink}>
               {t("hiring.cv")}
-            </TrackedAnchor>
+            </TrackedLink>
           )}
         </Card>
         <Card icon={FolderGit2Icon} title={t("work.title")} body={t("work.body")} label="work">

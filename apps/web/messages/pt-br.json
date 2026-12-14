@@ -549,6 +549,17 @@
     "readPost": "A história completa",
     "readPostDescription": "Dissecando o tridente, de onde veio o USB, a linguagem das máquinas e uma mensagem para o meu futuro."
   },
+  "Cv": {
+    "title": "Currículo",
+    "description": "Meu currículo em PDF, para abrir ou baixar. A mesma história também está no site.",
+    "pdf": "Currículo (PDF)",
+    "open": "Abrir PDF",
+    "download": "Baixar",
+    "onTheSite": "Também no site",
+    "career": "Trajetória: onde trabalhei e o que fiz",
+    "education": "Formação: graduação e cursos",
+    "projects": "Projetos: o que construí"
+  },
   "NotFound": {
     "title": "Página não encontrada",
     "description": "Não há nada neste endereço. Ele pode ter mudado quando o hub foi reconstruído.",

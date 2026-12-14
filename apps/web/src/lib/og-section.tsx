@@ -13,7 +13,7 @@ import { storePath } from "./store-path";
  */
 
 type SectionNamespace =
-  "About" | "Career" | "Education" | "Next" | "Now" | "Projects" | "Setup" | "Tattoos" | "Timeline" | "Weblog" | "Wow";
+  "About" | "Career" | "Cv" | "Education" | "Next" | "Now" | "Projects" | "Setup" | "Tattoos" | "Timeline" | "Weblog" | "Wow";
 
 export interface OgSection {
   /** Messages namespace with the section's `title` and `description`. */

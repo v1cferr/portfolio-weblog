@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     ...SECTIONS,
     ...(getTattoos() === undefined ? [] : ["/tattoos"]),
+    ...(content.getProfile().cv === undefined ? [] : ["/cv"]),
     ...content.getExperiences().map((experience) => `/career/${experience.id}`),
     ...content.getProjects().map((project) => `/projects/${project.id}`),
     ...getDecisions().map((decision) => `/decisions/${decision.number}`),
