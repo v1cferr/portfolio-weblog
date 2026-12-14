@@ -18,6 +18,24 @@ media:
     caption:
       en-us: "How an application becomes a pre-analysis. Architecture only."
       pt-br: "Como uma inscrição vira uma pré-análise. Só a arquitetura."
+  - src: /projects/inscricoes-vs-editais/email-timeline.png
+    width: 1016
+    height: 718
+    alt:
+      en-us: "The timeline from the daily summary email: one row per open call, colored by stage (publication, applications, analysis, qualified, appeal, interview, result), with today and the next working day marked; call and project numbers are blurred"
+      pt-br: "A linha do tempo do e-mail de resumo diário: uma linha por edital aberto, colorida por etapa (publicação, inscrições, análise, habilitados, recurso, entrevista, resultado), com hoje e o próximo dia útil marcados; os números de edital e de projeto estão borrados"
+    caption:
+      en-us: "The daily email People Management gets: every call's stages at a glance. Call numbers blurred."
+      pt-br: "O e-mail diário que a Gestão de Pessoas recebe: as etapas de cada edital num relance. Números dos editais borrados."
+  - src: /projects/inscricoes-vs-editais/email-calls.png
+    width: 1016
+    height: 613
+    alt:
+      en-us: "The calls table from the daily summary email: for each open call, the applications (with today's new ones), how many await human review, the current stage and a link to its spreadsheet; call numbers are blurred"
+      pt-br: "A tabela de editais do e-mail de resumo diário: para cada edital aberto, as inscrições (com as novas do dia), quantas esperam revisão humana, a etapa atual e o link para a planilha; os números de edital estão borrados"
+    caption:
+      en-us: "Same email: applications, human review and the spreadsheet for each call."
+      pt-br: "O mesmo e-mail: inscrições, revisão humana e a planilha de cada edital."
 title: Inscrições vs Editais
 state: active
 category: professional
