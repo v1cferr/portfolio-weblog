@@ -5,6 +5,16 @@
 # repository or link here. State `experimental` for "Present", confirmed by
 # the owner on 2026-11-25.
 id: spendflow
+media:
+  - src: /projects/spendflow/home.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: 'The SpendFlow home page: "Controle suas finanças com simplicidade", a line about uploading CSV or PDF bank statements for instant insights, and the "Começar agora" and "Já tenho conta" buttons'
+      pt-br: 'A página inicial do SpendFlow: "Controle suas finanças com simplicidade", uma frase sobre enviar extratos em CSV ou PDF e receber insights na hora, e os botões "Começar agora" e "Já tenho conta"'
+    caption:
+      en-us: The home page, run locally.
+      pt-br: A página inicial, rodando local.
 title: SpendFlow
 state: experimental
 category: personal
