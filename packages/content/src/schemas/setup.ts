@@ -43,7 +43,7 @@ export const VscodeExtension = z.strictObject({
     ),
   /** The display name on the Marketplace. */
   name: z.string().min(1),
-  /** `si:`, `dv:` or `lucide:` reference; the official logo of what the extension is for. */
+  /** `si:`, `dv:`, `logo:` or `lucide:` reference; the official logo of what the extension is for. */
   icon: z.string().optional(),
   /** Where it lives when it is not on the Marketplace (a local extension in the dotfiles). */
   url: z.url().optional(),
