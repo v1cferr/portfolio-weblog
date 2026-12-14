@@ -1,27 +1,28 @@
 id: credit-radar
 title: credit-radar
 repository: v1cferr/credit-radar
-state: experimental
+state: paused
 category: personal
+# paused on 2026-12-13 (no commit since 2026-11-08; the daily collection was turned off in the dotfiles).
 # rewritten on 2026-12-09 to what the code does; scores, debts and simulation are 'Not implemented' in the README
 summary:
   en-us: >-
-    Personal credit intelligence system. Today it collects Banco Central market indicators every day
-    (Selic, IPCA, IGP-M, vehicle and mortgage rates) and imports my SCR credit exposure from
-    Registrato reports, kept as auditable history. Credit scores, debts and financing simulation are
-    planned.
+    Personal credit intelligence system. It collected Banco Central market indicators every day
+    (Selic, IPCA, IGP-M, vehicle and mortgage rates) and imported my SCR credit exposure from
+    Registrato reports, kept as auditable history. Paused since November; credit scores, debts and
+    financing simulation were never built.
   pt-br: >-
-    Sistema pessoal de inteligência de crédito. Hoje coleta todo dia indicadores do Banco Central
-    (Selic, IPCA, IGP-M, taxas de veículos e imobiliário) e importa a minha exposição no SCR dos
-    relatórios do Registrato, guardando tudo como histórico auditável. Scores, dívidas e simulação
-    de financiamento estão planejados.
+    Sistema pessoal de inteligência de crédito. Coletava todo dia indicadores do Banco Central
+    (Selic, IPCA, IGP-M, taxas de veículos e imobiliário) e importava a minha exposição no SCR dos
+    relatórios do Registrato, guardando tudo como histórico auditável. Pausado desde novembro;
+    scores, dívidas e simulação de financiamento não chegaram a ser feitos.
 # hook rewritten on 2026-12-09 to match the repository; owner to review
 hook:
   en-us: "My radar for Brazil's credit market rates and my own SCR credit exposure, kept as auditable history."
   pt-br: "Meu radar das taxas do mercado de crédito no Brasil e da minha exposição no SCR, com histórico auditável."
 # proof counted in the repository on 2026-12-09 (tests; providers/bcb/sgs.py); owner to review
 proof:
-  en-us: "230 backend tests · 76 e2e with axe · 7 BCB series daily"
-  pt-br: "230 testes de back end · 76 e2e com axe · 7 séries do BCB por dia"
+  en-us: "230 backend tests · 76 e2e with axe · 7 BCB series collected daily"
+  pt-br: "230 testes de back end · 76 e2e com axe · 7 séries do BCB coletadas por dia"
 # Stack read from the repository's manifests on 2026-12-09 (backend/pyproject.toml, frontend/package.json, docker-compose.yml).
 technologies: [python, fastapi, postgresql, sqlalchemy, nextjs, typescript, docker, playwright]
