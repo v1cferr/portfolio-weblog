@@ -18,6 +18,15 @@ media:
     caption:
       en-us: "How a CV is collected and summarized. Architecture only, no real CVs."
       pt-br: "Como um currículo é coletado e resumido. Só a arquitetura, sem currículos reais."
+  - src: /projects/lattes-automator/home.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: 'The Lattes Automator workbench: "Pesquisar, processar e revisar", a 3-step progress bar, the choice between searching one person and uploading a CSV list, and a notice to start with a search'
+      pt-br: 'A bancada do Lattes Automator: "Pesquisar, processar e revisar", a barra de progresso em 3 etapas, a escolha entre buscar uma pessoa ou enviar uma lista em CSV, e um aviso para começar pela busca'
+    caption:
+      en-us: "The start screen. No CV is shown."
+      pt-br: "A tela inicial. Nenhum currículo aparece."
 title: Lattes Automator AI
 state: active
 category: professional

@@ -20,6 +20,24 @@ media:
     caption:
       en-us: "How a receipt is checked. Architecture only."
       pt-br: "Como um comprovante é conferido. Só a arquitetura."
+  - src: /projects/comprovantes-pre-check/analysis.png
+    width: 692
+    height: 719
+    alt:
+      en-us: "The pre-check demo after analysing a photo with three test receipts: the image, reading, content, score and record steps done, a 95% score, and the photo with each receipt outlined in a numbered box from 1 to 3"
+      pt-br: "O demo da pré-análise depois de analisar uma foto com três cupons de teste: as etapas de imagem, leitura, conteúdo, nota e registro concluídas, nota 95%, e a foto com cada cupom destacado numa caixa numerada de 1 a 3"
+    caption:
+      en-us: "Three test receipts in one photo, split apart. Synthetic data."
+      pt-br: "Três cupons de teste na mesma foto, separados. Dados fictícios."
+  - src: /projects/comprovantes-pre-check/documents.png
+    width: 692
+    height: 374
+    alt:
+      en-us: "The three receipts found, each with the extracted fields: issuer, CNPJ, date, total, number, payment method, address and item count; two are flagged for review"
+      pt-br: "Os três comprovantes encontrados, cada um com os campos extraídos: emitente, CNPJ, data, valor total, número, forma de pagamento, endereço e quantidade de itens; dois marcados para revisar"
+    caption:
+      en-us: "The fields read from each receipt."
+      pt-br: "Os campos lidos de cada cupom."
 title: Pré-análise de comprovantes
 state: experimental
 category: professional
