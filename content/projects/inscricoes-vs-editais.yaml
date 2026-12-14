@@ -1,28 +1,87 @@
 # Source: the owner, 2026-11-25: a use case built at FAI·UFSCar for People
 # Management (Gestão de Pessoas): a report of applications checked against each
 # project's call, to make the analysis easier, always with human review.
-# Stack, dates and state: OWNER to confirm.
+# Rewritten on 2026-12-13 from the code, read-only on the work server (owner's
+# permission): FAI's half (the evals repo) read in full; the document pipeline
+# from WebSensors (ICMC-USP) is confidential, so only its manifests and git
+# metadata. Both repos started 2026-09-25, last commit 2026-12-11. FAI's half:
+# 244 commits, ~69% mine, the rest João Pedro's; 241 test functions. The
+# pipeline: 125 commits, ~63% mine. No data directory was opened.
 id: inscricoes-vs-editais
+media:
+  - src: /projects/inscricoes-vs-editais/architecture.png
+    width: 2400
+    height: 1500
+    alt:
+      en-us: "Architecture diagram of the applications check: applications sent through Google Forms land in one Google Drive folder per call; a trigger every 10 minutes waits for each candidate's attachments and tells copies apart; the WebSensors (ICMC-USP) pipeline reads and classifies the documents, on the GPU outside office hours; a score reads the requirements and criteria from the call and checks literal excerpts; the team's own rules run in shadow; one spreadsheet per call, by the call's stages, goes to the committee, which decides; below, a nightly comparison with the official decision, a daily email, Grafana dashboards and one Docker image from dev to production"
+      pt-br: "Diagrama de arquitetura da conferência de inscrições: as inscrições do Google Forms caem numa pasta do Google Drive por edital; um gatilho a cada 10 minutos espera os anexos de cada candidato e separa as cópias; o pipeline do WebSensors (ICMC-USP) lê e classifica os documentos, na GPU fora do expediente; um score lê os requisitos e critérios do edital e confere trechos literais; as regras da própria equipe rodam em sombra; uma planilha por edital, pelas etapas do edital, vai para a comissão, que decide; embaixo, a comparação noturna com a decisão oficial, um e-mail diário, os painéis do Grafana e uma imagem Docker só, do dev à produção"
+    caption:
+      en-us: "How an application becomes a pre-analysis. Architecture only."
+      pt-br: "Como uma inscrição vira uma pré-análise. Só a arquitetura."
 title: Inscrições vs Editais
 state: active
 category: professional
 featured: false
+startedAt: 2026-09
 summary:
   en-us: >-
-    For FAI·UFSCar's People Management team: a report of the applications checked against each
-    project's call for applications, to make the analysis easier, always with human review.
+    For FAI·UFSCar's People Management team: every application checked against its own call for
+    applications, in one spreadsheet per call that the committee reviews and decides on.
   pt-br: >-
-    Para a Gestão de Pessoas da FAI·UFSCar: um relatório das inscrições comparadas com o edital de
-    cada projeto, para facilitar a análise, sempre com revisão humana.
-# hook drafted from the existing text (2026-11-25); owner to review
+    Para a Gestão de Pessoas da FAI·UFSCar: cada inscrição conferida com o próprio edital, numa
+    planilha por edital que a comissão revisa e decide.
 hook:
   en-us: "Checks each application against its project's call, for People Management, always with human review."
   pt-br: "Confere cada inscrição com o edital do projeto, para a Gestão de Pessoas, sempre com revisão humana."
-# proof counted in the source on 2026-12-09; owner to review
+# proof counted in the source on 2026-12-13 (test functions in FAI's half)
 proof:
-  en-us: "239 tests on FAI's side · every result reviewed"
-  pt-br: "239 testes da FAI · todo resultado revisado"
-# Stack read from the source on 2026-12-09, full list approved by the owner
-technologies: [python, docling, litellm, ollama, s3, google-drive, grafana, docker]
+  en-us: "241 tests on FAI's side · nightly check against the committee's decision"
+  pt-br: "241 testes da FAI · conferência noturna com a decisão da comissão"
+description:
+  en-us: >-
+    It has two halves: a document classification pipeline built on WebSensors, from ICMC-USP,
+    and the code around it that João Pedro da Silva and I wrote. A job watches the Google Drive
+    folder of each call every ten minutes for applications sent through Google Forms, waits for a
+    candidate's attachments to arrive together and tells copied files from real applications
+    through the Drive Activity API. During office hours it only queues the work, so the GPU stays
+    free for people; it processes at lunch and in the evening, through the AI platform's model
+    gateway and GPU queue. A model reads the call's requirements and scoring criteria and evaluates
+    each candidate against them, always with a justification and literal excerpts that the code
+    checks against the documents. The People Management team writes its own business rules, which
+    run in a rules engine in shadow mode until they approve the agreement, and an error never
+    approves a document. The result is one spreadsheet per call, by the call's stages, that keeps
+    everything the committee fills in between versions; the interview is never scored. Every night
+    finished calls are compared with the committee's official decision, and a daily email and
+    Grafana dashboards follow each call's schedule. Dev, homologation and production run from one
+    Docker image. Built with coding agents (Claude Code) and reviewed by us.
+  pt-br: >-
+    Tem duas metades: um pipeline de classificação de documentos feito sobre o WebSensors, do
+    ICMC-USP, e o código em volta dele, que eu e o João Pedro da Silva escrevemos. Um job olha a
+    cada dez minutos a pasta do Google Drive de cada edital atrás de inscrições do Google Forms,
+    espera os anexos de um candidato chegarem juntos e separa arquivos copiados de inscrições de
+    verdade pela Drive Activity API. No expediente ele só monta a fila, para a GPU ficar livre para
+    as pessoas; processa no almoço e à noite, pelo gateway de modelos e pela fila de GPU da
+    plataforma de IA. Um modelo lê os requisitos e os critérios de pontuação do edital e avalia cada
+    candidato, sempre com justificativa e trechos literais que o código confere nos documentos. A
+    Gestão de Pessoas escreve as próprias regras de negócio, que rodam num motor de regras em modo
+    sombra até ela aprovar a concordância, e um erro nunca aprova um documento. O resultado é uma
+    planilha por edital, pelas etapas do edital, que mantém tudo o que a comissão preenche entre
+    uma versão e outra; a entrevista nunca é pontuada. Toda noite os editais finalizados são
+    comparados com a decisão oficial da comissão, e um e-mail diário e os painéis do Grafana
+    acompanham o cronograma de cada edital. Dev, homologação e produção rodam da mesma imagem
+    Docker. Feito com agentes de código (Claude Code) e revisado por nós.
+collaborators:
+  - name: João Pedro da Silva
+    url: "https://www.linkedin.com/in/jo%C3%A3o-pedro-silva-754613196/"
+    # From his LinkedIn (2026-12-12); he agreed to appear with photo and role.
+    role: { en-us: "Systems Analyst, AI", pt-br: "Analista de Sistemas, IA" }
+    photo:
+      src: /people/joao-pedro-silva.jpg
+      width: 349
+      height: 349
+      alt: { en-us: João Pedro da Silva, pt-br: João Pedro da Silva }
+# Stack read from the source on 2026-12-09, full list approved by the owner; rustfs, mlflow and
+# rabbitmq added on 2026-12-13 from the manifests and the GPU queue
+technologies: [python, docling, litellm, ollama, s3, rustfs, rabbitmq, mlflow, google-drive, grafana, docker]
 skills: [ai-systems]
 experiences: [fai-ufscar-2026]
