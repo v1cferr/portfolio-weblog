@@ -33,7 +33,7 @@ test.describe("home hero", () => {
     const hero = page.locator("main section").first();
     await expect(hero.getByRole("button", { name: "Ask my AI" })).toBeVisible();
     await expect(hero.getByRole("link", { name: "Contact", exact: true })).toHaveAttribute("href", /^mailto:/);
-    await expect(hero.getByRole("link", { name: /^CV/ })).toHaveAttribute("href", "/cv/victor-ferreira.pdf");
+    await expect(hero.getByRole("link", { name: /^CV/ })).toHaveAttribute("href", "/en-us/cv");
     await expect(hero.locator("[data-availability]")).toHaveCount(0);
     // The social links stay, as a secondary row.
     await expect(hero.getByRole("list", { name: "Links" }).getByRole("listitem").first()).toBeVisible();
@@ -77,7 +77,7 @@ test.describe("start here", () => {
     await expect(hiring.getByRole("link", { name: "About me" })).toHaveAttribute("href", "/en-us/about");
     await expect(hiring.getByRole("link", { name: "Career" })).toHaveAttribute("href", "/en-us/career");
     await expect(hiring.getByRole("link", { name: "Contact" })).toHaveAttribute("href", /^mailto:/);
-    await expect(hiring.getByRole("link", { name: "CV" })).toHaveAttribute("href", "/cv/victor-ferreira.pdf");
+    await expect(hiring.getByRole("link", { name: "CV" })).toHaveAttribute("href", "/en-us/cv");
 
     const work = section.locator('[data-card="work"]');
     await expect(work.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/en-us/projects");

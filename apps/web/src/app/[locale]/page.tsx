@@ -3,7 +3,6 @@ import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import {
   ArrowRightIcon,
-  ArrowUpRightIcon,
   FolderGit2Icon,
   HistoryIcon,
   MailIcon,
@@ -19,7 +18,7 @@ import { NAV_SECTION, PageTransition } from "@/components/page-transition";
 import { GitSpine, SpineBranch, SpineHead } from "@/components/git-spine";
 import { NixosLogo } from "@/components/nixos-logo";
 import { V1cLogo } from "@/components/v1c-logo";
-import { AskButton, AskInput, TrackedAnchor } from "@/features/home/cta";
+import { AskButton, AskInput, TrackedAnchor, TrackedLink } from "@/features/home/cta";
 import { ProofLine } from "@/features/home/proof-line";
 import { StartHere } from "@/features/home/start-here";
 import { NowCard } from "@/features/now/now-card";
@@ -142,15 +141,14 @@ export default async function HomePage() {
                 </Button>
               )}
               {profile.cv !== undefined && (
-                <TrackedAnchor
-                  href={profile.cv}
+                <TrackedLink
+                  href="/cv"
                   event="cta_cv"
-                  target="_blank"
-                  rel="noopener"
+                  transitionTypes={NAV_SECTION}
                   className="group/link inline-flex min-h-11 items-center gap-0.5 px-1 font-medium underline-offset-4 hover:underline"
                 >
-                  {t("cv")} <ArrowUpRightIcon aria-hidden className="icon-out size-4" />
-                </TrackedAnchor>
+                  {t("cv")} <ArrowRightIcon aria-hidden className="icon-fwd size-4" />
+                </TrackedLink>
               )}
               {availability !== undefined && (
                 <Badge variant="now" data-availability="" className="h-7 px-3 text-sm" lang={availabilityNote?.locale}>
