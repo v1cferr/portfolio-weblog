@@ -1,10 +1,15 @@
 # Source: the owner, 2026-11-25: a use case built at FAI·UFSCar for People
 # Management (Gestão de Pessoas): a report of applications checked against each
 # project's call, to make the analysis easier, always with human review.
-# Stack, dates and state: OWNER to confirm.
+# Reviewed 2026-12-13 against the code (read-only): the pipeline repo starts from the
+# WebSensors lab's code (ICMC-USP, received 2026-09-23; confidential, only its role is
+# described here) adapted by FAI since 2026-09-25, in production since 2026-10-05; the FAI
+# side (Drive trigger, schedule, rules, score, reports, evals) has 244 commits, about 2/3
+# by the owner and 1/3 by João Pedro, and 241 test functions. Last commit 2026-12-11.
 id: inscricoes-vs-editais
 title: Inscrições vs Editais
 state: active
+startedAt: 2026-09
 category: professional
 featured: false
 summary:
@@ -18,11 +23,39 @@ summary:
 hook:
   en-us: "Checks each application against its project's call, for People Management, always with human review."
   pt-br: "Confere cada inscrição com o edital do projeto, para a Gestão de Pessoas, sempre com revisão humana."
-# proof counted in the source on 2026-12-09; owner to review
 proof:
-  en-us: "239 tests on FAI's side · every result reviewed"
-  pt-br: "239 testes da FAI · todo resultado revisado"
+  en-us: "In production since October · 241 tests on FAI's side · every result reviewed"
+  pt-br: "Em produção desde outubro · 241 testes da FAI · todo resultado revisado"
+description:
+  en-us: >-
+    Each application arrives as a ZIP of documents. A document pipeline from the WebSensors lab
+    (ICMC-USP), adapted by FAI, reads every file with Docling (and a vision model for scans),
+    classifies it and extracts its fields with a local model through the LiteLLM gateway, and
+    keeps every stage in S3 storage. Around it is the FAI side, written by João Pedro and me: it
+    picks up new applications from Google Drive, follows each call's schedule, checks the call's
+    rules, scores the result and writes the report People Management reviews, while evals
+    against answer keys measure every change. In production since October 2026. Built with
+    coding agents (Claude Code) and reviewed by us.
+  pt-br: >-
+    Cada inscrição chega como um ZIP de documentos. Um pipeline de documentos do laboratório
+    WebSensors (ICMC-USP), adaptado pela FAI, lê cada arquivo com o Docling (e um modelo de visão
+    para digitalizações), classifica e extrai os campos com um modelo local pelo gateway LiteLLM,
+    e guarda cada etapa num storage S3. Em volta dele fica a parte da FAI, escrita pelo João Pedro
+    e por mim: pega as inscrições novas no Google Drive, segue o cronograma de cada edital, confere
+    as regras do edital, dá a nota e monta o relatório que a Gestão de Pessoas revisa, enquanto
+    evals com gabarito medem cada mudança. Em produção desde outubro de 2026. Feito com agentes de
+    código (Claude Code) e revisado por nós.
 # Stack read from the source on 2026-12-09, full list approved by the owner
 technologies: [python, docling, litellm, ollama, s3, google-drive, grafana, docker]
 skills: [ai-systems]
 experiences: [fai-ufscar-2026]
+collaborators:
+  - name: João Pedro da Silva
+    url: "https://www.linkedin.com/in/jo%C3%A3o-pedro-silva-754613196/"
+    # From his LinkedIn (2026-12-12); he agreed to appear with photo and role.
+    role: { en-us: "Systems Analyst, AI", pt-br: "Analista de Sistemas, IA" }
+    photo:
+      src: /people/joao-pedro-silva.jpg
+      width: 349
+      height: 349
+      alt: { en-us: João Pedro da Silva, pt-br: João Pedro da Silva }
