@@ -55,12 +55,13 @@ export type LocalizedList = z.infer<typeof LocalizedList>;
 
 /**
  * An icon reference: `si:<slug>` (Simple Icons), `dv:<name>` (Devicon, plain
- * variant) or `lucide:<kebab-name>`. apps/web generates the brand icons it
- * uses from these references (pnpm icons:sync).
+ * variant), `logo:<name>` (an official logo kept in apps/web/assets/logos, for
+ * brands neither set has) or `lucide:<kebab-name>`. apps/web generates the
+ * brand icons it uses from these references (pnpm icons:sync).
  */
 export const IconRef = z
   .string()
-  .regex(/^(?:si|dv|lucide):[a-z0-9]+(?:-[a-z0-9]+)*$/, "icons are si:<slug>, dv:<name> or lucide:<kebab-name>");
+  .regex(/^(?:si|dv|logo|lucide):[a-z0-9]+(?:-[a-z0-9]+)*$/, "icons are si:<slug>, dv:<name>, logo:<name> or lucide:<kebab-name>");
 export type IconRef = z.infer<typeof IconRef>;
 
 export const Link = z.strictObject({

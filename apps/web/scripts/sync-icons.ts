@@ -5,8 +5,9 @@
  *   pnpm icons:sync --check  fail if it is missing an icon or out of date (CI)
  *
  * Only the icons the content uses end up in the site. Brand logos come from
- * Simple Icons (si:, CC0) and Devicon (dv:, MIT; the monochrome "plain"
- * variant), and render as inline SVG in currentColor; each keeps its brand
+ * Simple Icons (si:, CC0), Devicon (dv:, MIT; the monochrome "plain"
+ * variant) or, for brands neither has, an official SVG kept in assets/logos
+ * (logo:; see its README), and render as inline SVG in currentColor; each keeps its brand
  * colour (hex) so technology badges can tint it. Lucide icons (lucide:)
  * are re-exported as components so they tree-shake.
  */
@@ -59,6 +60,19 @@ const deviconColors = new Map(
     entry.color ?? "",
   ])
 );
+const LOGOS = path.join(import.meta.dirname, "..", "assets", "logos");
+const logoMeta = JSON.parse(readFileSync(path.join(LOGOS, "logos.json"), "utf8")) as Record<string, { title: string; hex: string }>;
+
+/** Monochrome: drop every colour, style, title and class so the icon follows currentColor. */
+const monochrome = (svg: string) =>
+  svg
+    .replace(/^[\s\S]*?<svg[^>]*>/, "")
+    .replace(/<\/svg>\s*$/, "")
+    .replace(/<defs>[\s\S]*?<\/defs>|<title>[\s\S]*?<\/title>/g, "")
+    .replace(/\s(?:fill|stroke|style|class|id|data-name)="[^"]*"/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
 const pascal = (kebab: string) => kebab.replace(/(^|-)([a-z0-9])/g, (_match: string, _dash: string, char: string) => char.toUpperCase());
 
 for (const ref of [...refs].sort()) {
@@ -76,14 +90,26 @@ for (const ref of [...refs].sort()) {
       continue;
     }
     const viewBox = /viewBox="([^"]+)"/.exec(svg)?.[1] ?? "0 0 128 128";
-    // Monochrome: drop every colour and style so the icon follows currentColor.
-    const body = svg
-      .replace(/^[\s\S]*?<svg[^>]*>/, "")
-      .replace(/<\/svg>\s*$/, "")
-      .replace(/\s(?:fill|stroke|style|class)="[^"]*"/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-    brands[ref] = { title: name, hex: deviconColors.get(name) ?? "", viewBox, body };
+    brands[ref] = { title: name, hex: deviconColors.get(name) ?? "", viewBox, body: monochrome(svg) };
+  } else if (source === "logo") {
+    const meta = logoMeta[name];
+    let svg: string;
+    try {
+      svg = readFileSync(path.join(LOGOS, `${name}.svg`), "utf8");
+    } catch {
+      errors.push(`${ref}: no assets/logos/${name}.svg`);
+      continue;
+    }
+    if (meta === undefined) {
+      errors.push(`${ref}: no entry in assets/logos/logos.json`);
+      continue;
+    }
+    const viewBox = /viewBox="([^"]+)"/.exec(svg)?.[1];
+    if (viewBox === undefined) {
+      errors.push(`${ref}: the SVG has no viewBox`);
+      continue;
+    }
+    brands[ref] = { title: meta.title, hex: meta.hex, viewBox, body: monochrome(svg) };
   } else if (source === "lucide") {
     const component = `${pascal(name)}Icon`;
     if (!(component in lucide)) errors.push(`${ref}: lucide-react has no ${component}`);
