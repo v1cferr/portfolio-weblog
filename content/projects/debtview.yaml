@@ -33,5 +33,19 @@ description:
     estruturada. Trabalhei no front end, na integração com o banco de dados, em testes e correções
     e na implementação de um módulo de chatbot com IA, usando Git e fluxos ágeis de projeto.
 # Corrected on 2026-12-09 from a copy of the team's repository (package.json): Vite, not Next.js; Gemini powers the chat
+media:
+  # Captured from the live site on 2026-12-15 at 1280x800.
+  - src: /projects/debtview/home.png
+    width: 1280
+    height: 800
+    alt:
+      en-us: 'DebtView''s home page: the headline "Controle suas finanças" (take control of your finances) over a photo of a finance dashboard on a laptop, with links to the calculator, analysis and education pages'
+      pt-br: 'A página inicial do DebtView: o título "Controle suas finanças" sobre a foto de um painel financeiro num notebook, com links para a calculadora, a análise e a educação'
+    caption:
+      en-us: "The live site's home page."
+      pt-br: "A página inicial do site no ar."
+# Live site given by the owner on 2026-12-15.
+links:
+  - { label: debtview.com.br, url: "https://debtview.com.br/", kind: website }
 technologies: [react, typescript, vite, tailwindcss, supabase, gemini-api, git]
 skills: [web-development, software-development]
