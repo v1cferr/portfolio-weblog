@@ -1,7 +1,9 @@
 id: learning-react-next
 title: learning-react-next
 repository: v1cferr/learning-react-next
-state: historical
+# archived at the owner's request on 2026-12-15: a May 2024 study repo, untouched since
+# (React basics in plain HTML pages, then a first Next.js app).
+state: archived
 category: study
 summary:
   en-us: Learning React and Next.js through a hands-on, progressive path, from the fundamentals to modern web applications.
