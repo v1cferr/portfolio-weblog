@@ -2,7 +2,8 @@
 # decision log, manifests, git history); reviewed again on 2026-12-12 against the code: 229
 # commits on main from 2026-11-16 to 2026-12-11, 139 by the owner (61%; 259 and 64% across all
 # branches); 28 test files with 270 tests (no GPU, no network); evals; an OpenAPI contract
-# generated from the code and checked in CI; 32 dated decisions. The quality step is in
+# generated from the code and checked in CI; 32 dated decisions. Weekly drift check on
+# 2026-12-15: 240 commits on main, 58% by the owner (João Pedro's share grew). The quality step is in
 # homologation; documents, history and duplicate detection are in development; rules are to
 # do. Built on WebSensors (ICMC-USP), the flow-orchestration base of a university partner,
 # kept unchanged (import-linter enforces it). Since 1.4/1.5 a local vision model rereads every
@@ -54,8 +55,8 @@ hook:
   en-us: "Checks receipts before the staff review them; rules set the score, and a vision model can only lower it."
   pt-br: "Confere comprovantes antes da análise da equipe; regras dão a nota, e um modelo de visão só pode rebaixá-la."
 proof:
-  en-us: "~230 commits · 270 tests · evals · 32 logged decisions"
-  pt-br: "~230 commits · 270 testes · evals · 32 decisões registradas"
+  en-us: "~240 commits · 270 tests · evals · 32 logged decisions"
+  pt-br: "~240 commits · 270 testes · evals · 32 decisões registradas"
 description:
   en-us: >-
     It never blocks a submission: people decide, and the system only sends unreadable or

@@ -2,7 +2,7 @@
 # (README, architecture notes, service catalog, git history), with the owner's approval to
 # publish architecture and numbers only: no hostnames, IPs, internal systems, use-case names
 # or keys. Reviewed again on 2026-12-12 against the code: 625 commits on main from 2026-06-18
-# to 2026-12-11, 607 by the owner (97%); co-admin João Pedro da Silva has 18. 256 carry a
+# to 2026-12-11, 607 by the owner (97%); 637 on 2026-12-15 (weekly drift check), "~600" holds; co-admin João Pedro da Silva has 18. 256 carry a
 # Claude Code co-author trailer. 28 Compose stacks; 19 gateway routes, one of them a test
 # route. The GPU queue is active in the gateway since 2026-12-08 (13 days in shadow mode
 # first). The monthly restore test was retired with the external restic on 2026-10-29: today
