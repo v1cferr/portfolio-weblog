@@ -10,6 +10,10 @@
 # kept unchanged (import-linter enforces it). Since 1.4/1.5 a local vision model rereads every
 # image page and can lower the score, never approve it. Form codes, internal systems, real
 # documents and volumes stay out (owner, 2026-12-12: naming the partner is fine).
+# Forms covered, read from projects/ on 2026-12-15: travel report, travel advance, payment
+# request, digital protocol and, since 2026-12-15, purchase request (the "SC" front, named by
+# the owner on 2026-12-15), each with its own document-type list generated from one
+# declaration. The document-type surveys of the forms are mostly João Pedro's commits.
 # hook, proof and description drafted by Claude; owner to review.
 id: comprovantes-pre-check
 media:
@@ -70,8 +74,10 @@ description:
     cases. Files stay at the source and everything else is rebuildable from S3 in parquet;
     Elasticsearch holds the duplicate index; RabbitMQ only queues GPU work. The evals put false
     rejections first, an import-linter keeps the layers apart, CI checks the OpenAPI contract
-    against the code, and every design choice is logged with its date. Built with coding
-    agents (Claude Code) and reviewed by me.
+    against the code, and every design choice is logged with its date. It covers five forms,
+    from travel reports to purchase requests, each with its own list of document types
+    generated from a single declaration. Built with coding agents (Claude Code) and reviewed
+    by me.
   pt-br: >-
     Nunca barra um envio: quem decide são as pessoas, e o sistema só devolve cedo o anexo
     ilegível ou errado. Construído sobre o WebSensors, base de orquestração de flows do
@@ -84,8 +90,21 @@ description:
     reconstrói a partir do S3 em parquet; o Elasticsearch guarda o índice de duplicidade; o
     RabbitMQ só enfileira o trabalho da GPU. Os evals priorizam a falsa reprovação, um
     import-linter separa as camadas, o CI confere o contrato OpenAPI contra o código, e cada
-    decisão de projeto fica registrada com data. Feito com agentes de código (Claude Code) e
-    revisado por mim.
+    decisão de projeto fica registrada com data. Cobre cinco formulários, do relatório de
+    viagem à solicitação de compra, cada um com a própria lista de tipos de documento gerada a
+    partir de uma declaração única. Feito com agentes de código (Claude Code) e revisado por
+    mim.
 technologies: [python, fastapi, docling, litellm, elasticsearch, s3, rustfs, rabbitmq, prometheus, grafana, open-webui, docker, gitlab-ci]
 skills: [ai-systems]
 experiences: [fai-ufscar-2026]
+collaborators:
+  - name: João Pedro da Silva
+    url: "https://www.linkedin.com/in/jo%C3%A3o-pedro-silva-754613196/"
+    # From his LinkedIn (2026-12-12); he agreed to appear with photo and role.
+    # Credited here for the document-type surveys of each form, purchase request included.
+    role: { en-us: "Systems Analyst, AI", pt-br: "Analista de Sistemas, IA" }
+    photo:
+      src: /people/joao-pedro-silva.jpg
+      width: 349
+      height: 349
+      alt: { en-us: João Pedro da Silva, pt-br: João Pedro da Silva }
