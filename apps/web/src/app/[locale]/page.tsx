@@ -7,15 +7,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { NAV_SECTION, PageTransition } from "@/components/page-transition";
 import { SocialLinks } from "@/components/social-links";
-import { CaseStudies, CaseStudyIndex } from "@/features/home/case-studies/case-studies";
+import { CaseStudies } from "@/features/home/case-studies/case-studies";
 import { AskButton, TrackedAnchor, TrackedLink } from "@/features/home/cta";
 import { HubIndex } from "@/features/home/hub-index";
 import { ProofLine } from "@/features/home/proof-line";
 import { takeGrotesk, takeSerif } from "@/features/home/take-fonts";
 import { TakeSwitch } from "@/features/home/take-switch";
-import { NowCard } from "@/features/now/now-card";
 import { Avatar } from "@/features/profile/avatar";
-import { LearningStrip } from "@/features/studies/learning-strip";
 import { getContent } from "@/lib/content";
 import { ownerTitle } from "@/lib/current-role";
 import { homeJsonLd } from "@/lib/structured-data";
@@ -60,8 +58,9 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd(locale)) }} />
       {/*
        * Design gen-005 (an experiment): who I am and what I take to production, then three case
-       * studies as the proof, then the rest of the hub as one compact index. The look is a token set
-       * picked by data-home-take; the markup is the same for all three takes.
+       * studies, result first, with their short story behind a disclosure; then the rest of the hub as
+       * short labels. The look is a token set picked by data-home-take; the markup is the same for all
+       * three takes.
        */}
       <div id={TAKE_ROOT} data-home-take="notebook" className={cn(takeSerif.variable, takeGrotesk.variable)}>
         {/*
@@ -132,18 +131,11 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <CaseStudyIndex />
         <CaseStudies />
         <HubIndex email={email} cv={profile.cv} />
 
-        <div className="mt-16">
+        <div className="mt-12">
           <ProofLine />
-        </div>
-        <div className="grid items-start gap-x-10 lg:grid-cols-2">
-          <NowCard onSpine={false} />
-          <div>
-            <LearningStrip onSpine={false} />
-          </div>
         </div>
 
         <div className="mb-16 border-t border-dashed pt-6">

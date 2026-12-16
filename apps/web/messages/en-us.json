@@ -230,15 +230,6 @@
     },
     "caseStudies": {
       "title": "What I've taken to production",
-      "fullTitle": "Case studies",
-      "fields": {
-        "problem": "Problem",
-        "approach": "Approach",
-        "decisions": "Key decisions",
-        "measured": "How it is measured",
-        "result": "Result",
-        "limits": "Limits"
-      },
       "projectPage": "The full project page",
       "evalsLink": "How I evaluate it",
       "diagram": {
@@ -248,45 +239,26 @@
           "model": "Model",
           "evaluation": "Evaluation"
         }
-      }
+      },
+      "star": {
+        "situation": "Situation",
+        "task": "Task",
+        "action": "Action",
+        "result": "Result"
+      },
+      "ask": "Ask my AI about this project",
+      "askQuestion": "What did I do in {title}?"
     },
     "hub": {
       "title": "The rest of the hub",
-      "seeAll": "See all",
-      "career": {
-        "label": "Career",
-        "line": "Every job, newest first, with what I did there.",
-        "link": "Career"
-      },
-      "projects": {
-        "label": "Projects",
-        "line": "Personal, professional and study projects, with their case studies.",
-        "link": "{count, plural, one {# project} other {All # projects}}"
-      },
-      "weblog": {
-        "label": "Weblog"
-      },
-      "studies": {
-        "label": "Studies",
-        "line": "Degrees, courses and certificates.",
-        "link": "Studies"
-      },
-      "decisions": {
-        "label": "Decisions",
-        "line": "Why this site is built the way it is.",
-        "link": "Decision log",
-        "howBuilt": "How this site is built"
-      },
-      "ask": {
-        "label": "Ask AI",
-        "line": "Answers come only from this site's pages, with links to them."
-      },
-      "contact": {
-        "label": "Contact",
-        "email": "Email me",
-        "cv": "CV",
-        "ask": "Open the chat"
-      }
+      "career": "Career",
+      "projects": "Projects",
+      "weblog": "Weblog",
+      "studies": "Studies",
+      "now": "Now",
+      "decisions": "Decisions",
+      "cv": "CV",
+      "contact": "Contact"
     },
     "takes": {
       "title": "Look (experiment)",

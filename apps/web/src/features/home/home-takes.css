@@ -163,20 +163,26 @@
     transform 160ms ease,
     box-shadow 160ms ease;
 }
-[data-home-take] .case-card > a {
-  outline: none;
+[data-home-take] .case-card summary {
+  list-style: none;
   border-radius: inherit;
 }
-[data-home-take] .case-card:has(a:focus-visible) {
+[data-home-take] .case-card summary::-webkit-details-marker {
+  display: none;
+}
+[data-home-take] .case-card summary:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 3px;
 }
-[data-home-take] .case-card:hover {
-  transform: translateY(-2px) rotate(-0.3deg);
+[data-home-take] .case-card:not(:has(details[open])):hover {
+  transform: translateY(-2px) rotate(-0.2deg);
 }
-[data-home-take="blueprint"] .case-card:hover {
+[data-home-take="blueprint"] .case-card:not(:has(details[open])):hover {
   transform: none;
   border-color: var(--primary);
+}
+[data-home-take] .case-card details[open] > summary .case-diagram-toggle {
+  transform: rotate(45deg);
 }
 [data-home-take] .case-card-number {
   color: var(--take-mark);
@@ -189,20 +195,6 @@
 [data-home-take] .case-field-label {
   color: var(--primary);
 }
-[data-home-take] .case-list > li {
-  position: relative;
-  padding-left: 1.25rem;
-}
-[data-home-take] .case-list > li::before {
-  content: "→";
-  position: absolute;
-  left: 0;
-  color: var(--primary);
-}
-[data-home-take] .case-study {
-  scroll-margin-top: 6rem;
-}
-
 /* ---- The system diagram ----------------------------------------------- */
 
 [data-home-take] .case-diagram-node {
@@ -281,17 +273,13 @@
 
 /* ---- The hub index ----------------------------------------------------- */
 
-[data-home-take] .hub-row {
-  border-top: 1px dashed var(--border);
+[data-home-take] .hub-link {
+  border: var(--take-border);
+  border-radius: var(--take-shape);
+  background: var(--card);
 }
-[data-home-take="blueprint"] .hub-row {
-  border-top-style: solid;
-}
-[data-home-take="riso"] .hub-row {
-  border-top: 2px solid var(--foreground);
-}
-[data-home-take] .hub-row > dt {
-  color: var(--primary);
+[data-home-take="riso"] .hub-link {
+  box-shadow: 3px 3px 0 var(--take-mark);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -299,7 +287,7 @@
   [data-home-take] .case-diagram-toggle {
     transition: none;
   }
-  [data-home-take] .case-card:hover {
+  [data-home-take] .case-card:not(:has(details[open])):hover {
     transform: none;
   }
   [data-home-take] .case-diagram-stage:has(:hover, :focus-visible) .case-diagram-stroke {

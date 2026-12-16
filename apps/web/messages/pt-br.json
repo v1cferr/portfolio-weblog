@@ -230,15 +230,6 @@
     },
     "caseStudies": {
       "title": "O que eu levei para produção",
-      "fullTitle": "Estudos de caso",
-      "fields": {
-        "problem": "Problema",
-        "approach": "Abordagem",
-        "decisions": "Decisões-chave",
-        "measured": "Como é medido",
-        "result": "Resultado",
-        "limits": "Limites"
-      },
       "projectPage": "A página completa do projeto",
       "evalsLink": "Como eu avalio",
       "diagram": {
@@ -248,45 +239,26 @@
           "model": "Modelo",
           "evaluation": "Avaliação"
         }
-      }
+      },
+      "star": {
+        "situation": "Situação",
+        "task": "Tarefa",
+        "action": "Ação",
+        "result": "Resultado"
+      },
+      "ask": "Perguntar à IA sobre este projeto",
+      "askQuestion": "O que eu fiz em {title}?"
     },
     "hub": {
       "title": "O resto do hub",
-      "seeAll": "Ver tudo",
-      "career": {
-        "label": "Carreira",
-        "line": "Cada emprego, do mais recente, com o que eu fiz lá.",
-        "link": "Carreira"
-      },
-      "projects": {
-        "label": "Projetos",
-        "line": "Projetos pessoais, profissionais e de estudo, com os estudos de caso.",
-        "link": "{count, plural, one {# projeto} other {Todos os # projetos}}"
-      },
-      "weblog": {
-        "label": "Weblog"
-      },
-      "studies": {
-        "label": "Estudos",
-        "line": "Formação, cursos e certificados.",
-        "link": "Estudos"
-      },
-      "decisions": {
-        "label": "Decisões",
-        "line": "Por que este site é feito do jeito que é.",
-        "link": "Registro de decisões",
-        "howBuilt": "Como este site foi feito"
-      },
-      "ask": {
-        "label": "Pergunte à IA",
-        "line": "As respostas vêm só das páginas deste site, com links para elas."
-      },
-      "contact": {
-        "label": "Contato",
-        "email": "Me mande um e-mail",
-        "cv": "CV",
-        "ask": "Abrir o chat"
-      }
+      "career": "Carreira",
+      "projects": "Projetos",
+      "weblog": "Weblog",
+      "studies": "Estudos",
+      "now": "Agora",
+      "decisions": "Decisões",
+      "cv": "CV",
+      "contact": "Contato"
     },
     "takes": {
       "title": "Visual (experimento)",
