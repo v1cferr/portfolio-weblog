@@ -71,7 +71,10 @@ export function SearchDialog() {
 
   return (
     <>
-      {/* On phones the two buttons join into one segmented pill, so the header still fits at 360px with the now-playing chip. */}
+      {/*
+       * On phones the two buttons join into one segmented pill, so the header still fits at 360px with the now-playing
+       * chip. Their words show where the bar has room: from sm until the desktop links appear (lg), and again from 2xl.
+       */}
       <div className="flex items-center sm:gap-1">
         <MotionButton
           variant="outline"
@@ -84,7 +87,7 @@ export function SearchDialog() {
           aria-haspopup="dialog"
         >
           <SearchLensIcon className="size-3.5" />
-          <span className="hidden sm:inline">{t("open")}</span>
+          <span className="hidden sm:inline lg:hidden 2xl:inline">{t("open")}</span>
           <Kbd className="hidden font-mono md:inline-flex">/</Kbd>
         </MotionButton>
         <Button
@@ -98,7 +101,7 @@ export function SearchDialog() {
           aria-label={ask("openLabel")}
         >
           <SparklesIcon />
-          <span className="hidden sm:inline">{ask("open")}</span>
+          <span className="hidden sm:inline lg:hidden 2xl:inline">{ask("open")}</span>
         </Button>
       </div>
       {loaded && <SearchPanel open={open} onOpenChange={setOpen} initialQuery={query} returnFocus={opener} />}
