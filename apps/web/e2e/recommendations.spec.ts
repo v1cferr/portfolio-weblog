@@ -19,13 +19,14 @@ const RANKED = [
 const FEATURED = RANKED.slice(0, 3);
 
 test.describe("recommendations", () => {
-  test("the home page features three, in the owner's order, linking to LinkedIn and to all of them", async ({ page }) => {
-    await page.goto("/pt-br");
+  // Design gen-005 takes them off the home page; About leads with the same three, in the owner's order.
+  test("About leads with three, in the owner's order, linking to LinkedIn", async ({ page }) => {
+    await page.goto("/pt-br/about");
     const section = page.locator("section[aria-labelledby=recommendations]");
-    await expect(section.getByRole("heading", { level: 2, name: "Recomendações" })).toBeVisible();
     const cards = section.locator("[data-recommendation]");
-    await expect(cards).toHaveCount(3);
-    expect(await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-recommendation")))).toEqual(FEATURED);
+    expect((await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-recommendation")))).slice(0, 3)).toEqual(
+      FEATURED
+    );
 
     const first = cards.first();
     await expect(first.locator("blockquote")).toHaveAttribute("lang", "pt-br");
@@ -37,14 +38,10 @@ test.describe("recommendations", () => {
     await expect(linkedin).toHaveAttribute("target", "_blank");
     // The official LinkedIn logo, in its colour, before the text.
     await expect(linkedin.locator(".brand-tint")).toBeVisible();
-
-    await section.getByRole("link", { name: /Ver as 6/ }).click();
-    await expect(page).toHaveURL(/\/pt-br\/about#recommendations$/);
-    await expect(page.locator("[data-recommendation]")).toHaveCount(6);
   });
 
   test("English shows translations, labelled as such", async ({ page }) => {
-    await page.goto("/en-us");
+    await page.goto("/en-us/about");
     const first = page.locator("section[aria-labelledby=recommendations] [data-recommendation]").first();
     await expect(first.locator("blockquote")).toHaveAttribute("lang", "en-us");
     await expect(first).toContainText("a born researcher");
@@ -108,7 +105,7 @@ test.describe("recommendations", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`has no serious axe violations (${theme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
-      for (const path of ["/pt-br", "/en-us/about"]) {
+      for (const path of ["/pt-br/about", "/en-us/about"]) {
         await page.goto(path);
         const results = await new AxeBuilder({ page })
           .include("section[aria-labelledby=recommendations]")

@@ -1,5 +1,5 @@
 import { localize } from "@workspace/content";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, ClipboardCheckIcon, type LucideIcon, ReceiptTextIcon, ServerIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
@@ -12,6 +12,13 @@ import { HOME_CASE_STUDIES, type HomeCaseStudy, pick, pickList } from "./data";
 import { SystemDiagram } from "./system-diagram";
 
 const anchor = (project: string) => `case-${project}`;
+
+/** Each case study's heading icon (ADR 0007: every section heading has one). */
+export const CASE_ICONS: Record<string, LucideIcon> = {
+  "inscricoes-vs-editais": ClipboardCheckIcon,
+  "comprovantes-pre-check": ReceiptTextIcon,
+  "fai-ai-platform": ServerIcon,
+};
 
 function resolve() {
   const content = getContent();
@@ -127,7 +134,7 @@ function CaseStudy({
       <p aria-hidden className="case-card-number mb-1 font-display text-5xl leading-none md:text-6xl">
         {String(number).padStart(2, "0")}
       </p>
-      <SectionHeading id={id} level={3}>
+      <SectionHeading id={id} level={3} icon={CASE_ICONS[study.project]}>
         <span className="text-3xl md:text-4xl">{title}</span>
       </SectionHeading>
       <dl className="grid gap-x-10 gap-y-5 md:grid-cols-[11rem_1fr]">

@@ -12,12 +12,12 @@ async function jsonLd(page: Page) {
 }
 
 test.describe("home: now and studies", () => {
-  test("shows the Now card after the featured projects, with a few bullets and the date of the update", async ({ page }) => {
+  test("shows the Now card after the hub index, with a few bullets and the date of the update", async ({ page }) => {
     await page.goto("/en-us");
     const order = await page.locator("main section").evaluateAll((sections) => sections.map((s) => s.getAttribute("aria-labelledby")));
-    // After the featured projects: the Now card, then the study in progress and the certificates.
+    // After the hub index: the Now card, then the study in progress and the certificates.
     const now = order.indexOf("now");
-    expect(now).toBeGreaterThan(order.indexOf("featured"));
+    expect(now).toBeGreaterThan(order.indexOf("hub"));
     expect(order.slice(now, now + 3)).toEqual(["now", "studying", "credentials"]);
 
     const card = page.locator('section[aria-labelledby="now"]');

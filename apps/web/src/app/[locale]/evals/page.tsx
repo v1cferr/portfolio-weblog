@@ -1,10 +1,11 @@
 import { localize } from "@workspace/content";
-import { FlaskConicalIcon } from "lucide-react";
+import { FlaskConicalIcon, MessageCircleIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { PageHeader, SectionHeading } from "@/components/page-header";
 import { PageTransition } from "@/components/page-transition";
+import { CASE_ICONS } from "@/features/home/case-studies/case-studies";
 import { HOME_CASE_STUDIES, pickList } from "@/features/home/case-studies/data";
 import { Link } from "@/i18n/navigation";
 import { CHAT_EVAL_GROUPS, chatEvalCounts } from "@/lib/chat-evals";
@@ -46,7 +47,9 @@ export default async function EvalsPage() {
           const summary = localize(project.summary, locale);
           return (
             <section key={study.project} aria-labelledby={study.project} className="scroll-mt-24" data-evals={study.project}>
-              <SectionHeading id={study.project}>{project.title}</SectionHeading>
+              <SectionHeading id={study.project} icon={CASE_ICONS[study.project]}>
+                {project.title}
+              </SectionHeading>
               <p className="mb-4 text-muted-foreground text-pretty" lang={summary.locale}>
                 {summary.value}
               </p>
@@ -74,7 +77,9 @@ export default async function EvalsPage() {
         })}
 
         <section aria-labelledby="profile-chat" className="scroll-mt-24" data-evals="profile-chat">
-          <SectionHeading id="profile-chat">{t("chat.title")}</SectionHeading>
+          <SectionHeading id="profile-chat" icon={MessageCircleIcon}>
+            {t("chat.title")}
+          </SectionHeading>
           <p className="mb-4 text-pretty">{t("chat.intro")}</p>
           <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
             {CHAT_EVAL_GROUPS.map((group) => (
