@@ -31,7 +31,7 @@ export async function CaseStudyIndex() {
   if (studies.length === 0) return null;
 
   return (
-    <section aria-labelledby="case-studies" className="mt-8 md:mt-10">
+    <section aria-labelledby="case-studies" className="mt-8 md:mt-7">
       <h2 id="case-studies" className="mb-3 font-mono text-xs font-semibold tracking-widest uppercase">
         {t("title")}
       </h2>
@@ -41,11 +41,11 @@ export async function CaseStudyIndex() {
           const proof = project.proof === undefined ? undefined : localize(project.proof, locale);
           return (
             <li key={project.id} className="case-card group/case relative" data-case={project.id}>
-              <a href={`#${anchor(project.id)}`} className="flex h-full flex-col gap-2 p-4 md:p-5">
-                <span aria-hidden className="case-card-number font-display text-3xl leading-none">
+              <a href={`#${anchor(project.id)}`} className="flex h-full flex-col gap-1.5 px-4 py-3 md:px-5">
+                <span aria-hidden className="case-card-number font-display text-2xl leading-none">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-xl leading-tight font-semibold text-balance">{project.title}</span>
+                <span className="font-display text-lg leading-tight font-semibold text-balance md:text-xl">{project.title}</span>
                 <span className="text-sm text-pretty" lang={hook.locale}>
                   {hook.value}
                 </span>

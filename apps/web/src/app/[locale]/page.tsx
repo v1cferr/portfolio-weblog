@@ -68,7 +68,7 @@ export default async function HomePage() {
          * One photo for every width: beside the name on phones, a column of its own on wide
          * screens, so the sentence and the calls to action stay on the first screen.
          */}
-        <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 pt-2 md:gap-x-12 md:pt-6">
+        <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 md:gap-x-12">
           <div className="space-y-3 self-center">
             <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-xs text-muted-foreground">
               <span>{profile.handle}</span>
@@ -84,7 +84,7 @@ export default async function HomePage() {
               <MapPinIcon className="size-3.5" aria-hidden />
               {profile.location}
             </p>
-            <h1 className="font-display text-4xl leading-[1.02] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-4xl leading-[1.02] tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">
               <span className="home-name">{profile.name}</span>
               <span
                 className="mt-2 block font-mono text-base font-medium tracking-normal text-muted-foreground sm:text-lg"
@@ -95,9 +95,13 @@ export default async function HomePage() {
             </h1>
           </div>
           {profile.photo !== undefined && (
-            <Avatar name={profile.name} caption="victor@hub:~$ whoami" priority className="w-28 sm:w-40 md:row-span-3 md:w-56 lg:w-60" />
+            <Avatar name={profile.name} caption="victor@hub:~$ whoami" priority className="w-28 sm:w-40 md:row-span-3 md:w-48 lg:w-52" />
           )}
-          <p className="col-span-2 max-w-3xl text-xl leading-snug text-pretty sm:text-2xl md:col-span-1" lang={summary.locale} data-lead="">
+          <p
+            className="col-span-2 max-w-3xl text-xl leading-snug text-pretty md:col-span-1 lg:text-[1.375rem]"
+            lang={summary.locale}
+            data-lead=""
+          >
             {claim !== "" && <span className="home-lead-mark font-semibold">{claim}</span>}
             {rest}
           </p>
