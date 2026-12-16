@@ -7,6 +7,12 @@
 # metadata. Both repos started 2026-09-25, last commit 2026-12-11. FAI's half:
 # 244 commits, ~69% mine, the rest João Pedro's; 241 test functions. The
 # pipeline: 125 commits, ~63% mine. No data directory was opened.
+# Outcome and eval numbers: the owner, 2026-12-16, approved (read from the nightly comparison in
+# production on 2026-12-15 and from the classification eval): 83.7% agreement with the
+# committee's official decision on 27 finished calls and 242 candidates; 5,228 documents read
+# across 81 calls since October 2026; document classification accuracy 61.9% (baseline) to
+# 74.1% on 181 documents from 5 real 2026 calls, 158 scorable. The team's rules still run in
+# shadow and the committee decides: there are still false "not qualified" marks.
 id: inscricoes-vs-editais
 media:
   - src: /projects/inscricoes-vs-editais/architecture.png
@@ -53,8 +59,8 @@ hook:
   pt-br: "Confere cada inscrição com o edital do projeto, para a Gestão de Pessoas, sempre com revisão humana."
 # proof counted in the source on 2026-12-13 (test functions in FAI's half)
 proof:
-  en-us: "241 tests on FAI's side · nightly check against the committee's decision"
-  pt-br: "241 testes da FAI · conferência noturna com a decisão da comissão"
+  en-us: "83.7% agreement with the committee, which decides · 5,228 documents read · 241 tests"
+  pt-br: "83,7% de concordância com a comissão, que decide · 5.228 documentos lidos · 241 testes"
 description:
   en-us: >-
     It has two halves: a document classification pipeline built on WebSensors, from ICMC-USP,
@@ -70,7 +76,12 @@ description:
     approves a document. The result is one spreadsheet per call, by the call's stages, that keeps
     everything the committee fills in between versions; the interview is never scored. Every night
     finished calls are compared with the committee's official decision, and a daily email and
-    Grafana dashboards follow each call's schedule. Dev, homologation and production run from one
+    Grafana dashboards follow each call's schedule. In production, on 27 finished calls and 242
+    candidates, its suggestion agreed with the committee's official decision 83.7% of the time
+    (2026-12-15); the team's rules still run in shadow and the committee decides, since some
+    candidates are still wrongly marked not qualified. Since October 2026 it has read 5,228
+    documents across 81 calls, and on 181 documents from five real 2026 calls (158 scorable) its
+    document classification went from 61.9% to 74.1% accuracy. Dev, homologation and production run from one
     Docker image. Built with coding agents (Claude Code) and reviewed by us.
   pt-br: >-
     Tem duas metades: um pipeline de classificação de documentos feito sobre o WebSensors, do
@@ -86,7 +97,12 @@ description:
     planilha por edital, pelas etapas do edital, que mantém tudo o que a comissão preenche entre
     uma versão e outra; a entrevista nunca é pontuada. Toda noite os editais finalizados são
     comparados com a decisão oficial da comissão, e um e-mail diário e os painéis do Grafana
-    acompanham o cronograma de cada edital. Dev, homologação e produção rodam da mesma imagem
+    acompanham o cronograma de cada edital. Em produção, em 27 editais finalizados e 242
+    candidatos, a sugestão concordou com a decisão oficial da comissão em 83,7% dos casos
+    (15/12/2026); as regras da equipe seguem em sombra e quem decide é a comissão, porque ainda há
+    candidatos marcados como não habilitados por engano. Desde outubro de 2026 foram lidos 5.228
+    documentos de 81 editais, e em 181 documentos de cinco editais reais de 2026 (158 avaliáveis)
+    a classificação de documentos foi de 61,9% para 74,1% de acurácia. Dev, homologação e produção rodam da mesma imagem
     Docker. Feito com agentes de código (Claude Code) e revisado por nós.
 collaborators:
   - name: João Pedro da Silva

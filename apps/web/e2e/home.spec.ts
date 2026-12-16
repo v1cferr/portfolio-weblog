@@ -186,6 +186,9 @@ test.describe("evals and llms.txt", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Evals" })).toBeVisible();
     await expect(page.locator("[data-evals]")).toHaveCount(4);
     await expect(page.locator("[data-evals=profile-chat] [data-group=questions] dt")).toHaveText(/^\d+ cases?$/);
+    // Each case study shows the results the owner approved, as numbers.
+    for (const id of ["inscricoes-vs-editais", "comprovantes-pre-check", "fai-ai-platform"])
+      await expect(page.locator(`[data-evals=${id}] [data-results] li`).first()).toHaveText(/\d/);
   });
 
   test("/llms.txt is a short Markdown map with the case studies", async ({ request }) => {
@@ -195,6 +198,8 @@ test.describe("evals and llms.txt", () => {
     expect(text.startsWith("# Victor Ferreira")).toBe(true);
     expect(text).toContain("## Case studies");
     expect(text).toContain("/en-us/evals");
+    // The case study lines carry their numbers (the project's proof).
+    expect(text).toContain("83.7% agreement");
   });
 });
 

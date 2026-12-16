@@ -27,8 +27,9 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * How the AI systems I show are evaluated (design gen-005). Only what the
  * content states: for each case study, what is checked, in the project's own
- * sentences; for this site's chat, the eval set's groups counted from the
- * file. Where no result is published, the page says so instead of a number.
+ * sentences, and what the checks found, in numbers the owner approved; for
+ * this site's chat, the eval set's groups counted from the file. Where no
+ * result is published, the page says so instead of a number.
  */
 export default async function EvalsPage() {
   const locale = await getLocale();
@@ -44,6 +45,7 @@ export default async function EvalsPage() {
           const project = content.getProject(study.project);
           if (project === undefined) return null;
           const measured = study.measured === undefined ? undefined : pickList(study.measured, locale);
+          const results = study.results === undefined ? undefined : pickList(study.results, locale);
           const summary = localize(project.summary, locale);
           return (
             <section key={study.project} aria-labelledby={study.project} className="scroll-mt-24" data-evals={study.project}>
@@ -66,7 +68,17 @@ export default async function EvalsPage() {
                 </ul>
               )}
               <h3 className="mt-5 mb-2 font-mono text-xs font-semibold tracking-widest uppercase">{t("results")}</h3>
-              <p data-results="none">{t("noResults")}</p>
+              {results === undefined ? (
+                <p data-results="none">{t("noResults")}</p>
+              ) : (
+                <ul className="list-disc space-y-2 pl-5" lang={results.locale} data-results="">
+                  {results.value.map((item) => (
+                    <li key={item} className="text-pretty">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <p className="mt-4">
                 <Link href={`/projects/${study.project}`} className="font-medium underline underline-offset-4">
                   {t("projectPage")}

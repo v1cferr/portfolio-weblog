@@ -14,6 +14,9 @@ import type { Locale } from "@/i18n/routing";
  * for the owner in the pull request. The long story stays on the project page.
  * If the direction is adopted, these move into the project schema for the
  * owner to review.
+ *
+ * The outcome and eval numbers were approved by the owner on 2026-12-16 and
+ * live in each project's content file.
  */
 
 type Text = Record<"en-us" | "pt-br", string>;
@@ -46,8 +49,8 @@ export interface Star {
 export interface ConfigExcerptData {
   /** The file the excerpt is from, as shown above it. */
   file: string;
-  /** Where the file lives, linked from the caption. */
-  source: string;
+  /** Where the file lives, linked from the caption; private repositories have none. */
+  source?: string;
   /** The lines, verbatim. */
   code: string;
 }
@@ -61,6 +64,8 @@ export interface HomeCaseStudy {
   star: Star;
   /** What is checked, for /evals (the project's own sentences). */
   measured?: List;
+  /** What the checks found, for /evals: only numbers the project's content states. */
+  results?: List;
   /** A real configuration excerpt of the system, when one can be published. */
   config?: ConfigExcerptData;
   /** The interactive system diagram, built from the project's architecture diagram. */
@@ -71,10 +76,10 @@ export const HOME_CASE_STUDIES: readonly HomeCaseStudy[] = [
   {
     // content/projects/inscricoes-vs-editais.yaml
     project: "inscricoes-vs-editais",
-    // proof ("241 tests on FAI's side · nightly check against the committee's decision"); summary
+    // the owner, 2026-12-16, approved: content/projects/inscricoes-vs-editais.yaml (proof)
     result: {
-      "en-us": "One spreadsheet per call · 241 tests · checked every night against the committee's decision",
-      "pt-br": "Uma planilha por edital · 241 testes · conferida toda noite com a decisão da comissão",
+      "en-us": "83.7% agreement with the committee, which decides · 5,228 documents read · 241 tests",
+      "pt-br": "83,7% de concordância com a comissão, que decide · 5.228 documentos lidos · 241 testes",
     },
     star: {
       // summary
@@ -94,10 +99,12 @@ export const HOME_CASE_STUDIES: readonly HomeCaseStudy[] = [
         "pt-br":
           "Eu e o João Pedro da Silva escrevemos o código em volta de um pipeline do WebSensors: um modelo avalia cada candidato pelo edital, e o código confere os trechos literais.",
       },
-      // description, sentences 7 and 8
+      // description, sentence 7; the owner, 2026-12-16, approved: content/projects/inscricoes-vs-editais.yaml (description)
       result: {
-        "en-us": "The committee gets one spreadsheet per call and decides; finished calls are compared with its decision every night.",
-        "pt-br": "A comissão recebe uma planilha por edital e decide; toda noite os editais finalizados são comparados com a decisão dela.",
+        "en-us":
+          "The committee gets one spreadsheet per call and decides; on 27 finished calls my suggestion matched its decision 83.7% of the time.",
+        "pt-br":
+          "A comissão recebe uma planilha por edital e decide; em 27 editais finalizados a sugestão bateu com a decisão dela em 83,7% dos casos.",
       },
     },
     measured: {
@@ -108,6 +115,19 @@ export const HOME_CASE_STUDIES: readonly HomeCaseStudy[] = [
       "pt-br": [
         "Toda noite os editais finalizados são comparados com a decisão oficial da comissão, e um e-mail diário e os painéis do Grafana acompanham o cronograma de cada edital.",
         "241 testes da FAI.",
+      ],
+    },
+    // the owner, 2026-12-16, approved: content/projects/inscricoes-vs-editais.yaml (description)
+    results: {
+      "en-us": [
+        "83.7% agreement with the committee's official decision, on 27 finished calls and 242 candidates (nightly comparison in production, 2026-12-15). The team's rules still run in shadow and the committee decides: some candidates are still wrongly marked not qualified.",
+        "Document classification: 61.9% accuracy at the baseline, 74.1% now, on 181 documents from five real 2026 calls (158 scorable).",
+        "5,228 documents read across 81 calls since October 2026.",
+      ],
+      "pt-br": [
+        "83,7% de concordância com a decisão oficial da comissão, em 27 editais finalizados e 242 candidatos (comparação noturna em produção, 15/12/2026). As regras da equipe seguem em sombra e quem decide é a comissão: ainda há candidatos marcados como não habilitados por engano.",
+        "Classificação de documentos: 61,9% de acurácia na linha de base, 74,1% hoje, em 181 documentos de cinco editais reais de 2026 (158 avaliáveis).",
+        "5.228 documentos lidos de 81 editais desde outubro de 2026.",
       ],
     },
     diagram: [
@@ -181,10 +201,10 @@ export const HOME_CASE_STUDIES: readonly HomeCaseStudy[] = [
   {
     // content/projects/comprovantes-pre-check.yaml
     project: "comprovantes-pre-check",
-    // description, last sentences; proof ("~240 commits · ~280 tests · evals · 32 logged decisions")
+    // the owner, 2026-12-16, approved: content/projects/comprovantes-pre-check.yaml (proof)
     result: {
-      "en-us": "5 forms covered · ~280 tests · 32 logged decisions",
-      "pt-br": "5 formulários cobertos · ~280 testes · 32 decisões registradas",
+      "en-us": "2,916 real attachments: 87.9% ok, 0 hard rejections · 283 tests · 37 logged decisions",
+      "pt-br": "2.916 anexos reais: 87,9% ok, nenhuma reprovação · 283 testes · 37 decisões registradas",
     },
     star: {
       // summary
@@ -202,30 +222,43 @@ export const HOME_CASE_STUDIES: readonly HomeCaseStudy[] = [
         "en-us": "Rules set a confidence band, and a local vision model rereads image pages and can only lower it.",
         "pt-br": "Regras dão uma faixa de confiança, e um modelo de visão local relê as páginas de imagem e só pode rebaixá-la.",
       },
-      // description, sentences 6 and 7
+      // description, sentence 7; the owner, 2026-12-16, approved: content/projects/comprovantes-pre-check.yaml (description)
       result: {
-        "en-us": "It covers five forms, from travel reports to purchase requests, with evals that put false rejections first.",
-        "pt-br": "Cobre cinco formulários, do relatório de viagem à solicitação de compra, com evals que priorizam a falsa reprovação.",
+        "en-us": "It covers five forms; on 2,916 real travel-form attachments, 87.9% came out ok and none was rejected outright.",
+        "pt-br": "Cobre cinco formulários; em 2.916 anexos reais de relatórios de viagem, 87,9% saíram ok e nenhum foi reprovado direto.",
       },
     },
     measured: {
       "en-us": [
         "The evals put false rejections first, an import-linter keeps the layers apart, CI checks the OpenAPI contract against the code, and every design choice is logged with its date.",
-        "~240 commits · ~280 tests · evals · 32 logged decisions",
+        "~240 commits · 283 tests · evals · 37 logged decisions",
       ],
       "pt-br": [
         "Os evals priorizam a falsa reprovação, um import-linter separa as camadas, o CI confere o contrato OpenAPI contra o código, e cada decisão de projeto fica registrada com data.",
-        "~240 commits · ~280 testes · evals · 32 decisões registradas",
+        "~240 commits · 283 testes · evals · 37 decisões registradas",
+      ],
+    },
+    // the owner, 2026-12-16, approved: content/projects/comprovantes-pre-check.yaml (description)
+    results: {
+      "en-us": [
+        "False rejection: 0 of 306 readable attachments wrongly rejected (0%).",
+        "Unreadable attachments that still passed: from 102 to 19 of 154, on a synthetic set of 460 images.",
+        "On 2,916 real travel-form attachments from 2026: 87.9% ok, none rejected outright (2026-12-01).",
+      ],
+      "pt-br": [
+        "Falsa reprovação: 0 de 306 anexos legíveis reprovados por engano (0%).",
+        "Anexos ilegíveis que ainda passavam: de 102 para 19 de 154, num conjunto sintético de 460 imagens.",
+        "Em 2.916 anexos reais de relatórios de viagem de 2026: 87,9% ok, nenhum reprovado direto (01/12/2026).",
       ],
     },
   },
   {
     // content/projects/fai-ai-platform.yaml
     project: "fai-ai-platform",
-    // proof ("~600 commits, 97% mine · 28 stacks · 18 model routes")
+    // the owner, 2026-12-16, approved: content/projects/fai-ai-platform.yaml (proof)
     result: {
-      "en-us": "28 stacks on one GPU · 18 model routes · ~600 commits, 97% mine",
-      "pt-br": "28 stacks numa GPU · 18 rotas de modelo · ~600 commits, 97% meus",
+      "en-us": "306,788 requests in 30 days, 0.08% failed · 28 stacks on one GPU · 18 model routes",
+      "pt-br": "306.788 requisições em 30 dias, 0,08% com falha · 28 stacks numa GPU · 18 rotas de modelo",
     },
     star: {
       // description, sentence 1
@@ -245,10 +278,10 @@ export const HOME_CASE_STUDIES: readonly HomeCaseStudy[] = [
         "pt-br":
           "Eu construí e opero: um gateway LiteLLM sobre modelos locais, uma fila de GPU com fallback para a nuvem e um trace por chamada no MLflow.",
       },
-      // description, sentences 2 and 3
+      // description, sentences 2 and 3; the owner, 2026-12-16, approved: content/projects/fai-ai-platform.yaml (description)
       result: {
-        "en-us": "28 Compose stacks run on one RTX 5090, and a model can change without touching the app.",
-        "pt-br": "28 stacks Compose rodam numa RTX 5090, e o modelo muda sem mexer no app.",
+        "en-us": "28 Compose stacks run on one RTX 5090 and served 306,788 requests in 30 days with 0.08% failures.",
+        "pt-br": "28 stacks Compose rodam numa RTX 5090 e atenderam 306.788 requisições em 30 dias com 0,08% de falhas.",
       },
     },
     measured: {
@@ -259,6 +292,15 @@ export const HOME_CASE_STUDIES: readonly HomeCaseStudy[] = [
       "pt-br": [
         "Ansible com checagem diária de desvio, GitLab CI e Coolify fazem o deploy; Prometheus, Grafana, Loki, Tempo e Alertmanager observam tudo, num relatório diário em vez de um e-mail por alerta.",
         "Um catálogo de serviços escreve a documentação e confere toda manhã o que está de fato rodando.",
+      ],
+    },
+    // the owner, 2026-12-16, approved: content/projects/fai-ai-platform.yaml (description)
+    results: {
+      "en-us": [
+        "306,788 inference requests in the 30 days to 2026-11-18, 0.08% of them failed; most are automated indexing (92% embeddings).",
+      ],
+      "pt-br": [
+        "306.788 requisições de inferência nos 30 dias até 18/11/2026, 0,08% com falha; a maior parte é indexação automática (92% embeddings).",
       ],
     },
   },

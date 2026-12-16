@@ -9,6 +9,10 @@
 # there are daily database dumps plus an encrypted local restic repo inside the IT team's
 # whole-machine backup.
 # hook, proof and description drafted by Claude; owner to review.
+# Outcome: the owner, 2026-12-16, approved: 306,788 inference requests in the 30 days to
+# 2026-11-18 with 0.08% failures, mostly automated indexing (92% embeddings), so it is told as
+# requests served, not users. Commits recounted: 655 in the infra repo, "~650"; the owner's share
+# was not recounted, so the proof no longer states it. No uptime number exists.
 id: fai-ai-platform
 media:
   - src: /projects/fai-ai-platform/architecture.png
@@ -36,8 +40,8 @@ hook:
   en-us: "One GPU server, one model gateway and every service declared as code, for the foundation's AI apps."
   pt-br: "Um servidor com GPU, um gateway de modelos e cada serviço declarado como código, para os apps de IA da fundação."
 proof:
-  en-us: "~600 commits, 97% mine · 28 stacks · 18 model routes"
-  pt-br: "~600 commits, 97% meus · 28 stacks · 18 rotas de modelo"
+  en-us: "306,788 requests in 30 days, 0.08% failed · 28 stacks · 18 model routes · ~650 commits"
+  pt-br: "306.788 requisições em 30 dias, 0,08% com falha · 28 stacks · 18 rotas de modelo · ~650 commits"
 description:
   en-us: >-
     Services ran from five places, apps called the models directly with no attribution or
@@ -51,7 +55,9 @@ description:
     the secrets; Prometheus, Grafana, Loki, Tempo and Alertmanager watch it, in one daily
     report instead of an email per alert. Databases are dumped every day into an encrypted
     backup of the whole machine. One service catalog writes the docs and checks every morning
-    what is actually running. Built with coding agents (Claude Code) and reviewed by me.
+    what is actually running. In the 30 days to 2026-11-18 the gateway served 306,788
+    inference requests with 0.08% failures, most of them automated indexing (92% embeddings).
+    Built with coding agents (Claude Code) and reviewed by me.
   pt-br: >-
     Os serviços rodavam de cinco lugares, os apps chamavam os modelos direto, sem atribuição
     nem rastreamento, e a documentação era escrita à mão e ficava para trás. Hoje 28 stacks
@@ -64,7 +70,9 @@ description:
     OpenBao guarda os segredos; Prometheus, Grafana, Loki, Tempo e Alertmanager observam tudo,
     num relatório diário em vez de um e-mail por alerta. Os bancos são copiados todo dia para
     um backup criptografado da máquina inteira. Um catálogo de serviços escreve a documentação
-    e confere toda manhã o que está de fato rodando. Feito com agentes de código (Claude Code)
+    e confere toda manhã o que está de fato rodando. Nos 30 dias até 18/11/2026 o gateway atendeu
+    306.788 requisições de inferência com 0,08% de falhas, a maior parte indexação automática (92%
+    embeddings). Feito com agentes de código (Claude Code)
     e revisado por mim.
 technologies:
   [

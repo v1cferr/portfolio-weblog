@@ -22,7 +22,8 @@ export function llmsTxt(): string {
     const project = content.getProject(study.project);
     if (project === undefined) return [];
     const line = localize(project.hook ?? project.summary, locale).value;
-    return [`- [${project.title}](${page(`/projects/${project.id}`)}): ${line}`];
+    const proof = project.proof === undefined ? "" : ` (${localize(project.proof, locale).value})`;
+    return [`- [${project.title}](${page(`/projects/${project.id}`)}): ${line}${proof}`];
   });
 
   return [
