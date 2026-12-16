@@ -70,44 +70,52 @@ test.describe("home hero", () => {
 });
 
 test.describe("case studies", () => {
-  test("the first screen shows three case cards that lead to their full case study", async ({ page }) => {
+  test("the first screen shows three rows, each a title and one result line", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/en-us");
-    const cards = page.locator('section[aria-labelledby="case-studies"] [data-case]');
-    await expect(cards).toHaveCount(3);
-    // The hero sentence and the three cards are inside the first screen, chips are gone.
-    for (const card of await cards.all()) {
-      const box = await card.boundingBox();
+    const rows = page.locator('section[aria-labelledby="case-studies"] [data-case]');
+    await expect(rows).toHaveCount(3);
+    for (const row of await rows.all()) {
+      const box = await row.boundingBox();
       expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(720);
+      // Result first: one line with a number from the content.
+      await expect(row.locator("[data-result]")).toHaveText(/\d/);
     }
     await expect(page.locator("[data-lead]")).toContainText("prototype to production");
-    const first = cards.first();
-    const id = await first.getAttribute("data-case");
-    await expect(first.getByRole("link")).toHaveAttribute("href", `#case-${id ?? ""}`);
-    await expect(page.locator(`#case-${id ?? ""}`)).toHaveCount(1);
   });
 
-  test("each case study has the fields the content backs, and links to its project and the evals", async ({ page }) => {
+  test("a row opens its short STAR story, without a script, and asks the chat about the project", async ({ page }) => {
     await page.goto("/en-us");
-    const studies = page.locator("[data-case-study]");
-    await expect(studies).toHaveCount(3);
-    for (const study of await studies.all()) {
-      const id = await study.getAttribute("data-case-study");
-      for (const field of ["problem", "approach", "decisions"]) await expect(study.locator(`[data-field=${field}]`)).toHaveCount(1);
-      await expect(study.getByRole("link", { name: "The full project page" })).toHaveAttribute("href", `/en-us/projects/${id ?? ""}`);
-      await expect(study.getByRole("link", { name: "How I evaluate it" })).toHaveAttribute("href", `/en-us/evals#${id ?? ""}`);
-    }
+    const row = page.locator("[data-case]").first();
+    const id = await row.getAttribute("data-case");
+    const details = row.locator(":scope > details");
+    await expect(details).not.toHaveAttribute("open", "");
+    await details.locator(":scope > summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(details).toHaveAttribute("open", "");
+    for (const key of ["situation", "task", "action", "result"]) await expect(row.locator(`[data-star=${key}] dd`)).toHaveText(/\S/);
+    await expect(row.getByRole("link", { name: "The full project page" })).toHaveAttribute("href", `/en-us/projects/${id ?? ""}`);
+    await expect(row.getByRole("link", { name: "How I evaluate it" })).toHaveAttribute("href", `/en-us/evals#${id ?? ""}`);
+
+    await listenForAsk(page);
+    await row.getByRole("button", { name: "Ask my AI about this project" }).click();
+    const [detail] = (await asks(page)) as { question?: string }[];
+    expect(detail?.question).toMatch(/^What did I do in .+\?$/);
   });
 
-  test("the system diagram is native disclosure: keyboard opens a step, no script needed", async ({ page }) => {
-    await page.goto("/en-us");
+  test("the system diagram sits inside the opened case, and its steps open from the keyboard", async ({ page }) => {
+    await page.goto("/pt-br");
     const diagram = page.locator("[data-diagram]");
     await expect(diagram).toHaveCount(1);
+    await expect(diagram).toBeHidden();
+    const row = page.locator("[data-case]").filter({ has: diagram });
+    await row.locator("summary").first().click();
     await expect(diagram.locator("[data-stage]")).toHaveCount(3);
     const node = diagram.locator("details").first();
     await node.locator("summary").focus();
     await page.keyboard.press("Enter");
     await expect(node).toHaveAttribute("open", "");
+    await expect(row.getByRole("button", { name: "Perguntar à IA sobre este projeto" })).toBeVisible();
   });
 
   test("the take switch swaps only the token set", async ({ page }) => {
@@ -122,25 +130,22 @@ test.describe("case studies", () => {
 });
 
 test.describe("hub index", () => {
-  test("each row leads to its pages", async ({ page }) => {
+  test("short labels that lead to their pages", async ({ page }) => {
     await page.goto("/en-us");
     const hub = page.locator('section[aria-labelledby="hub"]');
-    await expect(hub.locator("[data-hub=career]").getByRole("link", { name: "Career" })).toHaveAttribute("href", "/en-us/career");
-    await expect(hub.locator("[data-hub=projects]").getByRole("link")).toHaveAttribute("href", "/en-us/projects");
-    await expect(hub.locator("[data-hub=studies]").getByRole("link")).toHaveAttribute("href", "/en-us/education");
-    await expect(hub.locator("[data-hub=weblog]").getByRole("link", { name: "See all" })).toHaveAttribute("href", "/en-us/weblog");
-    await expect(hub.locator("[data-hub=decisions]").getByRole("link", { name: "Decision log" })).toHaveAttribute(
-      "href",
-      "/en-us/decisions"
-    );
-    const contact = hub.locator("[data-hub=contact]");
-    await expect(contact.getByRole("link", { name: "Email me" })).toHaveAttribute("href", /^mailto:/);
-    await expect(contact.getByRole("link", { name: "CV" })).toHaveAttribute("href", "/en-us/cv");
-    await listenForAsk(page);
-    await contact.getByRole("button", { name: "Open the chat" }).click();
-    await expect(page.getByRole("dialog", { name: "Ask about my work" })).toBeVisible();
-    await page.keyboard.press("Escape");
-    expect(await asks(page)).toEqual([{}]);
+    const expected: [string, string | RegExp][] = [
+      ["career", "/en-us/career"],
+      ["projects", "/en-us/projects"],
+      ["weblog", "/en-us/weblog"],
+      ["studies", "/en-us/education"],
+      ["now", "/en-us/now"],
+      ["decisions", "/en-us/decisions"],
+      ["cv", "/en-us/cv"],
+      ["contact", /^mailto:/],
+    ];
+    for (const [key, href] of expected) await expect(hub.locator(`[data-hub=${key}] a`)).toHaveAttribute("href", href);
+    // Labels only: no paragraph in the index.
+    await expect(hub.locator("p")).toHaveCount(0);
   });
 });
 
@@ -202,9 +207,8 @@ test.describe("home layout", () => {
     const order = await page
       .locator("main section")
       .evaluateAll((sections) => sections.map((s) => s.getAttribute("aria-labelledby") ?? s.getAttribute("aria-label")));
-    // Hero first (no label), then the case studies, the hub, the proof line, now and studies.
-    const expected = ["case-studies", "case-studies-full", "hub", "At a glance", "now", "studying", "credentials"];
-    expect(order.slice(1).filter((id) => expected.includes(id ?? ""))).toEqual(expected);
+    // Hero first (no label), then the case studies, the hub and the proof line; nothing else.
+    expect(order.slice(1)).toEqual(["case-studies", "hub", "At a glance"]);
     expect(order).not.toContain("trajectory");
     expect(order).not.toContain("focus");
   });
