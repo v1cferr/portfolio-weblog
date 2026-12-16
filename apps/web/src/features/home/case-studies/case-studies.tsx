@@ -55,7 +55,7 @@ export async function CaseStudies() {
   if (studies.length === 0) return null;
 
   return (
-    <section aria-labelledby="case-studies" className="mt-8 md:mt-7">
+    <section aria-labelledby="case-studies" className="mt-8 md:mt-5">
       <h2
         id="case-studies"
         data-section-heading=""
@@ -74,7 +74,7 @@ export async function CaseStudies() {
               <details className="group/case" data-case-study={project.id}>
                 <summary className="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 md:grid-cols-[auto_minmax(0,18rem)_minmax(0,1fr)_auto] md:px-5">
                   {/* The proof cell: a hexagon, the shape the NixOS lambda is drawn from. */}
-                  <span aria-hidden className="lambda-hex row-span-2 w-10 md:row-span-1 md:w-11">
+                  <span aria-hidden className="lambda-hex row-span-2 w-9 md:row-span-1">
                     <span className="lambda-number text-sm">{String(index + 1).padStart(2, "0")}</span>
                   </span>
                   <span className="flex items-center gap-2 font-display text-lg leading-tight font-semibold md:text-xl">

@@ -15,11 +15,11 @@
  *   light  #15213a on #ffffff 16.0 · on card #f4f7fd 14.9
  *          #555555 on #ffffff 7.5 · on card 7.0
  *          #3b5487 on #ffffff 7.5 (links, labels) · #ffffff on #3b5487 7.5
- *          #8a6e08 on #ffffff 4.9 · on card 4.5 (numbers)
+ *          #8a6e08 on #ffffff 4.9 · on card 4.5 (numbers) · #695205 on cell #e8effc 6.4
  *   dark   #eeeeee on #0b0b0b 17.0 · on card #15213a 13.8
  *          #aeaeae on #0b0b0b 8.9 · on card 7.2
  *          #5fb8f2 on #0b0b0b 9.0 · on card 7.3 · #0b0b0b on #5fb8f2 9.0
- *          #cbaa4b on #0b0b0b 8.8 · on card 7.2 (numbers)
+ *          #cbaa4b on #0b0b0b 8.8 · on card and cell 7.2 (numbers)
  */
 
 /* ---- Colour tokens ------------------------------------------------------ */
@@ -39,6 +39,7 @@
   --input: #b7cefd;
   --ring: #4d6fb7;
   --lambda-number: #8a6e08;
+  --lambda-number-on-cell: #695205;
   --lambda-cell: #e8effc;
   --lambda-cell-edge: #87adfa;
   --lambda-grid: #4d6fb7;
@@ -60,6 +61,7 @@
   --input: #28395f;
   --ring: #5fb8f2;
   --lambda-number: #cbaa4b;
+  --lambda-number-on-cell: #cbaa4b;
   --lambda-cell: #15213a;
   --lambda-cell-edge: #3b5487;
   --lambda-grid: #5fb8f2;
@@ -98,7 +100,7 @@
 [data-home="lambda"] .lambda-hero::before {
   content: "";
   position: absolute;
-  inset: -3rem -2rem auto 35%;
+  inset: -3rem 0 auto 35%;
   height: 26rem;
   z-index: -1;
   pointer-events: none;
@@ -138,6 +140,10 @@
   width: calc(100% - 3px);
   aspect-ratio: 0.866;
   background: var(--lambda-cell);
+}
+/* The cell is a shade darker than the card, so its figure takes the gold one step deeper. */
+[data-home="lambda"] .lambda-hex .lambda-number {
+  color: var(--lambda-number-on-cell);
 }
 
 /* ---- Case studies ----------------------------------------------------- */
