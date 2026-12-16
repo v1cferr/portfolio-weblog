@@ -17,7 +17,7 @@ async function controlsOutside(page: Page) {
     return [...document.querySelectorAll<HTMLElement>("header .glass-float a, header .glass-float button")]
       .filter((element) => element.offsetParent !== null)
       .map((element) => ({
-        name: element.getAttribute("aria-label") ?? element.textContent?.trim() ?? "",
+        name: element.getAttribute("aria-label") ?? element.textContent.trim(),
         box: element.getBoundingClientRect(),
       }))
       .filter(({ box }) => box.width > 1 && (box.left < pill.left - 0.5 || box.right > pill.right + 0.5))
