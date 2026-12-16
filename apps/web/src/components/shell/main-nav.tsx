@@ -20,7 +20,12 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Desktop links. Active state needs the current path, hence a client component. */
+/**
+ * Desktop links. Active state needs the current path, hence a client component.
+ * From lg to xl the bar is too narrow for every label (Portuguese ones are the
+ * longest), so the links show their icon only; the label stays as the
+ * accessible name and as a tooltip.
+ */
 export function MainNav() {
   const t = useTranslations("Nav");
   const pathname = usePathname();
@@ -35,6 +40,7 @@ export function MainNav() {
                 href={item.href}
                 transitionTypes={NAV_SECTION}
                 aria-current={active ? "page" : undefined}
+                title={t(item.key)}
                 className={cn(
                   "group/link relative isolate inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm whitespace-nowrap xl:px-2.5 text-muted-foreground transition-colors hover:text-foreground",
                   active ? "text-accent-foreground" : "hover:bg-accent"
@@ -52,7 +58,7 @@ export function MainNav() {
                   />
                 )}
                 <item.icon aria-hidden className={cn("size-4", item.motion)} />
-                {t(item.key)}
+                <span className="sr-only xl:not-sr-only">{t(item.key)}</span>
               </Link>
             </li>
           );
