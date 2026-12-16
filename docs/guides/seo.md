@@ -21,7 +21,9 @@ Goal: a search for the owner's name ("Victor Ferreira") or nickname ("v1cferr",
 Google's guidance for AI Overviews and AI Mode (May 2026) asks for nothing
 beyond this: crawlable pages, good mobile experience and original content. No
 `llms.txt` or special markup is needed, and Google says it does not use
-`llms.txt` for ranking.
+`llms.txt` for ranking. The site still serves `/llms.txt` (built from the
+content in `src/lib/llms-txt.ts`) as a short map for agents and readers, not as
+a ranking signal.
 
 Validate structured data with the
 [Schema Markup Validator](https://validator.schema.org/) (Google's Rich Results

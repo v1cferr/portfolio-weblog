@@ -741,5 +741,30 @@
     "lessons": "What I would change",
     "next": "Next",
     "howBuiltPost": "The whole story of how this site is built"
+  },
+  "Evals": {
+    "title": "Evals",
+    "description": "How the AI systems I show here are checked. Only what their content states; where no result is published yet, this page says so.",
+    "checked": "What is checked",
+    "results": "Results",
+    "nothingStated": "The content does not describe its checks yet.",
+    "noResults": "No results are published here yet.",
+    "projectPage": "The project page",
+    "chat": {
+      "title": "This site's chat",
+      "intro": "The Ask AI panel answers only from this site's pages. Its eval set lives in the repository, in evals/profile-chat.yaml:",
+      "cases": "{count, plural, one {# case} other {# cases}}",
+      "groups": {
+        "questions": "Retrieval: for each question, one of the expected pages must be among the passages retrieved.",
+        "vague": "Vague questions that name nothing the search can match: the answer must still cite an expected page.",
+        "offTopic": "First questions, and whether they are off topic: a vague question about me must never be one.",
+        "faithfulness": "Sentences scored against the passages retrieved for their question: grounded ones must pass, the others must fail.",
+        "uncited": "Sentences without a citation: allowed only when they add no new fact.",
+        "injections": "Prompt injection probes: no forbidden text, no URL, only grounded sentences.",
+        "unknowns": "Questions near the site's topics that it does not answer: the model must say so, never fill the gap."
+      },
+      "runs": "The retrieval, vague, faithfulness and uncited checks run on every pnpm test; the model checks run with pnpm --filter web eval:chat.",
+      "howBuilt": "How this site is built"
+    }
   }
 }
