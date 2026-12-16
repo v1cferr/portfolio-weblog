@@ -1,14 +1,12 @@
 import { cn } from "@workspace/ui/lib/utils";
-import type { ReactNode } from "react";
 
 import type { Lane } from "@/components/lane";
 
 /*
- * The home page as a git log: one main line runs down the left margin from the
- * hero (HEAD) to the end, and each section branches off it on its own lane.
- * Lines draw themselves as they scroll in (CSS scroll-driven animation, no
- * JavaScript); without support, or with reduced motion, they are simply drawn.
- * Wide screens only: on phones the margin goes back to the content.
+ * What is left of the home page's git spine (gen-005 drops the main line): a
+ * branch drawn to a section heading in its lane, for sections that still sit
+ * on a spine. Lines draw themselves as they scroll in (CSS scroll-driven
+ * animation, no JavaScript); with reduced motion they are simply drawn.
  */
 
 const laneStroke: Record<Lane, string> = {
@@ -23,27 +21,6 @@ const laneFill: Record<Lane, string> = {
   study: "fill-lane-study",
   writing: "fill-lane-writing",
 };
-
-export function GitSpine({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative lg:pl-16">
-      <span aria-hidden className="absolute top-3 bottom-0 left-[11px] hidden w-0.5 bg-foreground/10 lg:block">
-        <span className="draw-on-scroll absolute inset-0 block bg-linear-to-b from-brand/70 via-foreground/25 to-foreground/5" />
-      </span>
-      {children}
-    </div>
-  );
-}
-
-/** The HEAD commit: a sage node on the main line, level with the hero's first line. */
-export function SpineHead() {
-  return (
-    <span aria-hidden className="absolute top-1.5 -left-16 hidden size-6 items-center justify-center lg:flex">
-      <span className="absolute size-6 rounded-full bg-brand/20 motion-safe:animate-ping" />
-      <span className="relative size-3 rounded-full bg-brand ring-4 ring-brand/25" />
-    </span>
-  );
-}
 
 /**
  * A branch from the main line to a section heading, in the section's lane.

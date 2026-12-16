@@ -227,6 +227,72 @@
       "projects": "{count, plural, one {# projeto} other {# projetos}}",
       "decisions": "{count, plural, one {# decisão registrada} other {# decisões registradas}}",
       "howBuilt": "Como este site foi feito"
+    },
+    "caseStudies": {
+      "title": "O que eu levei para produção",
+      "fullTitle": "Estudos de caso",
+      "fields": {
+        "problem": "Problema",
+        "approach": "Abordagem",
+        "decisions": "Decisões-chave",
+        "measured": "Como é medido",
+        "result": "Resultado",
+        "limits": "Limites"
+      },
+      "projectPage": "A página completa do projeto",
+      "evalsLink": "Como eu avalio",
+      "diagram": {
+        "caption": "O sistema, dos dados à avaliação. Abra uma etapa para ler.",
+        "stages": {
+          "data": "Dados",
+          "model": "Modelo",
+          "evaluation": "Avaliação"
+        }
+      }
+    },
+    "hub": {
+      "title": "O resto do hub",
+      "seeAll": "Ver tudo",
+      "career": {
+        "label": "Carreira",
+        "line": "Cada emprego, do mais recente, com o que eu fiz lá.",
+        "link": "Carreira"
+      },
+      "projects": {
+        "label": "Projetos",
+        "line": "Projetos pessoais, profissionais e de estudo, com os estudos de caso.",
+        "link": "{count, plural, one {# projeto} other {Todos os # projetos}}"
+      },
+      "weblog": {
+        "label": "Weblog"
+      },
+      "studies": {
+        "label": "Estudos",
+        "line": "Formação, cursos e certificados.",
+        "link": "Estudos"
+      },
+      "decisions": {
+        "label": "Decisões",
+        "line": "Por que este site é feito do jeito que é.",
+        "link": "Registro de decisões",
+        "howBuilt": "Como este site foi feito"
+      },
+      "ask": {
+        "label": "Pergunte à IA",
+        "line": "As respostas vêm só das páginas deste site, com links para elas."
+      },
+      "contact": {
+        "label": "Contato",
+        "email": "Me mande um e-mail",
+        "cv": "CV",
+        "ask": "Abrir o chat"
+      }
+    },
+    "takes": {
+      "title": "Visual (experimento)",
+      "notebook": "A · Caderno",
+      "blueprint": "B · Blueprint",
+      "riso": "C · Riso"
     }
   },
   "About": {

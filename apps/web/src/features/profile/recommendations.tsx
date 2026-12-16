@@ -1,4 +1,4 @@
-import { HOME_RECOMMENDATIONS, localize, localizeList, type Locale, type PublishedRecommendation } from "@workspace/content";
+import { localize, localizeList, type Locale, type PublishedRecommendation } from "@workspace/content";
 import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/avatar";
 import { Card, CardContent, CardFooter } from "@workspace/ui/components/card";
 import { CollapsibleContent, CollapsibleTrigger } from "@workspace/ui/components/collapsible";
@@ -175,11 +175,6 @@ export async function RecommendationCard({ item, full = false }: { item: Publish
       </CardFooter>
     </Card>
   );
-}
-
-/** The home page's few: the first by the owner's rank (content:check holds them to an excerpt). */
-export function featuredRecommendations(): PublishedRecommendation[] {
-  return getContent().getRecommendations().slice(0, HOME_RECOMMENDATIONS);
 }
 
 /** "Recommendations from this period" on a job page: who, linking to the full card on About. */

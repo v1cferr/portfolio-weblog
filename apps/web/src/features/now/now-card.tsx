@@ -17,9 +17,10 @@ const MAX_ITEMS = 5;
 /**
  * The home page's "Now": the newest update in a few bullets, the owner's
  * words first and then what the content says (role, active projects, latest
- * article). A stale log is drawn muted and says how old it is.
+ * article). A stale log is drawn muted and says how old it is. Off the git
+ * spine (`onSpine={false}`), the heading draws no branch.
  */
-export async function NowCard() {
+export async function NowCard({ onSpine = true }: { onSpine?: boolean } = {}) {
   const locale = await getLocale();
   const now = latestNow(locale);
   if (now === undefined) return null;
@@ -33,7 +34,7 @@ export async function NowCard() {
       <SectionHeading
         id="now"
         icon={CompassIcon}
-        branch={<SpineBranch lane="career" />}
+        branch={onSpine ? <SpineBranch lane="career" /> : undefined}
         action={
           <Link
             href="/now"
