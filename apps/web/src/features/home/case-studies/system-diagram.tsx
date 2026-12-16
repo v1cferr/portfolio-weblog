@@ -16,14 +16,14 @@ export async function SystemDiagram({ stages, id }: { stages: DiagramStage[]; id
 
   return (
     <figure aria-labelledby={titleId} className="case-diagram mt-8" data-diagram="">
-      <figcaption id={titleId} className="mb-4 font-mono text-sm text-muted-foreground">
+      <figcaption id={titleId} className="mb-4 text-sm text-muted-foreground">
         {t("caption")}
       </figcaption>
       <ol className="grid gap-10 md:grid-cols-3 md:gap-12">
         {stages.map((stage, index) => (
           <li key={stage.id} data-stage={stage.id} className="case-diagram-stage relative">
-            <p className="mb-3 font-mono text-xs font-semibold tracking-widest uppercase">
-              <span aria-hidden className="mr-1.5">
+            <p className="mb-3 text-sm font-semibold tracking-widest uppercase">
+              <span aria-hidden className="lambda-number mr-1.5">
                 {String(index + 1).padStart(2, "0")}
               </span>
               {t(`stages.${stage.id}`)}

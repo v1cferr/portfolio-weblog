@@ -228,10 +228,15 @@
       "decisions": "{count, plural, one {# decisão registrada} other {# decisões registradas}}",
       "howBuilt": "Como este site foi feito"
     },
+    "runsOnNixos": "Roda em NixOS",
     "caseStudies": {
       "title": "O que eu levei para produção",
       "projectPage": "A página completa do projeto",
       "evalsLink": "Como eu avalio",
+      "config": {
+        "caption": "Como ele é declarado",
+        "source": "Ver o arquivo"
+      },
       "diagram": {
         "caption": "O sistema, dos dados à avaliação. Abra uma etapa para ler.",
         "stages": {
@@ -259,12 +264,6 @@
       "decisions": "Decisões",
       "cv": "CV",
       "contact": "Contato"
-    },
-    "takes": {
-      "title": "Visual (experimento)",
-      "notebook": "A · Caderno",
-      "blueprint": "B · Blueprint",
-      "riso": "C · Riso"
     }
   },
   "About": {

@@ -7,6 +7,7 @@ import { AskButton } from "@/features/home/cta";
 import { Link } from "@/i18n/navigation";
 import { getContent } from "@/lib/content";
 
+import { ConfigExcerpt } from "./config-excerpt";
 import { HOME_CASE_STUDIES, pick, type Star } from "./data";
 import { SystemDiagram } from "./system-diagram";
 
@@ -19,12 +20,30 @@ export const CASE_ICONS: Record<string, LucideIcon> = {
 
 const STAR_KEYS = ["situation", "task", "action", "result"] as const satisfies readonly (keyof Star)[];
 
+/** A figure in a sentence: "241", "~280", "97%". */
+const FIGURE = /(~?\d[\d.,]*%?)/;
+
+/** Sets the figures of a result line in the mono face and the one accent colour (home-lambda.css). */
+function withFigures(text: string) {
+  return text.split(FIGURE).map((part, index) =>
+    index % 2 === 1 ? (
+      <span key={index} className="lambda-number">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 /**
  * The first screen's proof, result first (owner, 2026-12-16): one row per case
  * study with its title and one result line. A native <details> (no script
  * needed) opens the short STAR story, a button that asks the site's chat about
- * the project, the links to its page and its evals, and, for one of them, the
- * system diagram. The long story lives on the project page.
+ * the project, the links to its page and its evals, a real excerpt of the
+ * system's own configuration when there is one I can publish (the "touch of
+ * declarative"), and, for one of them, the system diagram. The long story
+ * lives on the project page.
  */
 export async function CaseStudies() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Home.caseStudies")]);
@@ -40,7 +59,7 @@ export async function CaseStudies() {
       <h2
         id="case-studies"
         data-section-heading=""
-        className="mb-2 flex items-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase"
+        className="mb-2 flex items-center gap-2 text-sm font-semibold tracking-widest uppercase"
       >
         <IconChip icon={RocketIcon} size="sm" className="size-6" />
         {t("title")}
@@ -54,8 +73,9 @@ export async function CaseStudies() {
             <li key={project.id} id={id} data-case={project.id} className="case-card scroll-mt-24">
               <details className="group/case" data-case-study={project.id}>
                 <summary className="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 md:grid-cols-[auto_minmax(0,18rem)_minmax(0,1fr)_auto] md:px-5">
-                  <span aria-hidden className="case-card-number font-display text-2xl leading-none md:text-3xl">
-                    {String(index + 1).padStart(2, "0")}
+                  {/* The proof cell: a hexagon, the shape the NixOS lambda is drawn from. */}
+                  <span aria-hidden className="lambda-hex row-span-2 w-10 md:row-span-1 md:w-11">
+                    <span className="lambda-number text-sm">{String(index + 1).padStart(2, "0")}</span>
                   </span>
                   <span className="flex items-center gap-2 font-display text-lg leading-tight font-semibold md:text-xl">
                     {Icon !== undefined && <Icon aria-hidden className="size-4 shrink-0" />}
@@ -66,7 +86,7 @@ export async function CaseStudies() {
                     lang={result.locale}
                     data-result=""
                   >
-                    {result.value}
+                    {withFigures(result.value)}
                   </span>
                   <span
                     aria-hidden
@@ -81,9 +101,7 @@ export async function CaseStudies() {
                       const line = pick(study.star[key], locale);
                       return (
                         <div key={key} className="contents" data-star={key}>
-                          <dt className="case-field-label font-mono text-xs font-semibold tracking-widest uppercase sm:pt-1">
-                            {t(`star.${key}`)}
-                          </dt>
+                          <dt className="case-field-label text-sm font-semibold tracking-widest uppercase sm:pt-0.5">{t(`star.${key}`)}</dt>
                           <dd className="text-pretty" lang={line.locale}>
                             {line.value}
                           </dd>
@@ -115,6 +133,7 @@ export async function CaseStudies() {
                       {t("evalsLink")} <ArrowRightIcon aria-hidden className="icon-fwd size-4" />
                     </Link>
                   </div>
+                  {study.config !== undefined && <ConfigExcerpt config={study.config} id={id} />}
                   {study.diagram !== undefined && <SystemDiagram stages={study.diagram} id={id} />}
                 </div>
               </details>

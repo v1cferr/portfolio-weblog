@@ -228,10 +228,15 @@
       "decisions": "{count, plural, one {# recorded decision} other {# recorded decisions}}",
       "howBuilt": "How this site was made"
     },
+    "runsOnNixos": "Runs on NixOS",
     "caseStudies": {
       "title": "What I've taken to production",
       "projectPage": "The full project page",
       "evalsLink": "How I evaluate it",
+      "config": {
+        "caption": "How it is declared",
+        "source": "See the file"
+      },
       "diagram": {
         "caption": "The system, from data to evaluation. Open a step to read it.",
         "stages": {
@@ -259,12 +264,6 @@
       "decisions": "Decisions",
       "cv": "CV",
       "contact": "Contact"
-    },
-    "takes": {
-      "title": "Look (experiment)",
-      "notebook": "A · Notebook",
-      "blueprint": "B · Blueprint",
-      "riso": "C · Riso"
     }
   },
   "About": {

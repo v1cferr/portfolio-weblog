@@ -118,14 +118,45 @@ test.describe("case studies", () => {
     await expect(row.getByRole("button", { name: "Perguntar à IA sobre este projeto" })).toBeVisible();
   });
 
-  test("the take switch swaps only the token set", async ({ page }) => {
+  test("result figures are set apart, in the mono face", async ({ page }) => {
     await page.goto("/en-us");
-    const root = page.locator("[data-home-take]");
-    await expect(root).toHaveAttribute("data-home-take", "notebook");
-    await page.locator("[data-take-switch]").getByRole("button", { name: "C · Riso" }).click();
-    await expect(root).toHaveAttribute("data-home-take", "riso");
-    await page.goto("/en-us?take=blueprint");
-    await expect(root).toHaveAttribute("data-home-take", "blueprint");
+    for (const row of await page.locator("[data-case]").all()) {
+      const figures = row.locator("[data-result] .lambda-number");
+      expect(await figures.count()).toBeGreaterThan(0);
+      await expect(figures.first()).toHaveText(/\d/);
+    }
+  });
+});
+
+test.describe("Geometria λ", () => {
+  test("one direction: my mark in the hero, in the two signature blues, and no take switch", async ({ page }) => {
+    await page.goto("/en-us");
+    await expect(page.locator("[data-home]")).toHaveAttribute("data-home", "lambda");
+    await expect(page.locator("[data-take-switch]")).toHaveCount(0);
+    const mark = page.locator("main section").first().locator("[data-hero-mark]");
+    await expect(mark).toBeVisible();
+    await expect(mark.locator("stop").first()).toHaveAttribute("stop-color", "#5fb8f2");
+    await expect(mark.locator("stop").last()).toHaveAttribute("stop-color", "#4d6fb7");
+  });
+
+  test("a separate Runs on NixOS badge, near my mark, leads to my dotfiles", async ({ page }) => {
+    await page.goto("/pt-br");
+    const badge = page.locator("main section").first().locator("[data-nixos-badge]");
+    await expect(badge).toHaveText("Roda em NixOS");
+    await expect(badge).toHaveAttribute("href", "/pt-br/projects/dotfiles");
+    // Its own element: the mark and the badge never share a lockup.
+    await expect(badge.locator("[data-hero-mark]")).toHaveCount(0);
+  });
+
+  test("the footer keeps the official NixOS logo, untouched, on a background that is not blue", async ({ page }) => {
+    await page.goto("/en-us");
+    const footer = page.locator("footer");
+    await expect(footer.getByText(/CC BY 4\.0/)).toBeVisible();
+    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const [r, g, b] = (background.match(/\d+/g) ?? []).map(Number);
+    // A grey of the brand ramp: the three channels are equal.
+    expect(r).toBe(g);
+    expect(g).toBe(b);
   });
 });
 

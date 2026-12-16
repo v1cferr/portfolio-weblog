@@ -37,6 +37,21 @@ export interface Star {
   result: Text;
 }
 
+/**
+ * The "touch of declarative": a short, verbatim excerpt of the configuration
+ * that describes the system, copied from a source I can publish (a public
+ * repository or this site's content), never written for the page. A case study
+ * without such a source has no excerpt.
+ */
+export interface ConfigExcerptData {
+  /** The file the excerpt is from, as shown above it. */
+  file: string;
+  /** Where the file lives, linked from the caption. */
+  source: string;
+  /** The lines, verbatim. */
+  code: string;
+}
+
 export interface HomeCaseStudy {
   /** The project id: links to /projects/<id>. */
   project: string;
@@ -46,6 +61,8 @@ export interface HomeCaseStudy {
   star: Star;
   /** What is checked, for /evals (the project's own sentences). */
   measured?: List;
+  /** A real configuration excerpt of the system, when one can be published. */
+  config?: ConfigExcerptData;
   /** The interactive system diagram, built from the project's architecture diagram. */
   diagram?: DiagramStage[];
 }

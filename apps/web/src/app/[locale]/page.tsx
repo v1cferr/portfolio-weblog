@@ -1,24 +1,24 @@
 import { localize } from "@workspace/content";
 import { Button } from "@workspace/ui/components/button";
-import { cn } from "@workspace/ui/lib/utils";
 import { ArrowRightIcon, MailIcon, MapPinIcon, SparklesIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { NixosLogo } from "@/components/nixos-logo";
 import { NAV_SECTION, PageTransition } from "@/components/page-transition";
 import { SocialLinks } from "@/components/social-links";
+import { V1cLogo } from "@/components/v1c-logo";
 import { CaseStudies } from "@/features/home/case-studies/case-studies";
 import { AskButton, TrackedAnchor, TrackedLink } from "@/features/home/cta";
 import { HubIndex } from "@/features/home/hub-index";
 import { ProofLine } from "@/features/home/proof-line";
-import { takeGrotesk, takeSerif } from "@/features/home/take-fonts";
-import { TakeSwitch } from "@/features/home/take-switch";
+import { lambdaSans } from "@/features/home/lambda-font";
 import { Avatar } from "@/features/profile/avatar";
 import { getContent } from "@/lib/content";
 import { ownerTitle } from "@/lib/current-role";
 import { homeJsonLd } from "@/lib/structured-data";
 
-import "@/features/home/home-takes.css";
+import "@/features/home/home-lambda.css";
 
 // The hub's lists read content that can change between deploys.
 export const revalidate = 86400;
@@ -32,9 +32,6 @@ export function generateMetadata(): Metadata {
   const profile = getContent().getProfile();
   return { title: { absolute: `${profile.name} (${[profile.handle, ...profile.aliases].join(", ")})` } };
 }
-
-/** The wrapper whose `data-home-take` picks the visual take (home-takes.css). */
-const TAKE_ROOT = "home-take";
 
 /** Splits the summary at its first colon, so the claim before it can be marked by hand. */
 function splitLead(text: string): [string, string] {
@@ -59,39 +56,58 @@ export default async function HomePage() {
       {/*
        * Design gen-005 (an experiment): who I am and what I take to production, then three case
        * studies, result first, with their short story behind a disclosure; then the rest of the hub as
-       * short labels. The look is a token set picked by data-home-take; the markup is the same for all
-       * three takes.
+       * short labels. The look, "Geometria λ" (home-lambda.css), is chosen by data-home on the wrapper.
        */}
-      <div id={TAKE_ROOT} data-home-take="notebook" className={cn(takeSerif.variable, takeGrotesk.variable)}>
+      <div data-home="lambda" className={lambdaSans.variable}>
         {/*
          * One photo for every width: beside the name on phones, a column of its own on wide
          * screens, so the sentence and the calls to action stay on the first screen.
          */}
-        <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 md:gap-x-12">
-          <div className="space-y-3 self-center">
-            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-xs text-muted-foreground">
-              <span>{profile.handle}</span>
-              {pronouns !== undefined && (
-                <>
-                  <span aria-hidden>·</span>
-                  <span data-testid="pronouns" lang={pronouns.locale}>
-                    {pronouns.value}
-                  </span>
-                </>
-              )}
-              <span aria-hidden>·</span>
-              <MapPinIcon className="size-3.5" aria-hidden />
-              {profile.location}
-            </p>
-            <h1 className="font-display text-4xl leading-[1.02] tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">
-              <span className="home-name">{profile.name}</span>
-              <span
-                className="mt-2 block font-mono text-base font-medium tracking-normal text-muted-foreground sm:text-lg"
-                lang={headline.locale}
-              >
-                {headline.value}
-              </span>
-            </h1>
+        <section className="lambda-hero grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 md:gap-x-12">
+          {/* My mark is the brand: large, in the gradient of the two signature blues. */}
+          <div className="flex flex-col gap-3 self-center md:flex-row md:items-center md:gap-6">
+            <V1cLogo
+              gradient="v1c-hero-gradient"
+              className="h-12 w-auto self-start sm:h-16 md:h-28 md:self-center lg:h-32"
+              data-hero-mark=""
+            />
+            <div className="space-y-2">
+              <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground">
+                <span>{profile.handle}</span>
+                {pronouns !== undefined && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span data-testid="pronouns" lang={pronouns.locale}>
+                      {pronouns.value}
+                    </span>
+                  </>
+                )}
+                <span aria-hidden>·</span>
+                <MapPinIcon className="size-3.5" aria-hidden />
+                {profile.location}
+                {/*
+                 * A tool I use, not an endorsement (owner, 2026-12-16): the official NixOS logo,
+                 * unmodified, as its own badge (never a lockup with my mark), on the page's grey
+                 * background, never a blue one. Its CC BY 4.0 credit is in the footer.
+                 */}
+                <TrackedLink
+                  href="/projects/dotfiles"
+                  event="hero_nixos"
+                  transitionTypes={NAV_SECTION}
+                  className="ml-1 inline-flex min-h-8 items-center gap-1.5 rounded-full border bg-background px-2.5 font-medium text-foreground hover:border-ring"
+                  data-nixos-badge=""
+                >
+                  <NixosLogo className="size-4" />
+                  {t("runsOnNixos")}
+                </TrackedLink>
+              </p>
+              <h1 className="font-display text-4xl leading-[1.02] tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">
+                <span className="home-name">{profile.name}</span>
+                <span className="mt-2 block text-lg font-medium tracking-normal text-muted-foreground sm:text-xl" lang={headline.locale}>
+                  {headline.value}
+                </span>
+              </h1>
+            </div>
           </div>
           {profile.photo !== undefined && (
             <Avatar name={profile.name} caption="victor@hub:~$ whoami" priority className="w-28 sm:w-40 md:row-span-3 md:w-48 lg:w-52" />
@@ -134,16 +150,8 @@ export default async function HomePage() {
         <CaseStudies />
         <HubIndex email={email} cv={profile.cv} />
 
-        <div className="mt-12">
+        <div className="mt-12 mb-16">
           <ProofLine />
-        </div>
-
-        <div className="mb-16 border-t border-dashed pt-6">
-          <TakeSwitch
-            target={TAKE_ROOT}
-            title={t("takes.title")}
-            labels={{ notebook: t("takes.notebook"), blueprint: t("takes.blueprint"), riso: t("takes.riso") }}
-          />
         </div>
       </div>
     </PageTransition>

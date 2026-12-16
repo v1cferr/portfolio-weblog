@@ -40,11 +40,7 @@ export async function HubIndex({ email, cv }: { email?: string | undefined; cv?:
 
   return (
     <section aria-labelledby="hub" className="mt-16 md:mt-20">
-      <h2
-        id="hub"
-        data-section-heading=""
-        className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase"
-      >
+      <h2 id="hub" data-section-heading="" className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-widest uppercase">
         <IconChip icon={SignpostIcon} size="sm" className="size-6" />
         {t("title")}
       </h2>
