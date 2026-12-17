@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 
 /**
- * The three case studies on the home page (design gen-005, an experiment).
+ * The three case studies on the home page.
  *
  * The owner chose "result first + short STAR" on 2026-12-16: the card shows one
  * result line with a number, and a disclosure tells the story as Situation,
@@ -12,8 +12,6 @@ import type { Locale } from "@/i18n/routing";
  * owner's words quoted in its source comments), cited field by field, and
  * shortened by omission only. A line with no source is left out and listed
  * for the owner in the pull request. The long story stays on the project page.
- * If the direction is adopted, these move into the project schema for the
- * owner to review.
  *
  * The outcome and eval numbers were approved by the owner on 2026-12-16 and
  * live in each project's content file.
@@ -44,7 +42,9 @@ export interface Star {
  * The "touch of declarative": a short, verbatim excerpt of the configuration
  * that describes the system, copied from a source I can publish (a public
  * repository or this site's content), never written for the page. A case study
- * without such a source has no excerpt.
+ * without such a source has no excerpt: leave `config` out and nothing renders.
+ * The owner pastes each excerpt here by hand; an excerpt from a private
+ * repository has no `source`, and its caption shows the file name only.
  */
 export interface ConfigExcerptData {
   /** The file the excerpt is from, as shown above it. */

@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * How the AI systems I show are evaluated (design gen-005). Only what the
+ * How the AI systems I show are evaluated. Only what the
  * content states: for each case study, what is checked, in the project's own
  * sentences, and what the checks found, in numbers the owner approved; for
  * this site's chat, the eval set's groups counted from the file. Where no

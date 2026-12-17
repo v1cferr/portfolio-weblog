@@ -54,7 +54,7 @@ export default async function HomePage() {
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd(locale)) }} />
       {/*
-       * Design gen-005 (an experiment): who I am and what I take to production, then three case
+       * Who I am and what I take to production, then three case
        * studies, result first, with their short story behind a disclosure; then the rest of the hub as
        * short labels. The look, "Geometria λ" (home-lambda.css), is chosen by data-home on the wrapper.
        */}
