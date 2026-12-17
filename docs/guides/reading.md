@@ -14,7 +14,7 @@ page is `apps/web/src/app/[locale]/weblog/[slug]/page.tsx`.
 | Wrapping    | `text-wrap: pretty` on p, li, quotes   | Avoids a lone word on the last line of a paragraph ([Chrome][wrap])                                   |
 | Punctuation | `hanging-punctuation: first allow-end` | Opening quotes hang in the margin where the browser supports it (Safari); others ignore it            |
 | Quotes      | Full contrast, italic, accent rule     | They are my own words; grey text made them the hardest part to read                                   |
-| Surface     | Plain page colour behind the text      | The dot grid and the glow stay around the page, never behind a paragraph                              |
+| Surface     | Plain page colour behind the text      | The lit grid and its light stay around the page, never behind a paragraph or under glass              |
 
 Every size and gap is relative (`rem`, `em`, `ch`) and nothing has a fixed
 height, so a reader who raises line, paragraph, letter or word spacing to the
