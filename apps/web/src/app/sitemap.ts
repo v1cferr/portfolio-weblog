@@ -8,7 +8,7 @@ import { getNow } from "@/lib/now";
 import { getTattoos } from "@/lib/tattoos";
 import { absoluteUrl } from "@/lib/site";
 
-const SECTIONS = ["", "/about", "/career", "/projects", "/timeline", "/education", "/weblog", "/setup", "/wow", "/decisions"];
+const SECTIONS = ["", "/about", "/career", "/projects", "/timeline", "/education", "/weblog", "/setup", "/wow", "/decisions", "/evals"];
 
 /**
  * Every public page in every locale. Each locale is its own `<loc>` with the

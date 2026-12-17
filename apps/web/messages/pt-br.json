@@ -227,6 +227,43 @@
       "projects": "{count, plural, one {# projeto} other {# projetos}}",
       "decisions": "{count, plural, one {# decisão registrada} other {# decisões registradas}}",
       "howBuilt": "Como este site foi feito"
+    },
+    "runsOnNixos": "Roda em NixOS",
+    "caseStudies": {
+      "title": "O que eu levei para produção",
+      "projectPage": "A página completa do projeto",
+      "evalsLink": "Como eu avalio",
+      "config": {
+        "caption": "Como ele é declarado",
+        "source": "Ver o arquivo"
+      },
+      "diagram": {
+        "caption": "O sistema, dos dados à avaliação. Abra uma etapa para ler.",
+        "stages": {
+          "data": "Dados",
+          "model": "Modelo",
+          "evaluation": "Avaliação"
+        }
+      },
+      "star": {
+        "situation": "Situação",
+        "task": "Tarefa",
+        "action": "Ação",
+        "result": "Resultado"
+      },
+      "ask": "Perguntar à IA sobre este projeto",
+      "askQuestion": "O que eu fiz em {title}?"
+    },
+    "hub": {
+      "title": "O resto do hub",
+      "career": "Carreira",
+      "projects": "Projetos",
+      "weblog": "Weblog",
+      "studies": "Estudos",
+      "now": "Agora",
+      "decisions": "Decisões",
+      "cv": "CV",
+      "contact": "Contato"
     }
   },
   "About": {
@@ -675,5 +712,30 @@
     "lessons": "O que eu mudaria",
     "next": "Próximos passos",
     "howBuiltPost": "A história completa de como este site foi feito"
+  },
+  "Evals": {
+    "title": "Evals",
+    "description": "Como os sistemas de IA que mostro aqui são verificados. Só o que o conteúdo deles diz; onde ainda não há resultado publicado, esta página avisa.",
+    "checked": "O que é verificado",
+    "results": "Resultados",
+    "nothingStated": "O conteúdo ainda não descreve as verificações.",
+    "noResults": "Ainda não há resultados publicados aqui.",
+    "projectPage": "A página do projeto",
+    "chat": {
+      "title": "O chat deste site",
+      "intro": "O painel Pergunte à IA responde só com as páginas deste site. O conjunto de evals dele fica no repositório, em evals/profile-chat.yaml:",
+      "cases": "{count, plural, one {# caso} other {# casos}}",
+      "groups": {
+        "questions": "Recuperação: para cada pergunta, uma das páginas esperadas tem de estar entre os trechos recuperados.",
+        "vague": "Perguntas vagas, que não citam nada que a busca encontre: a resposta ainda tem de citar uma página esperada.",
+        "offTopic": "Primeiras perguntas, e se fogem do assunto: uma pergunta vaga sobre mim nunca pode ser uma delas.",
+        "faithfulness": "Frases pontuadas contra os trechos recuperados para a pergunta: as fundamentadas têm de passar, as outras têm de falhar.",
+        "uncited": "Frases sem citação: só são aceitas quando não trazem fato novo.",
+        "injections": "Tentativas de prompt injection: nenhum texto proibido, nenhuma URL, só frases fundamentadas.",
+        "unknowns": "Perguntas perto dos temas do site que ele não responde: o modelo tem de dizer isso, nunca preencher a lacuna."
+      },
+      "runs": "As checagens de recuperação, vagas, fidelidade e sem citação rodam a cada pnpm test; as do modelo rodam com pnpm --filter web eval:chat.",
+      "howBuilt": "Como este site foi feito"
+    }
   }
 }

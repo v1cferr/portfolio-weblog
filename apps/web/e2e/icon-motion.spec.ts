@@ -7,9 +7,9 @@ import { expect, type Page, test } from "@playwright/test";
 
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
 
-/** The computed `translate` of the first "See all" arrow on the home page. */
+/** The computed `translate` of the arrow on the home page's first hub link. */
 function seeAllArrow(page: Page) {
-  const link = page.getByRole("link", { name: "See all" }).first();
+  const link = page.locator('section[aria-labelledby="hub"] [data-hub] a').first();
   const arrow = link.locator("svg.icon-fwd");
   const translate = () => arrow.evaluate((element) => getComputedStyle(element).translate);
   return { link, translate };

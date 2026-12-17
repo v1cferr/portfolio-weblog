@@ -15,6 +15,11 @@
 # the owner on 2026-12-15), each with its own document-type list generated from one
 # declaration. The document-type surveys of the forms are mostly João Pedro's commits.
 # hook, proof and description drafted by Claude; owner to review.
+# Outcome and eval numbers: the owner, 2026-12-16, approved: on 2,916 real travel-form
+# attachments from 2026, 87.9% ok and 0 hard rejections (2026-12-01); in the evals, 0 of 306
+# readable attachments wrongly rejected, and unreadable attachments that still passed fell from
+# 102 to 19 of 154 on a synthetic set of 460 images. Tests and decisions recounted: 283 tests,
+# 37 logged decisions (replacing ~280 and 32 above).
 id: comprovantes-pre-check
 media:
   - src: /projects/comprovantes-pre-check/architecture.png
@@ -60,8 +65,8 @@ hook:
   en-us: "Checks receipts before the staff review them; rules set the score, and a vision model can only lower it."
   pt-br: "Confere comprovantes antes da análise da equipe; regras dão a nota, e um modelo de visão só pode rebaixá-la."
 proof:
-  en-us: "~240 commits · ~280 tests · evals · 32 logged decisions"
-  pt-br: "~240 commits · ~280 testes · evals · 32 decisões registradas"
+  en-us: "2,916 real attachments: 87.9% ok, 0 hard rejections · 283 tests · 37 logged decisions"
+  pt-br: "2.916 anexos reais: 87,9% ok, nenhuma reprovação · 283 testes · 37 decisões registradas"
 description:
   en-us: >-
     It never blocks a submission: people decide, and the system only sends unreadable or
@@ -76,7 +81,10 @@ description:
     rejections first, an import-linter keeps the layers apart, CI checks the OpenAPI contract
     against the code, and every design choice is logged with its date. It covers five forms,
     from travel reports to purchase requests, each with its own list of document types
-    generated from a single declaration. Built with coding agents (Claude Code) and reviewed
+    generated from a single declaration. On 2,916 real travel-form attachments from 2026, 87.9%
+    came out ok and none was rejected outright (2026-12-01). In the evals, none of 306 readable
+    attachments was wrongly rejected, and on a synthetic set of 460 images the unreadable
+    attachments that still passed fell from 102 to 19 of 154. Built with coding agents (Claude Code) and reviewed
     by me.
   pt-br: >-
     Nunca barra um envio: quem decide são as pessoas, e o sistema só devolve cedo o anexo
@@ -92,7 +100,10 @@ description:
     import-linter separa as camadas, o CI confere o contrato OpenAPI contra o código, e cada
     decisão de projeto fica registrada com data. Cobre cinco formulários, do relatório de
     viagem à solicitação de compra, cada um com a própria lista de tipos de documento gerada a
-    partir de uma declaração única. Feito com agentes de código (Claude Code) e revisado por
+    partir de uma declaração única. Em 2.916 anexos reais de relatórios de viagem de 2026, 87,9%
+    saíram ok e nenhum foi reprovado direto (01/12/2026). Nos evals, nenhum de 306 anexos legíveis
+    foi reprovado por engano, e num conjunto sintético de 460 imagens os anexos ilegíveis que
+    ainda passavam caíram de 102 para 19 de 154. Feito com agentes de código (Claude Code) e revisado por
     mim.
 technologies: [python, fastapi, docling, litellm, elasticsearch, s3, rustfs, rabbitmq, prometheus, grafana, open-webui, docker, gitlab-ci]
 skills: [ai-systems]

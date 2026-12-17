@@ -190,44 +190,16 @@ test.describe("palette", () => {
 });
 
 test.describe("hero identity", () => {
-  // The hero names the role, areas and daily stack only; the employer shows in the trajectory and career.
-  test("shows the role and the stack, not the employer", async ({ page }) => {
+  // Design gen-005: the role and one sentence, no chips; the employer shows in the case studies and the career.
+  test("shows the role and the summary, not the employer or the chips", async ({ page }) => {
     await page.goto("/pt-br");
     const hero = page.locator("main section").first();
     // The title comes from the current role in the career, without the employer.
     await expect(hero.getByText("Analista de Sistemas de IA", { exact: true })).toBeVisible();
-    // The focus is grouped under short labels, the terms kept in English.
-    const focus = hero.getByLabel("No que trabalho");
-    await expect(focus.getByText("Construo", { exact: true })).toBeVisible();
-    await expect(focus.getByText("LLMOps", { exact: true })).toBeVisible();
-    await expect(focus.getByText("Generative UI", { exact: true })).toBeVisible();
-    await expect(hero.getByRole("list", { name: "Stack do dia a dia" }).getByRole("listitem")).toHaveText([
-      "Python/FastAPI",
-      "TypeScript/React",
-      "Nix/NixOS",
-      "Ollama/vLLM/OpenRouter",
-    ]);
+    await expect(hero.locator("[data-lead]")).toContainText("Levo IA do protótipo à produção");
+    await expect(hero.getByLabel("No que trabalho")).toHaveCount(0);
     await expect(hero).not.toContainText("FAI");
   });
-});
-
-test.describe("hero signatures", () => {
-  // The V1C mark and the NixOS logo sit behind the hero text on opposite corners; the text column
-  // shrinks as the avatar takes its share, so they must not stack at any common width.
-  for (const width of [390, 768, 1024, 1171, 1440]) {
-    test(`do not overlap at ${String(width)}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto("/en-us");
-      const boxes = await page
-        .locator("section svg.spotlight-reveal")
-        .evaluateAll((logos) => logos.map((logo) => logo.getBoundingClientRect().toJSON() as DOMRect));
-      expect(boxes).toHaveLength(2);
-      const [mark, nixos] = boxes as [DOMRect, DOMRect];
-      const overlapX = Math.min(mark.right, nixos.right) - Math.max(mark.left, nixos.left);
-      const overlapY = Math.min(mark.bottom, nixos.bottom) - Math.max(mark.top, nixos.top);
-      expect(overlapX <= 0 || overlapY <= 0).toBe(true);
-    });
-  }
 });
 
 test.describe("hero avatar", () => {
@@ -247,7 +219,8 @@ test.describe("hero avatar", () => {
         return { mask: css.maskImage || css.getPropertyValue("-webkit-mask-image"), width: el.getBoundingClientRect().width };
       });
       expect(style.mask).toContain(mask);
-      expect(style.width).toBeGreaterThan(200);
+      // Beside the name on phones (gen-005), a column of its own on wide screens.
+      expect(style.width).toBeGreaterThan(100);
       const response = await page.request.get(`/images/${mask}`);
       expect(response.ok()).toBe(true);
       expect((await response.body()).length).toBeLessThan(10_000);

@@ -18,7 +18,7 @@ import { MAX_QUESTION } from "@/lib/ask/protocol";
  * through the shared `openAsk` event.
  */
 
-export type AskFrom = "hero" | "input" | "start_here";
+export type AskFrom = "hero" | "input" | "start_here" | "case_study";
 
 /** Opens the Ask panel, optionally with a question already sent. */
 export function AskButton({
