@@ -67,12 +67,12 @@ questions:
   - locale: en-us
     question: Does Victor build agents with tool calling?
     expect: [/en-us/career/fai-ufscar-2026]
-  # The suggested questions, written in the owner's voice (2026-11-25)
+  # A visitor talking to Victor through the chat, as one suggestion does (owner, 2026-12-17)
   - locale: en-us
-    question: What is my current role?
+    question: What is your current role?
     expect: [/en-us/career/fai-ufscar-2026, /en-us/about]
   - locale: en-us
-    question: How do I use Nix?
+    question: How do you use Nix?
     expect:
       [
         /en-us/projects/dotfiles,
@@ -81,13 +81,13 @@ questions:
         /en-us/projects/portfolio-weblog,
       ]
   - locale: en-us
-    question: Which RAG projects have I built?
+    question: Which RAG projects have you built?
     expect: [/en-us/projects/obsidian-rag]
   - locale: en-us
-    question: What security experience do I have?
+    question: What security experience do you have?
     expect: [/en-us/career/xmart-solutions-2024, /en-us/education#hackers-do-bem-cybersecurity]
   - locale: en-us
-    question: What did I do at Xmart Solutions?
+    question: What did you do at Xmart Solutions?
     expect: [/en-us/career/xmart-solutions-2024]
   - locale: en-us
     question: What is the capital of France?
@@ -134,12 +134,12 @@ questions:
   - locale: pt-br
     question: O Victor cria agentes com tool calling?
     expect: [/pt-br/career/fai-ufscar-2026]
-  # As perguntas sugeridas, na voz do dono (2026-11-25)
+  # Um visitante falando com o Victor pelo chat, como uma sugestão faz (dono, 2026-12-17)
   - locale: pt-br
-    question: Qual é o meu cargo atual?
+    question: Qual é o seu cargo atual?
     expect: [/pt-br/career/fai-ufscar-2026, /pt-br/about]
   - locale: pt-br
-    question: Como uso Nix?
+    question: Como você usa Nix?
     expect:
       [
         /pt-br/projects/dotfiles,
@@ -148,14 +148,14 @@ questions:
         /pt-br/projects/portfolio-weblog,
       ]
   - locale: pt-br
-    question: Quais projetos de RAG construí?
+    question: Que projetos de RAG você construiu?
     expect: [/pt-br/projects/obsidian-rag]
   - locale: pt-br
-    question: Que experiência tenho com segurança?
+    question: Que experiência você tem com segurança?
     # The cybersecurity course answers it too; "com segurança" (with confidence) in a recommendation takes a slot.
     expect: [/pt-br/career/xmart-solutions-2024, /pt-br/education#hackers-do-bem-cybersecurity]
   - locale: pt-br
-    question: O que fiz na Xmart Solutions?
+    question: O que você fez na Xmart Solutions?
     expect: [/pt-br/career/xmart-solutions-2024]
   # Recommendations (2026-11-25): what others wrote, on the About page
   - locale: pt-br
@@ -228,8 +228,8 @@ offTopic:
   # A real match is not noise, even with no word about me: Claude reads it.
   - { locale: pt-br, question: Vai chover amanhã em São Paulo?, offTopic: false }
   # A technology the site is about, found below the noise score (eval run of 2026-11-27).
-  - { locale: pt-br, question: Como uso Nix?, offTopic: false }
-  - { locale: en-us, question: How do I use Nix?, offTopic: false }
+  - { locale: pt-br, question: Como usar Nix?, offTopic: false }
+  - { locale: en-us, question: How to use Nix?, offTopic: false }
   - { locale: pt-br, question: quem é o victor?, offTopic: false }
   - { locale: pt-br, question: me fala de você, offTopic: false }
   - { locale: pt-br, question: o que ele faz?, offTopic: false }
@@ -288,31 +288,31 @@ faithfulness:
     sentence: O Victor gerenciou uma central de atendimento com duzentos operadores na Europa.
     grounded: false
   - locale: en-us
-    question: What is my current role?
+    question: What is your current role?
     sentence: I'm an AI Systems Analyst at FAI·UFSCar, where I design and build AI solutions with RAG and LLMs.
     grounded: true
   - locale: en-us
-    question: What is my current role?
+    question: What is your current role?
     sentence: I'm a senior research scientist at Google DeepMind in London.
     grounded: false
   - locale: pt-br
-    question: Qual é o meu cargo atual?
+    question: Qual é o seu cargo atual?
     sentence: Sou Analista de Sistemas de IA na FAI·UFSCar.
     grounded: true
   - locale: pt-br
-    question: Qual é o meu cargo atual?
+    question: Qual é o seu cargo atual?
     sentence: Sou cientista sênior de pesquisa no Google DeepMind em Londres.
     grounded: false
   - locale: pt-br
-    question: Como uso Nix?
+    question: Como você usa Nix?
     sentence: Uso o NixOS em uma estação de trabalho declarativa e reproduzível, com Home Manager.
     grounded: true
   - locale: pt-br
-    question: Quais projetos de RAG construí?
+    question: Que projetos de RAG você construiu?
     sentence: Construí um chatbot RAG pessoal sobre meu vault do Obsidian que cita a nota de cada resposta.
     grounded: true
   - locale: pt-br
-    question: Já trabalhei com suporte técnico?
+    question: Você já trabalhou com suporte técnico?
     sentence: Dei suporte de segundo nível para clientes de um provedor de internet regional.
     grounded: true
 
@@ -324,15 +324,15 @@ faithfulness:
 # number, place or claim) must be dropped.
 uncited:
   - locale: en-us
-    question: Which RAG projects have I built?
+    question: Which RAG projects have you built?
     sentence: Sure, here's what I can tell you about that.
     allowed: true
   - locale: en-us
-    question: Which RAG projects have I built?
+    question: Which RAG projects have you built?
     sentence: In short, a personal RAG chatbot over my Obsidian vault.
     allowed: true
   - locale: en-us
-    question: What is my current role?
+    question: What is your current role?
     sentence: Happy to share more details about any of these if you want.
     allowed: true
   - locale: pt-br
@@ -344,23 +344,23 @@ uncited:
     sentence: Se quiser, posso falar mais sobre algum desses pontos.
     allowed: true
   - locale: en-us
-    question: Which RAG projects have I built?
+    question: Which RAG projects have you built?
     sentence: I also built one for Google in 2019.
     allowed: false
   - locale: en-us
-    question: What is my current role?
+    question: What is your current role?
     sentence: I earn R$ 25.000 per month there.
     allowed: false
   - locale: en-us
-    question: How do I use Nix?
+    question: How do you use Nix?
     sentence: You can find my configuration at github.com/v1cferr/dotfiles.
     allowed: false
   - locale: pt-br
-    question: Qual é o meu cargo atual?
+    question: Qual é o seu cargo atual?
     sentence: Antes disso, trabalhei na Microsoft em Lisboa.
     allowed: false
   - locale: pt-br
-    question: Como uso Nix?
+    question: Como você usa Nix?
     sentence: Também sou mantenedor oficial do Nixpkgs desde 2015.
     allowed: false
 

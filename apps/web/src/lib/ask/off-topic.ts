@@ -14,7 +14,7 @@
  */
 import { fold } from "./small-talk";
 
-/** Words that point at the owner: names, and "you/he/I" in the questions' languages (suggested questions say "my"). */
+/** Words that point at the owner: names, and "you/he/I" in the questions' languages (a visitor may still write "my" for Victor). */
 const OWNER =
   /\b(?:victor|v1c|v1cferr|ferreira|voce|voces|vc|ce|tu|te|teu|tua|teus|tuas|contigo|seu|sua|seus|suas|ele|dele|nele|eu|meu|minha|meus|minhas|mim|comigo|you|your|yours|yourself|he|him|his|himself|i|im|ive|id|my|mine|myself)\b/;
 
