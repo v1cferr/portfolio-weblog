@@ -357,3 +357,58 @@ gestures were adapted instead:
 Every effect plays once, animates only transform, scale, rotation or opacity,
 and stays still under `prefers-reduced-motion` (numbers keep their final value,
 the marker jumps). The Lighthouse budget still gates every change.
+
+## Revision (2026-12-17, Liquid Glass on every page)
+
+PR #220 dressed the home as dark Liquid Glass over a lit hexagonal grid. The
+owner wanted the same palette and the same living background everywhere, light
+and dark, so the home's tokens moved into the global theme
+(`packages/ui/src/styles/globals.css`), the one source now; `home-lambda.css`
+keeps only what is the home's own (its typeface, the hexagon cells, the case
+rows and their diagram). Graphite + sage is retired.
+
+- **Palette:** a neutral graphite page (`#0b0b0d`) or near-white (`#f5f5f5`),
+  never a blue. One accent from the NixOS brand guide, Argentinian Blue
+  `#5fb8f2`, as `--primary`, `--ring` and `--brand` in dark; in light a darker
+  ink of it, `#17527f`, carries text and focus, and `#5fb8f2` stays a fill
+  (`--accent-fill`, with `#0b0b0b` on it). Afghani `#4d6fb7` appears only in
+  gradients. No gold.
+- **Background:** the lit grid in `components/backdrop.tsx`, the house honeycomb
+  in faint blue lines and one soft light drifting over it, moved by transform
+  only. The dot grid and the sage glow are gone. Reduced motion stops the light
+  near the top left; more contrast removes the grid.
+- **Surfaces, three levels:** glass (`.pane`: a thin tint, backdrop blur, a
+  specular rim) on the floating layer only, the header, the chat, outline
+  buttons and list or card headers; the floating tint (`--glass-tint`, 80%) for
+  the header pill and popovers; and a near-solid sheet (`--sheet`, 90%, no blur)
+  for content cards (`.glass` now draws one) and the chat panel. Long text, a
+  post, a career story, an ADR, sits on the opaque reading surface. Reduced
+  transparency, more contrast or no `backdrop-filter` turn every level into an
+  opaque card with a border.
+- **Lanes:** career is the accent; project is teal, study green, writing clay.
+  None is pink, purple, magenta or gold.
+- **Contrast at the brightest point:** every text colour was fitted (×0.97
+  steps, as before) to at least 4.6:1 at the centre of the light and on a lit
+  grid line there, bare, under thin glass, the floating tint and a sheet, and on
+  the card and muted fills. To let `#5fb8f2` itself pass as text in dark, the
+  dark light is a little dimmer than the home's first cut: a 24% glow (was 28%)
+  and lit lines at 12% (was 20%). Light keeps 34% and 40%.
+
+The lowest ratio is the worst of those surfaces, always on the lit line.
+
+| Token          | Light     | Lowest | Dark      | Lowest |
+| -------------- | --------- | ------ | --------- | ------ |
+| page           | `#f5f5f5` |        | `#0b0b0d` |        |
+| card, popover  | `#ffffff` |        | `#141414` |        |
+| muted fill     | `#ebebeb` |        | `#1c1c1c` |        |
+| border         | `#d6d6d6` |        | `#2a2a2a` |        |
+| text           | `#141414` | 11.16  | `#eeeeee` | 8.77   |
+| subtext        | `#4a4a4a` | 5.37   | `#c6c6c6` | 5.96   |
+| accent, career | `#17527f` | 4.99   | `#5fb8f2` | 4.66   |
+| project        | `#0d5c54` | 4.75   | `#4fcbb8` | 5.12   |
+| study          | `#365b21` | 4.75   | `#96cc6e` | 5.41   |
+| writing        | `#883a1a` | 4.77   | `#ed9d70` | 4.68   |
+| destructive    | `#9e221b` | 4.71   | `#f3968b` | 4.63   |
+
+White on `#17527f` is 8.2:1 and `#0b0b0b` on `#5fb8f2` is 9.0:1. Share cards and
+`theme-color` use the same values (the cards in dark).

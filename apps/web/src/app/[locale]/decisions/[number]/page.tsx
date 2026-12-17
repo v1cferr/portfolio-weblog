@@ -127,8 +127,11 @@ export default async function DecisionPage({ params }: PageProps<"/[locale]/deci
 
       {locale !== RECORD_LOCALE && <FallbackNotice requested={locale} actual={RECORD_LOCALE} />}
 
-      <div className="prose-hub [&_code]:[overflow-wrap:anywhere] [&_a]:[overflow-wrap:anywhere]" lang={RECORD_LOCALE}>
-        {body}
+      {/* A long text: on a plain sheet, away from the lit grid (globals.css .reading-surface). */}
+      <div className="reading-surface lg:w-fit">
+        <div className="prose-hub [&_code]:[overflow-wrap:anywhere] [&_a]:[overflow-wrap:anywhere]" lang={RECORD_LOCALE}>
+          {body}
+        </div>
       </div>
     </PageTransition>
   );

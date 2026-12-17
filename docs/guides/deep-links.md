@@ -8,7 +8,7 @@ https://v1cferr.dev/pt-br/setup#mousepad-redragon-alianca
 ```
 
 The page opens with the element just below the floating header, and the element
-glows briefly in the sage accent (a static outline when the visitor reduces
+glows briefly in the blue accent (a static outline when the visitor reduces
 motion). Hovering an element, or tabbing to it, shows a small `#` button that
 copies that URL and puts the fragment in the address bar.
 

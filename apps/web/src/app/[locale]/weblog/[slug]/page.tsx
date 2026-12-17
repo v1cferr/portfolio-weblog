@@ -102,7 +102,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/weblog/[
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumb} />
       <ReadingProgress targetId="post-text" />
-      {/* The text sits on a plain surface, away from the dot grid; on wide screens the contents list takes the gutter. */}
+      {/* The text sits on a plain surface, away from the lit grid; on wide screens the contents list takes the gutter. */}
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start lg:gap-10 xl:gap-14">
         <div className="reading-surface min-w-0">
           <header className="mb-10 max-w-3xl space-y-4">

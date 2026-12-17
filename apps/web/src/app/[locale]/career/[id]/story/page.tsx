@@ -136,8 +136,11 @@ export default async function StoryPage({ params }: PageProps<"/[locale]/career/
 
       {story.isFallback && <FallbackNotice requested={locale} actual={story.locale} />}
 
-      <div className="prose-hub" lang={story.locale}>
-        {body}
+      {/* A long text: on a plain sheet, away from the lit grid (globals.css .reading-surface). */}
+      <div className="reading-surface lg:w-fit">
+        <div className="prose-hub" lang={story.locale}>
+          {body}
+        </div>
       </div>
 
       <footer className="mt-12 max-w-3xl space-y-6 border-t pt-8">

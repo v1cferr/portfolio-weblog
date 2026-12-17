@@ -67,24 +67,24 @@ const FONTS = await Promise.all([
   font("Geist", "Geist-Medium.ttf", 500),
 ]);
 
-/** Graphite + sage (dark), the same values as the .dark tokens in globals.css. */
+/** Graphite and Argentinian Blue (dark), the same values as the .dark tokens in globals.css. */
 const PALETTE = {
-  background: "#0f1112",
-  foreground: "#e6e8e6",
-  muted: "#9aa3a0",
-  faint: "#6b7572",
-  border: "#2a2f30",
-  /** The one accent, sage; the site card (no lane) uses it. */
-  accent: "#7fb8a8",
+  background: "#0b0b0d",
+  foreground: "#eeeeee",
+  muted: "#c6c6c6",
+  faint: "#8a8a8a",
+  border: "#2a2a2a",
+  /** The one accent, Argentinian Blue; the site card (no lane) uses it. */
+  accent: "#5fb8f2",
 };
 
 export type OgLane = "career" | "project" | "study" | "writing";
 
 export const LANE_COLOURS: Record<OgLane, string> = {
-  career: "#7fb8a8",
-  project: "#86a6c8",
-  study: "#d4b07a",
-  writing: "#a9b67e",
+  career: "#5fb8f2",
+  project: "#4fcbb8",
+  study: "#96cc6e",
+  writing: "#ed9d70",
 };
 
 export interface OgCard {
