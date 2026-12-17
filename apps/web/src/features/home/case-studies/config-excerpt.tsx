@@ -21,9 +21,11 @@ export async function ConfigExcerpt({ config, id }: { config: ConfigExcerptData;
         <span>
           {t("caption")} · <code className="font-mono text-xs">{config.file}</code>
         </span>
-        <ExternalLink href={config.source} className="inline-flex min-h-11 items-center gap-1 font-medium underline underline-offset-4">
-          {t("source")} <ArrowUpRightIcon aria-hidden className="size-3.5" />
-        </ExternalLink>
+        {config.source !== undefined && (
+          <ExternalLink href={config.source} className="inline-flex min-h-11 items-center gap-1 font-medium underline underline-offset-4">
+            {t("source")} <ArrowUpRightIcon aria-hidden className="size-3.5" />
+          </ExternalLink>
+        )}
       </figcaption>
       <pre className="overflow-x-auto px-4 py-3 text-xs leading-relaxed sm:text-sm" tabIndex={0}>
         <code>{config.code}</code>
