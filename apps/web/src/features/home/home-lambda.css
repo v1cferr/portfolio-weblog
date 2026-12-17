@@ -1,72 +1,235 @@
 /*
- * The home page, "Geometria λ with a touch of Declarative" (owner,
- * 2026-12-16). Inspired by the NixOS brand guide (brand.nixos.org, CC BY 4.0):
- * its two signature blues, Afghani #4d6fb7 and Argentinian #5fb8f2, its grey
- * ramp and its two blue ramps (hue 264 and 240), Indian Gold as the one accent,
- * for numbers only, and the hexagon and 60° angles the lambda is drawn from.
- * Nothing here is the NixOS logo; that stays in the footer, untouched.
+ * The home page: "Geometria λ", dressed as dark Liquid Glass over a lit
+ * hexagonal grid (owner, 2026-12-17, replacing the navy and gold of
+ * 2026-12-16). Still drawn from the NixOS brand guide (brand.nixos.org, CC BY
+ * 4.0): its two signature blues, Argentinian #5fb8f2 as the ONE accent and
+ * Afghani #4d6fb7 only inside gradients (the V1C mark, the edge of the light),
+ * and the hexagon the lambda is drawn from. Nothing here is the NixOS logo;
+ * that stays in the hero badge and the footer, untouched. Figures are bold, in
+ * the text colour: no gold any more.
  *
  * The page renders `data-home="lambda"` on its wrapper. The colour tokens
- * apply to the whole page while that wrapper is on it (so the header and the
- * footer follow); type and shapes apply to the wrapper. The backgrounds stay
- * on the grey ramp (white, #0b0b0b), never a blue, so the footer's NixOS logo
- * never sits on its own blue. Every text pair keeps at least 4.5:1:
+ * apply to the whole page while that wrapper is on it (so the header, the chat
+ * and the footer follow); type and shapes apply to the wrapper. The page
+ * colour is a neutral graphite or near-white (#0b0b0d, #f5f5f5), never a
+ * blue; the blue comes from the light drifting behind it (see "The lit grid").
  *
- *   light  #15213a on #ffffff 16.0 · on card #f4f7fd 14.9
- *          #555555 on #ffffff 7.5 · on card 7.0
- *          #3b5487 on #ffffff 7.5 (links, labels) · #ffffff on #3b5487 7.5
- *          #8a6e08 on #ffffff 4.9 · on card 4.5 (numbers) · #695205 on cell #e8effc 6.4
- *   dark   #eeeeee on #0b0b0b 17.0 · on card #15213a 13.8
- *          #aeaeae on #0b0b0b 8.9 · on card 7.2
- *          #5fb8f2 on #0b0b0b 9.0 · on card 7.3 · #0b0b0b on #5fb8f2 9.0
- *          #cbaa4b on #0b0b0b 8.8 · on card and cell 7.2 (numbers)
+ * Every text pair keeps at least 4.5:1 at the brightest light position, the
+ * centre of the light (28% of #5fb8f2 over the page in dark, 34% in light),
+ * and on a lit line there (a further 20% in dark, 40% in light):
+ *
+ *                            centre: page · glass · solid    lit line: page · glass · solid
+ *   dark   #eeeeee text            10.0 · 13.6 · 15.4                  6.9 · 12.1 · 15.0
+ *          #c6c6c6 muted            6.8 ·  9.3 · 10.4                  4.7 ·  8.2 · 10.2
+ *          #5fb8f2 accent           5.3 ·  7.3 ·  8.2                  3.7 ·  6.4 ·  8.0
+ *   light  #141414 text            13.4 · 16.3 · 17.9                 11.2 · 15.2 · 17.6
+ *          #4a4a4a muted            6.5 ·  7.8 ·  8.6                  5.4 ·  7.3 ·  8.5
+ *          #17527f accent ink       6.0 ·  7.3 ·  8.0                  5.0 ·  6.8 ·  7.9
+ *
+ * In dark the accent sits on the bare page only as icons and the lead's
+ * underline (3:1 is enough there); as text (labels, the "+" toggles) it is on
+ * glass or a solid surface. #0b0b0b on the #5fb8f2 primary button is 9.0;
+ * #ffffff on #17527f is 8.2. "Glass" is the tint at 60% over the page,
+ * "solid" at 90%.
  */
 
 /* ---- Colour tokens ------------------------------------------------------ */
 
 :root:has([data-home="lambda"]) {
-  --background: #ffffff;
-  --foreground: #15213a;
-  --card: #f4f7fd;
-  --card-foreground: #15213a;
-  --muted: #e8effc;
-  --muted-foreground: #555555;
-  --accent: #e8effc;
-  --accent-foreground: #15213a;
-  --primary: #3b5487;
+  --background: #f5f5f5;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --secondary: #ebebeb;
+  --secondary-foreground: #141414;
+  --muted: #ebebeb;
+  --muted-foreground: #4a4a4a;
+  --accent: #e6f1fa;
+  --accent-foreground: #141414;
+  --primary: #17527f;
   --primary-foreground: #ffffff;
-  --border: #b7cefd;
-  --input: #b7cefd;
-  --ring: #4d6fb7;
-  --lambda-number: #8a6e08;
-  --lambda-number-on-cell: #695205;
-  --lambda-cell: #e8effc;
-  --lambda-cell-edge: #87adfa;
-  --lambda-grid: #4d6fb7;
-  --lambda-grid-alpha: 0.14;
+  --border: #d6d6d6;
+  --input: #8f8f8f;
+  --ring: #17527f;
+  --brand: #17527f;
+  /* The one accent as a fill, with dark text on it in both themes. */
+  --lambda-accent: #5fb8f2;
+  --lambda-on-accent: #0b0b0b;
+  --lambda-cell: #e6f1fa;
+  --lambda-cell-edge: #8fc9f0;
   --lambda-code: #ffffff;
+  /* Surfaces: thin glass for the floating layer, near-solid where text is read. */
+  --lambda-glass: rgb(255 255 255 / 0.6);
+  --lambda-glass-hover: rgb(255 255 255 / 0.75);
+  --lambda-solid: rgb(255 255 255 / 0.9);
+  /* The lit grid: lines everywhere at --lambda-grid-rest, and up to --lambda-grid-lit under the light. */
+  --lambda-light: rgb(95 184 242 / 0.34);
+  --lambda-light-edge: rgb(77 111 183 / 0.12);
+  --lambda-grid-rest: 0.06;
+  --lambda-grid-lit: 0.4;
+  /* The specular edge: light catching the top left of a pane, fading along its sides. */
+  --lambda-rim: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.95),
+    rgb(255 255 255 / 0.35) 35%,
+    rgb(20 20 20 / 0.06) 70%,
+    rgb(20 20 20 / 0.1)
+  );
+  --lambda-glass-shadow: 0 1px 2px rgb(20 20 20 / 0.05), 0 10px 30px -12px rgb(23 82 127 / 0.28);
+  /* The site's floating glass (header, chat launcher): the same material, kept at 80% so text scrolling under the
+     header never shows through sharp where a browser skips backdrop-filter (the lesson of 2026-12-10). */
+  --glass-tint: rgb(255 255 255 / 0.8);
+  --glass-tint-hover: rgb(255 255 255 / 0.88);
+  --glass-sheen: rgb(255 255 255 / 0.5);
+  --glass-rim: var(--lambda-rim);
+  --glass-shadow: var(--lambda-glass-shadow);
+  --glass-shadow-hover: 0 1px 2px rgb(20 20 20 / 0.06), 0 14px 36px -12px rgb(23 82 127 / 0.34);
 }
 .dark:has([data-home="lambda"]) {
-  --background: #0b0b0b;
+  --background: #0b0b0d;
   --foreground: #eeeeee;
-  --card: #101a2e;
+  --card: #141414;
   --card-foreground: #eeeeee;
-  --muted: #15213a;
-  --muted-foreground: #aeaeae;
-  --accent: #15213a;
+  --popover: #141414;
+  --popover-foreground: #eeeeee;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #eeeeee;
+  --muted: #1c1c1c;
+  --muted-foreground: #c6c6c6;
+  --accent: #1c1c1c;
   --accent-foreground: #eeeeee;
   --primary: #5fb8f2;
   --primary-foreground: #0b0b0b;
-  --border: #28395f;
-  --input: #28395f;
+  --border: #2a2a2a;
+  --input: #5c5c5c;
   --ring: #5fb8f2;
-  --lambda-number: #cbaa4b;
-  --lambda-number-on-cell: #cbaa4b;
-  --lambda-cell: #15213a;
-  --lambda-cell-edge: #3b5487;
-  --lambda-grid: #5fb8f2;
-  --lambda-grid-alpha: 0.12;
-  --lambda-code: #050b18;
+  --brand: #5fb8f2;
+  --lambda-cell: #1c1c1c;
+  --lambda-cell-edge: #2f6a91;
+  --lambda-code: #0b0b0b;
+  --lambda-glass: rgb(20 20 20 / 0.6);
+  --lambda-glass-hover: rgb(28 28 28 / 0.72);
+  --lambda-solid: rgb(20 20 20 / 0.9);
+  --lambda-light: rgb(95 184 242 / 0.28);
+  --lambda-light-edge: rgb(77 111 183 / 0.12);
+  --lambda-grid-rest: 0.05;
+  --lambda-grid-lit: 0.2;
+  --lambda-rim: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.4),
+    rgb(255 255 255 / 0.08) 35%,
+    rgb(255 255 255 / 0.03) 70%,
+    rgb(255 255 255 / 0.14)
+  );
+  --lambda-glass-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 40px -12px rgb(0 0 0 / 0.7);
+  --glass-tint: rgb(20 20 20 / 0.8);
+  --glass-tint-hover: rgb(28 28 28 / 0.88);
+  --glass-sheen: rgb(255 255 255 / 0.06);
+  --glass-shadow: var(--lambda-glass-shadow);
+  --glass-shadow-hover: 0 1px 2px rgb(0 0 0 / 0.35), 0 18px 48px -12px rgb(0 0 0 / 0.75);
+}
+
+/* ---- The lit grid ----------------------------------------------------- */
+
+/*
+ * The background (owner, 2026-12-17, option C): the house honeycomb (pointy
+ * top, side 14, the 60° geometry of the NixOS lambda) in thin Argentinian
+ * Blue lines over the whole page, almost invisible, and one soft blue light
+ * that drifts across it and lights the lines it passes over.
+ *
+ * The parts live in the site's Backdrop (components/backdrop.tsx), hidden
+ * by default and shown only while this page is on screen; the sage glow and
+ * the dot grid step aside for them. The light is one element moved with
+ * transform only (compositor work, no paint per frame): its background is
+ * the glow, a radial mask fades its edge, and inside it a second copy of the
+ * grid, at full strength, moves the opposite way, so the lines stay still
+ * while the light passes over them. Still, near the hero, under reduced
+ * motion; gone under more contrast.
+ */
+:root:has([data-home="lambda"]) [data-backdrop="lit"] {
+  display: block;
+}
+:root:has([data-home="lambda"]) :is([data-backdrop="glow"], [data-backdrop="dots"]) {
+  display: none;
+}
+[data-backdrop="lit"] {
+  --lit-w: 64vmax;
+  --lit-h: 48vmax;
+  /* Where the light rests (and where it starts): its centre near the hero's name. */
+  --lit-x: calc(30vw - 32vmax);
+  --lit-y: calc(22vh - 24vmax);
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+[data-backdrop="lit"] [data-lit="grid"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: var(--lambda-grid-rest);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24.249' height='42' viewBox='0 0 24.249 42'%3E%3Cpath fill='none' stroke='%235fb8f2' stroke-width='1' d='M0 -14L12.12 -7L12.12 7L0 14L-12.12 7L-12.12 -7Z M24.25 -14L36.37 -7L36.37 7L24.25 14L12.12 7L12.12 -7Z M12.12 7L24.25 14L24.25 28L12.12 35L0 28L0 14Z M0 28L12.12 35L12.12 49L0 56L-12.12 49L-12.12 35Z M24.25 28L36.37 35L36.37 49L24.25 56L12.12 49L12.12 35Z'/%3E%3C/svg%3E");
+  background-size: 24.249px 42px;
+}
+[data-backdrop="lit"] [data-lit="light"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--lit-w);
+  height: var(--lit-h);
+  background: radial-gradient(closest-side, var(--lambda-light), var(--lambda-light-edge) 60%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent);
+  mask-image: radial-gradient(closest-side, #000 25%, transparent);
+  transform: translate3d(var(--lit-x), var(--lit-y), 0);
+  will-change: transform;
+}
+/* The lit copy of the grid: undoes the light's move, so it lines up with the resting grid. */
+[data-backdrop="lit"] [data-lit="light"] [data-lit="grid"] {
+  opacity: var(--lambda-grid-lit);
+  transform: translate3d(calc(-1 * var(--lit-x)), calc(-1 * var(--lit-y)), 0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-backdrop="lit"] [data-lit="light"] {
+    animation: lambda-light 18s ease-in-out infinite alternate;
+  }
+  [data-backdrop="lit"] [data-lit="light"] [data-lit="grid"] {
+    animation: lambda-light-undo 18s ease-in-out infinite alternate;
+  }
+}
+/* From the hero, across to the right, then down the page: the centre stays inside the viewport. */
+@keyframes lambda-light {
+  0% {
+    transform: translate3d(var(--lit-x), var(--lit-y), 0);
+  }
+  50% {
+    transform: translate3d(calc(75vw - 32vmax), calc(30vh - 24vmax), 0);
+  }
+  100% {
+    transform: translate3d(calc(50vw - 32vmax), calc(75vh - 24vmax), 0);
+  }
+}
+@keyframes lambda-light-undo {
+  0% {
+    transform: translate3d(calc(-1 * var(--lit-x)), calc(-1 * var(--lit-y)), 0);
+  }
+  50% {
+    transform: translate3d(calc(32vmax - 75vw), calc(24vmax - 30vh), 0);
+  }
+  100% {
+    transform: translate3d(calc(32vmax - 50vw), calc(24vmax - 75vh), 0);
+  }
+}
+@media (prefers-contrast: more) {
+  :root:has([data-home="lambda"]) [data-backdrop="lit"] {
+    display: none;
+  }
 }
 
 /* ---- Type ------------------------------------------------------------- */
@@ -78,48 +241,18 @@
   font-family: var(--font-lambda), ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
 }
-/* Numbers and code only: the mono face, and the one accent for figures. */
+/* Figures and code only: the mono face, bold, in the text colour. */
 [data-home="lambda"] .lambda-number {
   font-family: var(--font-mono);
-  color: var(--lambda-number);
-  font-weight: 600;
+  color: var(--foreground);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-}
-
-/* ---- The hex grid: behind the hero only, fading out ------------------- */
-
-/*
- * A pointy-top honeycomb (side 14, 60° and 120° angles only), as a mask so
- * the theme picks its ink. It sits behind the hero's top right corner and
- * fades to nothing, so it reads as a texture and never as wallpaper.
- */
-[data-home="lambda"] .lambda-hero {
-  position: relative;
-  isolation: isolate;
-}
-[data-home="lambda"] .lambda-hero::before {
-  content: "";
-  position: absolute;
-  inset: -3rem 0 auto 35%;
-  height: 26rem;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--lambda-grid);
-  opacity: var(--lambda-grid-alpha);
-  mask-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24.249' height='42' viewBox='0 0 24.249 42'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1' d='M0 -14L12.12 -7L12.12 7L0 14L-12.12 7L-12.12 -7Z M24.25 -14L36.37 -7L36.37 7L24.25 14L12.12 7L12.12 -7Z M12.12 7L24.25 14L24.25 28L12.12 35L0 28L0 14Z M0 28L12.12 35L12.12 49L0 56L-12.12 49L-12.12 35Z M24.25 28L36.37 35L36.37 49L24.25 56L12.12 49L12.12 35Z'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 60% 70% at 70% 35%, #000 0%, transparent 75%);
-  mask-size:
-    24.249px 42px,
-    100% 100%;
-  mask-repeat: repeat, no-repeat;
-  mask-composite: intersect;
 }
 
 /* The lead's claim: underlined in Argentinian Blue, at the lambda's slant. */
 [data-home="lambda"] .home-lead-mark {
   text-decoration: underline;
-  text-decoration-color: #5fb8f2;
+  text-decoration-color: var(--lambda-accent);
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
 }
@@ -141,22 +274,83 @@
   aspect-ratio: 0.866;
   background: var(--lambda-cell);
 }
-/* The cell is a shade darker than the card, so its figure takes the gold one step deeper. */
-[data-home="lambda"] .lambda-hex .lambda-number {
-  color: var(--lambda-number-on-cell);
+/* ---- Glass: one level, on the floating layer only ---------------------- */
+
+/*
+ * Liquid Glass, the CSS part of it: a thin tint, a backdrop blur with
+ * saturation, a 1px specular edge (a gradient border, so no extra element)
+ * and a soft shadow. Only the floating layer gets it: the header pill and the
+ * chat launcher (.glass-float, retuned by the tokens above), the hero and case
+ * buttons, and the case-study rows while closed. Text that is read, an open
+ * case's story, the chat's messages, sits on a near-solid surface (90%) or
+ * the page. No SVG refraction: it only works in Chromium.
+ */
+[data-home="lambda"] :is(.case-card, .lambda-hero [data-slot="button"], .case-card [data-slot="button"]) {
+  position: relative;
+  border: 1px solid transparent;
+  background: var(--lambda-glass);
+  box-shadow: var(--lambda-glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+}
+@media (hover: hover) {
+  [data-home="lambda"] :is(.lambda-hero [data-slot="button"], .case-card [data-slot="button"]):hover {
+    background: var(--lambda-glass-hover);
+  }
+}
+/* The specular edge, a hairline drawn on ::after and masked to the border, so it takes no space. */
+[data-home="lambda"] :is(.case-card, .lambda-hero [data-slot="button"], .case-card [data-slot="button"])::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--lambda-rim);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* The primary button is the one accent, as tinted glass, with dark text on it. */
+[data-home="lambda"] :is(.lambda-hero, .case-card) [data-slot="button"][data-variant="default"] {
+  color: var(--lambda-on-accent);
+  background: rgb(95 184 242 / 0.92);
+}
+@media (hover: hover) {
+  [data-home="lambda"] :is(.lambda-hero, .case-card) [data-slot="button"][data-variant="default"]:hover {
+    background: rgb(95 184 242);
+  }
+}
+[data-home="lambda"] :is(.lambda-hero, .case-card) [data-slot="button"]:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+/* The chat panel holds the conversation: near-solid, still frosted at the edges of what shows through. */
+:root:has([data-home="lambda"]) #ask-dock.glass-float {
+  background-color: var(--lambda-solid);
 }
 
 /* ---- Case studies ----------------------------------------------------- */
 
 [data-home="lambda"] .case-card {
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--card);
-  transition: border-color 160ms ease;
+  border-radius: 0.875rem;
+  transition:
+    box-shadow 160ms ease,
+    background 160ms ease;
 }
-[data-home="lambda"] .case-card:hover,
+@media (hover: hover) {
+  [data-home="lambda"] .case-card:hover {
+    background: var(--lambda-glass-hover);
+  }
+}
+/* Open, the row turns into a near-solid sheet: the story is read, never on thin glass. */
 [data-home="lambda"] .case-card:has(details[open]) {
   border-color: var(--ring);
+  background: var(--lambda-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 [data-home="lambda"] .case-card summary {
   list-style: none;
@@ -186,7 +380,7 @@
 
 [data-home="lambda"] .lambda-config {
   border: 1px solid var(--border);
-  border-left: 3px solid #4d6fb7;
+  border-left: 3px solid var(--lambda-accent);
   border-radius: 0.375rem;
   background: var(--lambda-code);
 }
@@ -198,8 +392,8 @@
 
 [data-home="lambda"] .case-diagram-node {
   border: 1px solid var(--border);
-  border-radius: 0.375rem;
-  background: var(--background);
+  border-radius: 0.5rem;
+  background: var(--card);
 }
 [data-home="lambda"] .case-diagram-node summary {
   list-style: none;
@@ -257,8 +451,7 @@
 
 [data-home="lambda"] .hub-link {
   border: 1px solid var(--border);
-  border-radius: 0.375rem;
-  background: var(--card);
+  background: var(--lambda-solid);
 }
 [data-home="lambda"] .hub-link:hover {
   border-color: var(--ring);
@@ -271,5 +464,62 @@
   }
   [data-home="lambda"] .case-diagram-stage:has(:hover, :focus-visible) .case-diagram-stroke {
     animation: none;
+  }
+}
+
+/*
+ * Solid when asked, or when the browser cannot blur: reduced transparency,
+ * more contrast, or no backdrop-filter at all turn every pane of glass into
+ * an opaque card with a plain border, and the chrome follows (globals.css
+ * already does it for .glass-float on reduced transparency and no blur).
+ */
+@media (prefers-reduced-transparency: reduce) {
+  [data-home="lambda"] :is(.case-card, .lambda-hero [data-slot="button"], .case-card [data-slot="button"]),
+  [data-home="lambda"] .case-card:hover,
+  [data-home="lambda"] .hub-link {
+    border-color: var(--border);
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-home="lambda"] :is(.lambda-hero, .case-card) [data-slot="button"][data-variant="default"] {
+    border-color: transparent;
+    background: var(--lambda-accent);
+  }
+  :root:has([data-home="lambda"]) #ask-dock.glass-float {
+    background-color: var(--card);
+  }
+  [data-home="lambda"] :is(.case-card, .lambda-hero [data-slot="button"], .case-card [data-slot="button"])::after {
+    content: none;
+  }
+}
+@media (prefers-contrast: more) {
+  [data-home="lambda"] :is(.case-card, .lambda-hero [data-slot="button"], .case-card [data-slot="button"]),
+  [data-home="lambda"] .case-card:hover,
+  [data-home="lambda"] .hub-link {
+    border-color: var(--foreground);
+    background: var(--card);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-home="lambda"] :is(.lambda-hero, .case-card) [data-slot="button"][data-variant="default"] {
+    border-color: var(--foreground);
+    background: var(--lambda-accent);
+  }
+  :root:has([data-home="lambda"]) .glass-float {
+    background-color: var(--card);
+    border: 1px solid var(--foreground);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root:has([data-home="lambda"]) .glass-float::after,
+  [data-home="lambda"] :is(.case-card, .lambda-hero [data-slot="button"], .case-card [data-slot="button"])::after {
+    content: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-home="lambda"] :is(.case-card, .lambda-hero [data-slot="button"], .case-card [data-slot="button"]) {
+    background: var(--lambda-solid);
   }
 }

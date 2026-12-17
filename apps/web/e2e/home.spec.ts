@@ -160,6 +160,95 @@ test.describe("Geometria λ", () => {
   });
 });
 
+test.describe("Liquid Glass", () => {
+  /** Emulates a media feature Playwright has no option for (both projects run Chromium). */
+  async function emulate(page: Page, name: string, value: string) {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setEmulatedMedia", { features: [{ name, value }] });
+  }
+
+  test("figures are bold and in the text colour, no gold", async ({ page }) => {
+    await page.goto("/en-us");
+    const figure = page.locator("[data-case] [data-result] .lambda-number").first();
+    const [colour, weight, text] = await figure.evaluate((element) => [
+      getComputedStyle(element).color,
+      getComputedStyle(element).fontWeight,
+      getComputedStyle(document.body).color,
+    ]);
+    expect(colour).toBe(text);
+    expect(Number(weight)).toBeGreaterThanOrEqual(700);
+  });
+
+  test("a lit hex grid: one light drifts over it on the home only, and rests near the hero with reduced motion", async ({ page }) => {
+    await page.goto("/en-us");
+    const lit = page.locator('[data-backdrop="lit"]');
+    await expect(lit).toBeVisible();
+    await expect(page.locator('[data-backdrop="dots"]')).toBeHidden();
+    const light = lit.locator('[data-lit="light"]');
+    const animation = () => light.evaluate((element) => getComputedStyle(element).animationName);
+    expect(await animation()).toBe("lambda-light");
+    // The lit copy of the grid moves the other way, so its lines stay where the resting grid's are.
+    expect(await light.locator('[data-lit="grid"]').evaluate((element) => getComputedStyle(element).animationName)).toBe(
+      "lambda-light-undo"
+    );
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    expect(await animation()).toBe("none");
+    const box = await light.boundingBox();
+    const viewport = page.viewportSize();
+    expect(box).not.toBeNull();
+    if (box !== null && viewport !== null) {
+      // At rest its centre is in the top half of the first screen, near the hero.
+      expect(box.y + box.height / 2).toBeLessThan(viewport.height / 2);
+      expect(box.x + box.width / 2).toBeGreaterThan(0);
+    }
+
+    await page.goto("/en-us/now");
+    await expect(lit).toBeHidden();
+  });
+
+  test("closed case rows are glass; an open one is a near-solid sheet", async ({ page }) => {
+    // No transitions, so the computed surface is the end state.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/en-us");
+    const row = page.locator("[data-case]").first();
+    const surface = () =>
+      row.evaluate((element) => {
+        const style = getComputedStyle(element);
+        const alpha = /rgba?\([^)]*?,\s*([\d.]+)\)$/.exec(style.backgroundColor)?.[1];
+        return { blur: style.backdropFilter, alpha: alpha === undefined ? 1 : Number(alpha) };
+      });
+    const closed = await surface();
+    expect(closed.blur).toContain("blur");
+    await row.locator("summary").first().click();
+    const open = await surface();
+    expect(open.blur).toBe("none");
+    expect(open.alpha).toBeGreaterThanOrEqual(0.88);
+  });
+
+  for (const [name, value] of [
+    ["prefers-reduced-transparency", "reduce"],
+    ["prefers-contrast", "more"],
+  ] as const) {
+    test(`${name}: ${value} turns the glass solid`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/en-us");
+      await emulate(page, name, value);
+      for (const selector of ["[data-case]", "header .glass-float"]) {
+        const style = await page
+          .locator(selector)
+          .first()
+          .evaluate((element) => ({
+            blur: getComputedStyle(element).backdropFilter,
+            background: getComputedStyle(element).backgroundColor,
+          }));
+        expect(style.blur, selector).toBe("none");
+        expect(style.background, selector).not.toMatch(/rgba\(.*,\s*0\.\d+\)$/);
+      }
+    });
+  }
+});
+
 test.describe("hub index", () => {
   test("short labels that lead to their pages", async ({ page }) => {
     await page.goto("/en-us");
