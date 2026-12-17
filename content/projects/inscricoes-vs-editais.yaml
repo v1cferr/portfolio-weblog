@@ -64,7 +64,7 @@ proof:
 description:
   en-us: >-
     It has two halves: a document classification pipeline built on WebSensors, from ICMC-USP,
-    and the code around it that João Pedro da Silva and I wrote. A job watches the Google Drive
+    and the code around it that JP and I wrote. A job watches the Google Drive
     folder of each call every ten minutes for applications sent through Google Forms, waits for a
     candidate's attachments to arrive together and tells copied files from real applications
     through the Drive Activity API. During office hours it only queues the work, so the GPU stays
@@ -85,7 +85,7 @@ description:
     Docker image. Built with coding agents (Claude Code) and reviewed by us.
   pt-br: >-
     Tem duas metades: um pipeline de classificação de documentos feito sobre o WebSensors, do
-    ICMC-USP, e o código em volta dele, que eu e o João Pedro da Silva escrevemos. Um job olha a
+    ICMC-USP, e o código em volta dele, que eu e o JP escrevemos. Um job olha a
     cada dez minutos a pasta do Google Drive de cada edital atrás de inscrições do Google Forms,
     espera os anexos de um candidato chegarem juntos e separa arquivos copiados de inscrições de
     verdade pela Drive Activity API. No expediente ele só monta a fila, para a GPU ficar livre para
@@ -105,7 +105,7 @@ description:
     a classificação de documentos foi de 61,9% para 74,1% de acurácia. Dev, homologação e produção rodam da mesma imagem
     Docker. Feito com agentes de código (Claude Code) e revisado por nós.
 collaborators:
-  - name: João Pedro da Silva
+  - name: JP
     url: "https://www.linkedin.com/in/jo%C3%A3o-pedro-silva-754613196/"
     # From his LinkedIn (2026-12-12); he agreed to appear with photo and role.
     role: { en-us: "Systems Analyst, AI", pt-br: "Analista de Sistemas, IA" }
@@ -113,7 +113,7 @@ collaborators:
       src: /people/joao-pedro-silva.jpg
       width: 349
       height: 349
-      alt: { en-us: João Pedro da Silva, pt-br: João Pedro da Silva }
+      alt: { en-us: JP, pt-br: JP }
 # Stack read from the source on 2026-12-09, full list approved by the owner; rustfs, mlflow and
 # rabbitmq added on 2026-12-13 from the manifests and the GPU queue
 technologies: [python, docling, litellm, ollama, s3, rustfs, rabbitmq, mlflow, google-drive, grafana, docker]

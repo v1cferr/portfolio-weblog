@@ -37,6 +37,7 @@ import { DateRange, PartialDate } from "@/components/date-range";
 import { FallbackNotice } from "@/components/fallback-notice";
 import { ContentLinkIcon, GITHUB_MARK, Icon } from "@/components/icon";
 import { MediaGallery } from "@/components/media-gallery";
+import { PeopleText } from "@/components/people-text";
 import { Morph } from "@/components/morph";
 import { RelatedContent } from "@/components/related-content";
 import { SourceLink } from "@/components/source-link";
@@ -199,7 +200,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               <h1 className="w-fit font-display text-4xl font-semibold tracking-tight md:text-5xl">{project.title}</h1>
             </Morph>
             <p className="text-xl text-pretty" lang={summary.locale}>
-              {summary.value}
+              <PeopleText text={summary.value} people={project.collaborators} />
             </p>
             <SourceLink file={content.getSourceFile(id)} />
           </header>
@@ -235,7 +236,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             <div className="space-y-10">
               {description && (
                 <p className="text-lg leading-relaxed" lang={description.locale}>
-                  {description.value}
+                  <PeopleText text={description.value} people={project.collaborators} />
                 </p>
               )}
               <CaseStudyDeepDive
@@ -262,12 +263,14 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                     <IconChip icon={TargetIcon} size="sm" />
                     {t("problem")}
                   </h2>
-                  <p lang={problem.locale}>{problem.value}</p>
+                  <p lang={problem.locale}>
+                    <PeopleText text={problem.value} people={project.collaborators} />
+                  </p>
                 </section>
               )}
               {description && (
                 <p className="text-lg leading-relaxed" lang={description.locale}>
-                  {description.value}
+                  <PeopleText text={description.value} people={project.collaborators} />
                 </p>
               )}
               {learnings && (

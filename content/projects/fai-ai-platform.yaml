@@ -102,7 +102,7 @@ technologies:
 skills: [ai-systems]
 experiences: [fai-ufscar-2026]
 collaborators:
-  - name: João Pedro da Silva
+  - name: JP
     url: "https://www.linkedin.com/in/jo%C3%A3o-pedro-silva-754613196/"
     # From his LinkedIn (2026-12-12); he agreed to appear with photo and role.
     role: { en-us: "Systems Analyst, AI", pt-br: "Analista de Sistemas, IA" }
@@ -110,4 +110,4 @@ collaborators:
       src: /people/joao-pedro-silva.jpg
       width: 349
       height: 349
-      alt: { en-us: João Pedro da Silva, pt-br: João Pedro da Silva }
+      alt: { en-us: JP, pt-br: JP }

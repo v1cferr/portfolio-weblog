@@ -16,8 +16,8 @@ media:
     width: 2400
     height: 1500
     alt:
-      en-us: "Architecture diagram of Mira: documents go through Apache Tika, an agent with tool calling writes a briefing, a planner makes a slide plan, a plan review (added by João Pedro) comes before a copywriter and a deterministic build that outputs a self-contained HTML deck with a live preview over SSE; models: Ollama by default, or Claude, OpenAI and Gemini with your own key"
-      pt-br: "Diagrama de arquitetura do Mira: os documentos passam pelo Apache Tika, um agente com tool calling escreve um briefing, um planner faz o plano de slides, uma revisão do plano (do João Pedro) vem antes do copywriter e do build determinístico, que gera um deck HTML autocontido com preview ao vivo por SSE; modelos: Ollama por padrão, ou Claude, OpenAI e Gemini com a sua chave"
+      en-us: "Architecture diagram of Mira: documents go through Apache Tika, an agent with tool calling writes a briefing, a planner makes a slide plan, a plan review (added by JP) comes before a copywriter and a deterministic build that outputs a self-contained HTML deck with a live preview over SSE; models: Ollama by default, or Claude, OpenAI and Gemini with your own key"
+      pt-br: "Diagrama de arquitetura do Mira: os documentos passam pelo Apache Tika, um agente com tool calling escreve um briefing, um planner faz o plano de slides, uma revisão do plano (do JP) vem antes do copywriter e do build determinístico, que gera um deck HTML autocontido com preview ao vivo por SSE; modelos: Ollama por padrão, ou Claude, OpenAI e Gemini com a sua chave"
     caption:
       en-us: "How documents become a deck. Architecture only."
       pt-br: "Como os documentos viram um deck. Só a arquitetura."
@@ -46,7 +46,7 @@ description:
     turns it into a slide plan with structured output, a copywriter fills it in, and a
     deterministic build draws the deck from a few animation blueprints, with the live preview
     streamed over SSE. I built that base, running free and local on Ollama by default, with
-    end-to-end tests and Docker. João Pedro da Silva added Claude, OpenAI and Gemini with your
+    end-to-end tests and Docker. JP added Claude, OpenAI and Gemini with your
     own key, the richer D3 deck, deterministic deck actions and a plan review before anything
     is drawn. Paused since September. Built with coding agents (Claude Code) and reviewed by
     us; inspired by sandeco's MIRA, whose animation templates it adapts.
@@ -56,7 +56,7 @@ description:
     um planner o transforma num plano de slides com saída estruturada, um copywriter preenche,
     e um build determinístico desenha o deck a partir de alguns modelos de animação, com o
     preview ao vivo por SSE. Essa base é minha, rodando local e de graça no Ollama por padrão,
-    com testes de ponta a ponta e Docker. O João Pedro da Silva acrescentou Claude, OpenAI e
+    com testes de ponta a ponta e Docker. O JP acrescentou Claude, OpenAI e
     Gemini com a sua chave, o deck mais rico em D3, ações determinísticas no deck e a revisão
     do plano antes de desenhar. Pausado desde setembro. Feito com agentes de código (Claude
     Code) e revisado por nós; inspirado no MIRA do sandeco, cujos templates de animação ele
@@ -65,7 +65,7 @@ technologies: [javascript, nodejs, d3, threejs, apache-tika, ollama, anthropic-a
 skills: [ai-systems]
 experiences: [fai-ufscar-2026]
 collaborators:
-  - name: João Pedro da Silva
+  - name: JP
     url: "https://www.linkedin.com/in/jo%C3%A3o-pedro-silva-754613196/"
     # From his LinkedIn (2026-12-12); he agreed to appear with photo and role.
     role: { en-us: "Systems Analyst, AI", pt-br: "Analista de Sistemas, IA" }
@@ -73,6 +73,6 @@ collaborators:
       src: /people/joao-pedro-silva.jpg
       width: 349
       height: 349
-      alt: { en-us: João Pedro da Silva, pt-br: João Pedro da Silva }
+      alt: { en-us: JP, pt-br: JP }
 sources:
   - { title: "MIRA (mira-animator)", publisher: sandeco, url: "https://github.com/sandeco/mira-animator" }
