@@ -75,7 +75,7 @@ export default async function CvPage() {
           <h2 id="on-the-site" className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
             {t("onTheSite")}
           </h2>
-          <ul className="divide-y rounded-2xl border">
+          <ul className="sheet divide-y rounded-2xl border">
             {ON_THE_SITE.map(({ href, key }) => (
               <li key={key}>
                 <Link
