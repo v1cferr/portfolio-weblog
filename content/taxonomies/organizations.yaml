@@ -21,6 +21,7 @@
 # (owner-provided, 2026-11-23).
 - id: vip-telecom
   name: VIP Telecom (Giga+)
+  shortName: VIP Telecom
   kind: company
   url: https://www.gigamaisfibra.com.br/vip-telecom/
   logo: /company-logos/vip-telecom.png
@@ -185,6 +186,7 @@
 # volunteered.
 - id: prefeitura-sao-carlos
   name: Prefeitura Municipal de São Carlos
+  shortName: Prefeitura de São Carlos
   kind: government
   url: https://www.saocarlos.sp.gov.br/
   location: São Carlos, SP, Brazil

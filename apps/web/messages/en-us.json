@@ -65,17 +65,17 @@
     "title": "Ask about my work",
     "description": "Answers come only from this site's pages, with links to them.",
     "aboutLabel": "About these answers",
-    "placeholder": "Ask about my work…",
+    "placeholder": "E.g. What does Victor do today?",
     "submit": "Ask",
     "stop": "Stop",
     "clear": "New conversation",
     "counter": "{count} of {max} characters",
     "suggestionsTitle": "Try asking",
     "suggestions": {
-      "role": "What is my current role?",
-      "nix": "How do I use Nix?",
-      "rag": "Which RAG projects have I built?",
-      "security": "What security experience do I have?"
+      "role": "What is Victor's current role?",
+      "nix": "How does Victor use Nix?",
+      "rag": "Which RAG projects have you built?",
+      "security": "What security experience does Victor have?"
     },
     "you": "You asked",
     "aiLabel": "AI, on my behalf",
@@ -133,7 +133,7 @@
     "minimize": "Minimize",
     "pageSuggestion": {
       "project": "What problem does {title} solve?",
-      "career": "What did I do at {org}?"
+      "career": "What did Victor do at {org}?"
     }
   },
   "Common": {
@@ -194,7 +194,7 @@
     "cv": "CV",
     "available": "Open to work",
     "askLabel": "Ask a question about me",
-    "askPlaceholder": "Ask anything about me…",
+    "askPlaceholder": "E.g. Who is Victor?",
     "askSubmit": "Ask",
     "startHere": {
       "title": "Start here",
@@ -223,7 +223,6 @@
       "label": "At a glance",
       "organizations": "Where I've worked",
       "facts": "Facts from this site's content",
-      "since": "working since {year}",
       "projects": "{count, plural, one {# project} other {# projects}}",
       "decisions": "{count, plural, one {# recorded decision} other {# recorded decisions}}",
       "howBuilt": "How this site was made"
@@ -252,7 +251,7 @@
         "result": "Result"
       },
       "ask": "Ask my AI about this project",
-      "askQuestion": "What did I do in {title}?"
+      "askQuestion": "What did Victor build in {title}?"
     },
     "hub": {
       "title": "The rest of the hub",

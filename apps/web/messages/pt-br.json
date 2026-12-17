@@ -65,17 +65,17 @@
     "title": "Pergunte sobre o meu trabalho",
     "description": "As respostas vêm apenas das páginas deste site, com links para elas.",
     "aboutLabel": "Sobre estas respostas",
-    "placeholder": "Pergunte sobre o meu trabalho…",
+    "placeholder": "Ex.: O que o Victor faz hoje?",
     "submit": "Perguntar",
     "stop": "Parar",
     "clear": "Nova conversa",
     "counter": "{count} de {max} caracteres",
     "suggestionsTitle": "Experimente perguntar",
     "suggestions": {
-      "role": "Qual é o meu cargo atual?",
-      "nix": "Como uso Nix?",
-      "rag": "Quais projetos de RAG construí?",
-      "security": "Que experiência tenho com segurança?"
+      "role": "Qual é o cargo atual do Victor?",
+      "nix": "Como o Victor usa Nix?",
+      "rag": "Que projetos de RAG você construiu?",
+      "security": "Que experiência o Victor tem com segurança?"
     },
     "you": "Você perguntou",
     "aiLabel": "IA, em meu nome",
@@ -133,7 +133,7 @@
     "minimize": "Minimizar",
     "pageSuggestion": {
       "project": "Que problema o {title} resolve?",
-      "career": "O que fiz na {org}?"
+      "career": "O que o Victor fez na {org}?"
     }
   },
   "Common": {
@@ -194,7 +194,7 @@
     "cv": "CV",
     "available": "Aberto a oportunidades",
     "askLabel": "Faça uma pergunta sobre mim",
-    "askPlaceholder": "Pergunte algo sobre mim…",
+    "askPlaceholder": "Ex.: Quem é o Victor?",
     "askSubmit": "Perguntar",
     "startHere": {
       "title": "Comece por aqui",
@@ -223,7 +223,6 @@
       "label": "Em resumo",
       "organizations": "Onde trabalhei",
       "facts": "Fatos do conteúdo deste site",
-      "since": "trabalhando desde {year}",
       "projects": "{count, plural, one {# projeto} other {# projetos}}",
       "decisions": "{count, plural, one {# decisão registrada} other {# decisões registradas}}",
       "howBuilt": "Como este site foi feito"
@@ -252,7 +251,7 @@
         "result": "Resultado"
       },
       "ask": "Perguntar à IA sobre este projeto",
-      "askQuestion": "O que eu fiz em {title}?"
+      "askQuestion": "O que o Victor fez em {title}?"
     },
     "hub": {
       "title": "O resto do hub",

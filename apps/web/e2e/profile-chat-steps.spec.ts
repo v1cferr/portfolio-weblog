@@ -70,7 +70,7 @@ async function askCurrentRole(page: Page) {
   await page.goto("/en-us");
   await page.getByTestId("ask-launcher").click();
   const dialog = dock(page);
-  await dialog.getByRole("button", { name: "What is my current role?" }).click();
+  await dialog.getByRole("button", { name: "What is Victor's current role?" }).click();
   return dialog;
 }
 
@@ -206,7 +206,7 @@ test.describe("profile chat notes behind an i", () => {
     await page.goto("/en-us");
     await page.getByTestId("ask-launcher").click();
     const dialog = dock(page);
-    await expect(dialog.getByRole("button", { name: "What is my current role?" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "What is Victor's current role?" })).toBeVisible();
     await expect(dialog).not.toContainText("Don't type personal data");
     await expect(dialog).not.toContainText("Answers come only from this site's pages");
     await dialog.getByRole("button", { name: "About these answers" }).click();
@@ -236,7 +236,7 @@ test.describe("profile chat notes behind an i", () => {
     await page.goto("/pt-br");
     await page.getByTestId("ask-launcher").click();
     const dialog = page.getByRole("dialog", { name: "Pergunte sobre o meu trabalho" });
-    await dialog.getByRole("button", { name: "Qual é o meu cargo atual?" }).click();
+    await dialog.getByRole("button", { name: "Qual é o cargo atual do Victor?" }).click();
     const answer = dialog.getByTestId("ask-answer");
     await expect(answer.getByTestId("ask-ai-label")).toHaveText("IA, em meu nome");
     await expect(answer.getByTestId("ask-summary-toggle")).toHaveText(/^Li 1 página · \d+ s$/);
@@ -251,7 +251,7 @@ test.describe("profile chat notes behind an i", () => {
     await page.goto("/en-us");
     await page.getByTestId("ask-launcher").click();
     const input = dock(page).getByRole("textbox", { name: "Ask about my work" });
-    await input.fill("How do I use Nix?");
+    await input.fill("How does Victor use Nix?");
     await expect(dock(page).getByTestId("ask-counter")).toHaveCount(0);
     await input.fill("a".repeat(260));
     await expect(dock(page).getByTestId("ask-counter")).toHaveText("260 of 300 characters");
@@ -272,7 +272,7 @@ test.describe("profile chat dock while its code downloads", () => {
     const skeleton = dock(page).getByTestId("ask-skeleton");
     await expect(skeleton).toHaveAttribute("aria-busy", "true");
     await expect(skeleton.locator("[data-slot=skeleton]").first()).toBeVisible();
-    await expect(dock(page).getByRole("button", { name: "What is my current role?" })).toBeVisible({ timeout: 10_000 });
+    await expect(dock(page).getByRole("button", { name: "What is Victor's current role?" })).toBeVisible({ timeout: 10_000 });
     await expect(skeleton).toHaveCount(0);
   });
 });

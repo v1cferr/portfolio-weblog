@@ -15,7 +15,7 @@ const PHONES = [
   { width: 390, height: 844 },
 ] as const;
 
-const QUESTIONS = ["What is my current role?", "How do I use Nix?", "Which RAG projects have I built?"];
+const QUESTIONS = ["What is Victor's current role?", "How does Victor use Nix?", "Which RAG projects have you built?"];
 
 // The contexts below set their own viewport, so one browser project is enough.
 test.skip(({ isMobile }) => isMobile, "runs once, in the desktop project");

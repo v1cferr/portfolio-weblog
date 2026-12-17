@@ -44,7 +44,7 @@ test.describe("home hero", () => {
     const hero = page.locator("main section").first();
     await expect(hero.getByRole("button", { name: "Perguntar à minha IA" })).toBeVisible();
     await expect(hero.getByRole("link", { name: "Contato", exact: true })).toHaveAttribute("href", /^mailto:/);
-    await expect(page.locator('section[aria-labelledby="hub"]').getByPlaceholder("Pergunte algo sobre mim…")).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="hub"]').getByPlaceholder("Ex.: Quem é o Victor?")).toBeVisible();
     await expect(page.locator('section[aria-labelledby="case-studies"]').getByRole("heading", { level: 2 })).toHaveText(
       "O que eu levei para produção"
     );
@@ -100,7 +100,7 @@ test.describe("case studies", () => {
     await listenForAsk(page);
     await row.getByRole("button", { name: "Ask my AI about this project" }).click();
     const [detail] = (await asks(page)) as { question?: string }[];
-    expect(detail?.question).toMatch(/^What did I do in .+\?$/);
+    expect(detail?.question).toMatch(/^What did Victor build in .+\?$/);
   });
 
   test("the system diagram sits inside the opened case, and its steps open from the keyboard", async ({ page }) => {
@@ -204,20 +204,30 @@ test.describe("evals and llms.txt", () => {
 });
 
 test.describe("proof line", () => {
-  test("links each logo to its job page", async ({ page }) => {
+  test("names each organization with its year and links it to its job page", async ({ page }) => {
     await page.goto("/en-us");
-    const logos = page.getByRole("list", { name: "Where I've worked" }).getByRole("link");
-    expect(await logos.count()).toBeGreaterThanOrEqual(1);
-    for (const logo of await logos.all()) {
-      await expect(logo).toHaveAttribute("href", /^\/en-us\/career\/[a-z0-9-]+$/);
-      await expect(logo).toHaveAccessibleName(/\S/);
+    const organizations = page.getByRole("list", { name: "Where I've worked" }).getByRole("link");
+    expect(await organizations.count()).toBeGreaterThanOrEqual(1);
+    const years: number[] = [];
+    for (const organization of await organizations.all()) {
+      await expect(organization).toHaveAttribute("href", /^\/en-us\/career\/[a-z0-9-]+$/);
+      await expect(organization.locator("[data-name]")).toHaveText(/\S/);
+      await expect(organization.locator("[data-year]")).toHaveText(/^\d{4}$/);
+      await expect(organization).toHaveAccessibleName(/^\S.*, \d{4}$/);
+      const box = await organization.boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+      years.push(Number(await organization.locator("[data-year]").textContent()));
     }
+    // Newest first.
+    expect(years).toEqual([...years].sort((a, b) => b - a));
   });
 
   test("its facts match the content", async ({ page }) => {
     await page.goto("/en-us");
     const facts = page.getByRole("list", { name: "Facts from this site's content" });
-    await expect(facts.locator('[data-fact="since"]')).toHaveText(/^working since \d{4}$/);
+    // Only the three links: projects, decisions and how this site was built.
+    await expect(facts.locator('[data-fact="since"]')).toHaveCount(0);
+    await expect(facts.getByRole("link")).toHaveCount(3);
 
     // The decision count matches the decisions page's list.
     const projects = Number((await facts.locator('[data-fact="projects"]').textContent())?.match(/\d+/)?.[0]);

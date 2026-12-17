@@ -95,9 +95,9 @@ export const HOME_CASE_STUDIES: readonly HomeCaseStudy[] = [
       // description, sentences 1 and 5
       action: {
         "en-us":
-          "João Pedro da Silva and I wrote the code around a WebSensors pipeline: a model scores each candidate against the call, and the code checks its literal excerpts.",
+          "JP and I wrote the code around a WebSensors pipeline: a model scores each candidate against the call, and the code checks its literal excerpts.",
         "pt-br":
-          "Eu e o João Pedro da Silva escrevemos o código em volta de um pipeline do WebSensors: um modelo avalia cada candidato pelo edital, e o código confere os trechos literais.",
+          "Eu e o JP escrevemos o código em volta de um pipeline do WebSensors: um modelo avalia cada candidato pelo edital, e o código confere os trechos literais.",
       },
       // description, sentence 7; the owner, 2026-12-16, approved: content/projects/inscricoes-vs-editais.yaml (description)
       result: {

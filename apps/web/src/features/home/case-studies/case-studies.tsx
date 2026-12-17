@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { IconChip } from "@/components/icon-chip";
 import { NAV_SECTION } from "@/components/page-transition";
+import { PeopleText } from "@/components/people-text";
 import { AskButton } from "@/features/home/cta";
 import { Link } from "@/i18n/navigation";
 import { getContent } from "@/lib/content";
@@ -103,7 +104,7 @@ export async function CaseStudies() {
                         <div key={key} className="contents" data-star={key}>
                           <dt className="case-field-label text-sm font-semibold tracking-widest uppercase sm:pt-0.5">{t(`star.${key}`)}</dt>
                           <dd className="text-pretty" lang={line.locale}>
-                            {line.value}
+                            <PeopleText text={line.value} people={project.collaborators} />
                           </dd>
                         </div>
                       );

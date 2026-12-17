@@ -29,7 +29,7 @@ test.describe("profile chat dock", () => {
     await expect(launcher).toHaveAttribute("aria-expanded", "true");
     await expect(dialog).not.toHaveAttribute("aria-modal", /.*/);
     await expect(dialog.getByRole("textbox", { name: "Ask about my work" })).toBeFocused();
-    await expect(dialog.getByRole("button", { name: "What is my current role?" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "What is Victor's current role?" })).toBeVisible();
     // The page behind stays clickable: no backdrop, no inert. (On phones the dock is a modal bottom sheet.)
     if (!isMobile) {
       await page.getByRole("link", { name: "v1cferr.dev, home page" }).click();
@@ -48,7 +48,7 @@ test.describe("profile chat dock", () => {
   test("a suggestion gets the site's passages, and a source opens without closing the dock", async ({ page, isMobile }) => {
     await page.goto("/en-us");
     const dialog = await openDock(page);
-    await dialog.getByRole("button", { name: "Which RAG projects have I built?" }).click();
+    await dialog.getByRole("button", { name: "Which RAG projects have you built?" }).click();
     const answer = dialog.getByTestId("ask-extractive");
     await expect(answer).toBeVisible();
     await expect(answer).toContainText("From the site's pages, no AI");
@@ -96,7 +96,7 @@ test.describe("profile chat dock", () => {
     const reply = dialog.getByTestId("ask-small-talk");
     await expect(reply).toContainText("só falo sobre mim e o meu trabalho");
     await expect(dialog.getByTestId("ask-ai-label")).toHaveCount(0);
-    await expect(reply.getByRole("button", { name: "Qual é o meu cargo atual?" })).toBeVisible();
+    await expect(reply.getByRole("button", { name: "Qual é o cargo atual do Victor?" })).toBeVisible();
   });
 
   test("Escape minimizes the dock and returns focus to the launcher", async ({ page }) => {
@@ -116,7 +116,7 @@ test.describe("profile chat dock", () => {
     });
     await page.goto("/en-us");
     const dialog = await openDock(page);
-    await dialog.getByRole("button", { name: "How do I use Nix?" }).click();
+    await dialog.getByRole("button", { name: "How does Victor use Nix?" }).click();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(page.getByTestId("ask-unread")).toBeVisible();
@@ -128,7 +128,7 @@ test.describe("profile chat dock", () => {
   test("the conversation survives a navigation and a reload", async ({ page, isMobile }) => {
     await page.goto("/en-us");
     const dialog = await openDock(page);
-    await dialog.getByRole("button", { name: "How do I use Nix?" }).click();
+    await dialog.getByRole("button", { name: "How does Victor use Nix?" }).click();
     await expect(dialog.getByTestId("ask-extractive")).toBeVisible();
     if (!isMobile) {
       await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Projects" }).click();
@@ -137,12 +137,12 @@ test.describe("profile chat dock", () => {
     }
     await page.reload();
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText("How do I use Nix?")).toBeVisible();
+    await expect(dialog.getByText("How does Victor use Nix?")).toBeVisible();
     await expect(dialog.getByTestId("ask-extractive")).toBeVisible();
     // A new conversation starts over.
     await dialog.getByRole("button", { name: "New conversation" }).click();
     await expect(dialog.getByTestId("ask-extractive")).toBeHidden();
-    await expect(dialog.getByRole("button", { name: "What is my current role?" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "What is Victor's current role?" })).toBeVisible();
   });
 
   test("on a project page the first suggestion is about that project", async ({ page }) => {
@@ -158,11 +158,11 @@ test.describe("profile chat dock", () => {
     // Hydrated: a hero button can only call openAsk() from then on, too.
     await expect(page.getByTestId("ask-launcher")).toHaveAttribute("data-ready", "");
     await page.evaluate(() => {
-      window.dispatchEvent(new CustomEvent("v1c:ask-open", { detail: { question: "How do I use Nix?" } }));
+      window.dispatchEvent(new CustomEvent("v1c:ask-open", { detail: { question: "How does Victor use Nix?" } }));
     });
     const dialog = dock(page);
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText("How do I use Nix?")).toBeVisible();
+    await expect(dialog.getByText("How does Victor use Nix?")).toBeVisible();
     await expect(dialog.getByTestId("ask-extractive")).toBeVisible();
     await expect(dialog.getByRole("textbox", { name: "Ask about my work" })).toBeFocused();
   });
@@ -200,7 +200,7 @@ test.describe("profile chat dock", () => {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
       await page.goto("/en-us");
       const dialog = await openDock(page);
-      await dialog.getByRole("button", { name: "How do I use Nix?" }).click();
+      await dialog.getByRole("button", { name: "How does Victor use Nix?" }).click();
       await expect(dialog.getByTestId("ask-extractive")).toBeVisible();
       const results = await new AxeBuilder({ page })
         .include("#ask-dock")
@@ -223,7 +223,7 @@ test.describe("profile chat dock on a 360px phone", () => {
     const dialog = await openDock(page);
     // Measured once the opening slide has settled: full width, down to the bottom, a 12px gap at the top (no notch here).
     await expect.poll(() => dialog.boundingBox()).toEqual({ x: 0, y: 12, width: 360, height: 728 });
-    await dialog.getByRole("button", { name: "What security experience do I have?" }).click();
+    await dialog.getByRole("button", { name: "What security experience does Victor have?" }).click();
     await expect(dialog.getByTestId("ask-extractive")).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, "no horizontal scrolling").toBeLessThanOrEqual(0);
@@ -265,7 +265,7 @@ test.describe("profile chat answers in the owner's voice", () => {
     ]);
     await page.goto("/en-us");
     const dialog = await openDock(page);
-    await dialog.getByRole("button", { name: "What is my current role?" }).click();
+    await dialog.getByRole("button", { name: "What is Victor's current role?" }).click();
     const answer = dialog.getByTestId("ask-answer");
     await expect(answer).toContainText("I'm an AI Systems Analyst at FAI·UFSCar.");
     await expect(answer.getByTestId("ask-ai-label")).toHaveText("AI, on my behalf");
@@ -280,7 +280,7 @@ test.describe("profile chat answers in the owner's voice", () => {
     await page.goto("/pt-br");
     await page.getByTestId("ask-launcher").click();
     const dialog = dock(page, "Pergunte sobre o meu trabalho");
-    await dialog.getByRole("button", { name: "Qual é o meu cargo atual?" }).click();
+    await dialog.getByRole("button", { name: "Qual é o cargo atual do Victor?" }).click();
     const unknown = dialog.getByTestId("ask-unknown");
     await expect(unknown.getByTestId("ask-ai-label")).toHaveText("IA, em meu nome");
     await expect(unknown).toContainText("fale comigo pela página Sobre");
@@ -313,7 +313,7 @@ test.describe("profile chat answers in the owner's voice", () => {
     ]);
     await page.goto("/en-us");
     const dialog = await openDock(page);
-    await dialog.getByRole("button", { name: "What is my current role?" }).click();
+    await dialog.getByRole("button", { name: "What is Victor's current role?" }).click();
     const answer = dialog.getByTestId("ask-answer");
     await expect(answer.locator("strong")).toHaveText("AI Systems Analyst");
     await expect(answer.getByRole("listitem").filter({ hasText: "I build RAG and agents" })).toBeVisible();
@@ -346,14 +346,14 @@ test.describe("profile chat answers in the owner's voice", () => {
     const reply = dialog.getByTestId("ask-small-talk");
     await expect(reply).toContainText("Oi! Aqui eu respondo sobre o meu trabalho");
     await expect(dialog.getByTestId("ask-ai-label")).toHaveCount(0);
-    await reply.getByRole("button", { name: "Qual é o meu cargo atual?" }).click();
+    await reply.getByRole("button", { name: "Qual é o cargo atual do Victor?" }).click();
     await expect(dialog.getByTestId("ask-extractive")).toBeVisible();
   });
 
   test("the site's own passages carry no AI label", async ({ page }) => {
     await page.goto("/en-us");
     const dialog = await openDock(page);
-    await dialog.getByRole("button", { name: "How do I use Nix?" }).click();
+    await dialog.getByRole("button", { name: "How does Victor use Nix?" }).click();
     await expect(dialog.getByTestId("ask-extractive")).toBeVisible();
     await expect(dialog.getByTestId("ask-ai-label")).toHaveCount(0);
   });

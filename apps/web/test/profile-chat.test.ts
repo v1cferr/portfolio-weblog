@@ -304,7 +304,9 @@ describe("prompt", () => {
     const prompt = systemPrompt("pt-br");
     expect(prompt).toContain("in the first person");
     // An eval answer opened with "Your security background…" to "What security experience do I have?".
-    expect(prompt).toContain('never "you" or "your"');
+    expect(prompt).toContain('never "you", "your", "he" or "his"');
+    // Visitors ask about Victor ("O que o Victor fez?", "O que ele faz?") or talk to him ("O que você fez?").
+    for (const name of ['"Victor"', '"ele"', '"você"', '"he"', '"you"']) expect(prompt).toContain(name);
     expect(prompt).toContain("never work out durations");
     expect(prompt).not.toContain("third person");
     expect(prompt).toContain("Cite every fact");
