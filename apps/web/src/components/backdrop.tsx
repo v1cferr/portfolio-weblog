@@ -11,8 +11,9 @@
  * --glass-glow (8% dark, 12% light), and it goes away with reduced
  * transparency.
  *
- * The home page swaps both for its living background (2026-12-17): three blobs
- * in the NixOS blues, hidden here and shown by features/home/home-lambda.css
+ * The home page swaps both for its lit hexagonal grid (2026-12-17): the house
+ * honeycomb in faint blue lines and one soft light drifting over it, lighting
+ * the lines it passes. Hidden here and shown by features/home/home-lambda.css
  * while the home is on screen, which also hides the glow and the dot grid.
  */
 export function Backdrop() {
@@ -28,10 +29,11 @@ export function Backdrop() {
         data-backdrop="dots"
         className="pointer-events-none fixed inset-0 -z-10 [mask-image:radial-gradient(120%_80%_at_50%_0%,#000,transparent_75%)] [background-image:radial-gradient(color-mix(in_srgb,var(--foreground)_22%,transparent)_1px,transparent_1.4px),radial-gradient(color-mix(in_srgb,var(--foreground)_22%,transparent)_1px,transparent_1.4px)] [background-position:0_0,12px_20.78px] [background-size:24px_41.57px]"
       />
-      <div aria-hidden data-backdrop="blobs" className="hidden">
-        <span />
-        <span />
-        <span />
+      <div aria-hidden data-backdrop="lit" className="hidden">
+        <span data-lit="grid" />
+        <span data-lit="light">
+          <span data-lit="grid" />
+        </span>
       </div>
     </>
   );

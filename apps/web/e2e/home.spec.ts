@@ -179,28 +179,32 @@ test.describe("Liquid Glass", () => {
     expect(Number(weight)).toBeGreaterThanOrEqual(700);
   });
 
-  test("the living background drifts behind the home only, and holds still with reduced motion", async ({ page }) => {
+  test("a lit hex grid: one light drifts over it on the home only, and rests near the hero with reduced motion", async ({ page }) => {
     await page.goto("/en-us");
-    const blobs = page.locator('[data-backdrop="blobs"]');
-    await expect(blobs).toBeVisible();
+    const lit = page.locator('[data-backdrop="lit"]');
+    await expect(lit).toBeVisible();
     await expect(page.locator('[data-backdrop="dots"]')).toBeHidden();
-    expect(
-      await blobs
-        .locator("span")
-        .first()
-        .evaluate((blob) => getComputedStyle(blob).animationName)
-    ).toBe("lambda-drift-a");
+    const light = lit.locator('[data-lit="light"]');
+    const animation = () => light.evaluate((element) => getComputedStyle(element).animationName);
+    expect(await animation()).toBe("lambda-light");
+    // The lit copy of the grid moves the other way, so its lines stay where the resting grid's are.
+    expect(await light.locator('[data-lit="grid"]').evaluate((element) => getComputedStyle(element).animationName)).toBe(
+      "lambda-light-undo"
+    );
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    expect(
-      await blobs
-        .locator("span")
-        .first()
-        .evaluate((blob) => getComputedStyle(blob).animationName)
-    ).toBe("none");
+    expect(await animation()).toBe("none");
+    const box = await light.boundingBox();
+    const viewport = page.viewportSize();
+    expect(box).not.toBeNull();
+    if (box !== null && viewport !== null) {
+      // At rest its centre is in the top half of the first screen, near the hero.
+      expect(box.y + box.height / 2).toBeLessThan(viewport.height / 2);
+      expect(box.x + box.width / 2).toBeGreaterThan(0);
+    }
 
     await page.goto("/en-us/now");
-    await expect(blobs).toBeHidden();
+    await expect(lit).toBeHidden();
   });
 
   test("closed case rows are glass; an open one is a near-solid sheet", async ({ page }) => {
