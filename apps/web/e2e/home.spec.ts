@@ -179,18 +179,15 @@ test.describe("Liquid Glass", () => {
     expect(Number(weight)).toBeGreaterThanOrEqual(700);
   });
 
-  test("a lit hex grid: one light drifts over it on the home only, and rests near the hero with reduced motion", async ({ page }) => {
+  test("a lit hex grid: one light drifts over it, and rests near the hero with reduced motion", async ({ page }) => {
     await page.goto("/en-us");
     const lit = page.locator('[data-backdrop="lit"]');
     await expect(lit).toBeVisible();
-    await expect(page.locator('[data-backdrop="dots"]')).toBeHidden();
     const light = lit.locator('[data-lit="light"]');
     const animation = () => light.evaluate((element) => getComputedStyle(element).animationName);
-    expect(await animation()).toBe("lambda-light");
+    expect(await animation()).toBe("lit-light");
     // The lit copy of the grid moves the other way, so its lines stay where the resting grid's are.
-    expect(await light.locator('[data-lit="grid"]').evaluate((element) => getComputedStyle(element).animationName)).toBe(
-      "lambda-light-undo"
-    );
+    expect(await light.locator('[data-lit="grid"]').evaluate((element) => getComputedStyle(element).animationName)).toBe("lit-light-undo");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     expect(await animation()).toBe("none");
@@ -203,8 +200,9 @@ test.describe("Liquid Glass", () => {
       expect(box.x + box.width / 2).toBeGreaterThan(0);
     }
 
+    // Every page has it, not only the home.
     await page.goto("/en-us/now");
-    await expect(lit).toBeHidden();
+    await expect(lit).toBeVisible();
   });
 
   test("closed case rows are glass; an open one is a near-solid sheet", async ({ page }) => {
