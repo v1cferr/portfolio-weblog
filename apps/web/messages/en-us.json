@@ -223,7 +223,6 @@
       "label": "At a glance",
       "organizations": "Where I've worked",
       "facts": "Facts from this site's content",
-      "since": "working since {year}",
       "projects": "{count, plural, one {# project} other {# projects}}",
       "decisions": "{count, plural, one {# recorded decision} other {# recorded decisions}}",
       "howBuilt": "How this site was made"

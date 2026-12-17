@@ -37,6 +37,8 @@ export type Skill = z.infer<typeof Skill>;
 export const Organization = z.strictObject({
   ...entityBase,
   name: z.string().min(1),
+  /** A shorter name for tight places (the home's trajectory strip), when the full one is long. */
+  shortName: z.string().min(1).optional(),
   kind: z.enum(["company", "university", "school", "program", "community", "government", "platform", "self-employed"]),
   url: z.url().optional(),
   /** Path under apps/web/public. */

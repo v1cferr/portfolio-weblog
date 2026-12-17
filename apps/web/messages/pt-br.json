@@ -223,7 +223,6 @@
       "label": "Em resumo",
       "organizations": "Onde trabalhei",
       "facts": "Fatos do conteúdo deste site",
-      "since": "trabalhando desde {year}",
       "projects": "{count, plural, one {# projeto} other {# projetos}}",
       "decisions": "{count, plural, one {# decisão registrada} other {# decisões registradas}}",
       "howBuilt": "Como este site foi feito"
