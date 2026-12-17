@@ -255,10 +255,11 @@ export const HOME_CASE_STUDIES: readonly HomeCaseStudy[] = [
   {
     // content/projects/fai-ai-platform.yaml
     project: "fai-ai-platform",
-    // the owner, 2026-12-16, approved: content/projects/fai-ai-platform.yaml (proof)
+    // the owner, 2026-12-16, approved: content/projects/fai-ai-platform.yaml (proof, shortened by
+    // omission so the row keeps one line on a 1280 px screen; the 18 routes stay in the proof)
     result: {
-      "en-us": "306,788 requests in 30 days, 0.08% failed · 28 stacks on one GPU · 18 model routes",
-      "pt-br": "306.788 requisições em 30 dias, 0,08% com falha · 28 stacks numa GPU · 18 rotas de modelo",
+      "en-us": "306,788 requests in 30 days, 0.08% failed · 28 stacks · ~650 commits, 97% mine",
+      "pt-br": "306.788 requisições em 30 dias, 0,08% com falha · 28 stacks · ~650 commits, 97% meus",
     },
     star: {
       // description, sentence 1

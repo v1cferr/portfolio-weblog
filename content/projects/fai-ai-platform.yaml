@@ -2,7 +2,7 @@
 # (README, architecture notes, service catalog, git history), with the owner's approval to
 # publish architecture and numbers only: no hostnames, IPs, internal systems, use-case names
 # or keys. Reviewed again on 2026-12-12 against the code: 625 commits on main from 2026-06-18
-# to 2026-12-11, 607 by the owner (97%); 637 on 2026-12-15 (weekly drift check), "~600" holds; co-admin João Pedro da Silva has 18. 256 carry a
+# to 2026-12-11, 607 by the owner (97%); 637 on 2026-12-15 (weekly drift check), superseded by the 2026-12-16 recount below; co-admin João Pedro da Silva has 18. 256 carry a
 # Claude Code co-author trailer. 28 Compose stacks; 19 gateway routes, one of them a test
 # route. The GPU queue is active in the gateway since 2026-12-08 (13 days in shadow mode
 # first). The monthly restore test was retired with the external restic on 2026-10-29: today
@@ -11,8 +11,10 @@
 # hook, proof and description drafted by Claude; owner to review.
 # Outcome: the owner, 2026-12-16, approved: 306,788 inference requests in the 30 days to
 # 2026-11-18 with 0.08% failures, mostly automated indexing (92% embeddings), so it is told as
-# requests served, not users. Commits recounted: 655 in the infra repo, "~650"; the owner's share
-# was not recounted, so the proof no longer states it. No uptime number exists.
+# requests served, not users. No uptime number exists. Commits recounted read-only by the owner
+# on 2026-12-16 (git shortlog -sne HEAD in the infra repo): 655 in total, 637 by the owner under
+# four identities (607 + 2 as v1cferr, 19 + 9 as Victor Ferreira), 18 by João Pedro da Silva:
+# "~650 commits, 97% mine".
 id: fai-ai-platform
 media:
   - src: /projects/fai-ai-platform/architecture.png
@@ -40,8 +42,8 @@ hook:
   en-us: "One GPU server, one model gateway and every service declared as code, for the foundation's AI apps."
   pt-br: "Um servidor com GPU, um gateway de modelos e cada serviço declarado como código, para os apps de IA da fundação."
 proof:
-  en-us: "306,788 requests in 30 days, 0.08% failed · 28 stacks · 18 model routes · ~650 commits"
-  pt-br: "306.788 requisições em 30 dias, 0,08% com falha · 28 stacks · 18 rotas de modelo · ~650 commits"
+  en-us: "306,788 requests in 30 days, 0.08% failed · 28 stacks · 18 model routes · ~650 commits, 97% mine"
+  pt-br: "306.788 requisições em 30 dias, 0,08% com falha · 28 stacks · 18 rotas de modelo · ~650 commits, 97% meus"
 description:
   en-us: >-
     Services ran from five places, apps called the models directly with no attribution or
