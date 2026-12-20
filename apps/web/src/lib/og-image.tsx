@@ -84,7 +84,7 @@ export const LANE_COLOURS: Record<OgLane, string> = {
   career: "#5fb8f2",
   project: "#4fcbb8",
   study: "#96cc6e",
-  writing: "#ed9d70",
+  writing: "#9aaef0",
 };
 
 export interface OgCard {
