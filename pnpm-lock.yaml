@@ -11,7 +11,7 @@ overrides:
 
 patchedDependencies:
   lucide-react:
-    hash: d2f44fd7a2e7875c60044ac51da1e2fbccf966e06d591d3cc4072950ce5a7848
+    hash: f53ae214b2e766c50d06256d78012be0ea9e22e2aa567b5617e7158943682bb8
     path: patches/lucide-react.patch
 
 importers:
@@ -65,7 +65,7 @@ importers:
         version: link:../../packages/ui
       lucide-react:
         specifier: ^1.91.0
-        version: 1.91.0(patch_hash=d2f44fd7a2e7875c60044ac51da1e2fbccf966e06d591d3cc4072950ce5a7848)(@types/react@19.3.3)(react@19.3.1)
+        version: 1.91.0(patch_hash=f53ae214b2e766c50d06256d78012be0ea9e22e2aa567b5617e7158943682bb8)(@types/react@19.3.3)(react@19.3.1)
       minisearch:
         specifier: ^7.2.0
         version: 7.2.0
@@ -280,7 +280,7 @@ importers:
         version: 0.5.2
       lucide-react:
         specifier: ^1.91.0
-        version: 1.91.0(patch_hash=d2f44fd7a2e7875c60044ac51da1e2fbccf966e06d591d3cc4072950ce5a7848)(@types/react@19.3.3)(react@19.3.1)
+        version: 1.91.0(patch_hash=f53ae214b2e766c50d06256d78012be0ea9e22e2aa567b5617e7158943682bb8)(@types/react@19.3.3)(react@19.3.1)
       marked:
         specifier: ^18.4.1
         version: 18.4.1
@@ -13538,7 +13538,7 @@ snapshots:
 
   lru-cache@7.18.3: {}
 
-  lucide-react@1.91.0(patch_hash=d2f44fd7a2e7875c60044ac51da1e2fbccf966e06d591d3cc4072950ce5a7848)(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.91.0(patch_hash=f53ae214b2e766c50d06256d78012be0ea9e22e2aa567b5617e7158943682bb8)(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
