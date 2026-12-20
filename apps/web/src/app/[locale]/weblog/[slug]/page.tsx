@@ -109,7 +109,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/weblog/[
             <Link href="/weblog" transitionTypes={NAV_BACK} className="font-mono text-xs text-muted-foreground hover:text-foreground">
               ← {nav("weblog")}
             </Link>
-            <p className="font-mono text-xs tracking-wide text-lane-writing uppercase">{t(`category.${fm.category}`)}</p>
+            <p className="font-mono text-xs tracking-wide text-brand uppercase">{t(`category.${fm.category}`)}</p>
             <Morph kind="post" id={slug}>
               <h1
                 className="w-fit font-display text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-5xl"

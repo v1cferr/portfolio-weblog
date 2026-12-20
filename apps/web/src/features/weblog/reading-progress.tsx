@@ -39,7 +39,7 @@ export function ReadingProgress({ targetId }: { targetId: string }) {
   }, [targetId]);
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5">
-      <div ref={bar} data-testid="reading-progress" className="h-full origin-left bg-lane-writing" style={{ transform: "scaleX(0)" }} />
+      <div ref={bar} data-testid="reading-progress" className="h-full origin-left bg-brand" style={{ transform: "scaleX(0)" }} />
     </div>
   );
 }
