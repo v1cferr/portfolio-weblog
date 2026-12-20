@@ -74,8 +74,9 @@ test.describe("how this site is built", () => {
       // Entrances fade in; audit the settled page, not a frame mid-fade.
       await page.waitForFunction(() =>
         [...document.querySelectorAll("[data-reveal]")].every((el) => {
-          const opacity = getComputedStyle(el).opacity;
-          return el.getBoundingClientRect().top < window.innerHeight * 0.85 ? opacity === "1" : ["0", "1"].includes(opacity);
+          // Motion 15 renders a hidden entrance as opacity 0.001, not 0.
+          const opacity = Number(getComputedStyle(el).opacity);
+          return el.getBoundingClientRect().top < window.innerHeight * 0.85 ? opacity === 1 : opacity === 1 || opacity < 0.01;
         })
       );
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
