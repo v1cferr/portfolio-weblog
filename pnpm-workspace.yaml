@@ -32,7 +32,10 @@ overrides:
   ip-address: ^10.7.4
 
 # Local patches to dependencies. No version in the key, so a patch follows
-# upgrades; if it stops applying, `pnpm install` fails and the upgrade PR shows it.
+# upgrades. pnpm only warns when a name-only patch stops applying, so
+# ignorePatchFailures: false makes `pnpm install` fail and the upgrade PR show it.
+ignorePatchFailures: false
+
 patchedDependencies:
   # Drops "use client" (and the LucideProvider context, which this site never
   # uses) from lucide's Icon, so icons in server components ship as plain SVG
