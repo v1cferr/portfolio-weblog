@@ -17,9 +17,9 @@
     "minisearch": "^7.2.0"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@workspace/config": "workspace:*",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }
