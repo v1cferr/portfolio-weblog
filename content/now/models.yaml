@@ -13,7 +13,7 @@
 #
 # Qwen4-35B-A3B: the owner stated on 2026-12-09 that they use it a lot and run it with
 # vLLM; the specs in `why` come from the model card.
-updatedAt: 2026-12-15
+updatedAt: 2026-12-21
 # Models the owner took off the list (2026-12-09); the weekly sync never adds them back.
 exclude: [particle-ai/particle-1]
 items:
@@ -47,14 +47,11 @@ items:
     why:
       en-us: NVIDIA's open multimodal MoE (12B active of 120B) that reads text, images, documents and video, cheap for its size; I use it in OpenCode.
       pt-br: MoE multimodal aberto da NVIDIA (12B ativos de 120B) que lê texto, imagens, documentos e vídeo, barato para o tamanho; uso no OpenCode.
-  - name: muse-ember-1.1
-    url: https://openrouter.ai/meta/muse-ember-1.1
+  - name: GLM 5.3
+    url: https://openrouter.ai/z-ai/glm-5.3
     runs: [openrouter]
     source: openrouter
-  - name: LFM3-1.7B
-    url: https://openrouter.ai/liquid/lfm-3-1.7b
+  - name: Claude Haiku 5.5
+    url: https://openrouter.ai/anthropic/claude-haiku-5.5
     runs: [openrouter]
     source: openrouter
-    why:
-      en-us: A tiny 1.7B model tuned for tool calling and structured outputs; one of the cheapest and fastest on OpenRouter.
-      pt-br: Um modelo pequeno, de 1.7B, ajustado para tool calling e saídas estruturadas; um dos mais baratos e rápidos do OpenRouter.
