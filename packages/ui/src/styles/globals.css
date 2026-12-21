@@ -16,13 +16,14 @@
  * the NixOS brand guide (brand.nixos.org, CC BY 4.0): Argentinian Blue #5fb8f2
  * is the ONE accent, exposed as --primary, --ring and --brand (a darker ink of
  * it, #17527f, carries text and focus in light), and Afghani #4d6fb7 appears
- * only inside gradients (the edge of the light, the V1C mark). No gold. shadcn's
+ * only inside gradients (the edge of the light, the V1C mark); a lighter or
+ * darker tint of it is the writing lane. No gold or orange. shadcn's
  * --accent stays what shadcn means by it, a hover fill.
  *
  * Colour is reserved for meaning: each kind of entry (career, project, study,
  * writing) owns one lane colour, used the same way in the timeline, badges,
  * links and the spine. Career is the accent itself; the others are teal, green
- * and clay, never pink, purple, magenta or gold.
+ * and a lilac blue drawn from Afghani, never orange, pink, purple, magenta or gold.
  *
  *           light     dark                light     dark
  *   page    #f5f5f5   #0b0b0d   text      #141414   #eeeeee
@@ -30,7 +31,7 @@
  *   muted   #ebebeb   #1c1c1c   border    #d6d6d6   #2a2a2a
  *   accent  #17527f   #5fb8f2   error     #9e221b   #f3968b
  *   career  #17527f   #5fb8f2   project   #0d5c54   #4fcbb8
- *   study   #365b21   #96cc6e   writing   #883a1a   #ed9d70
+ *   study   #365b21   #96cc6e   writing   #34508f   #9aaef0
  *
  * Contrast is measured at the brightest point of the living background (see
  * "The lit grid" below): the centre of the light (24% of #5fb8f2 over the page
@@ -41,7 +42,7 @@
  * towards white in dark; the minimum is always on the lit line):
  *
  *   dark   text 8.8 · subtext 6.0 · accent 4.7 · project 5.1 · study 5.4 · writing 4.7 · error 4.6
- *   light  text 11.2 · subtext 5.4 · accent 5.0 · project 4.8 · study 4.8 · writing 4.8 · error 4.7
+ *   light  text 11.2 · subtext 5.4 · accent 5.0 · project 4.8 · study 4.8 · writing 4.7 · error 4.7
  *
  * #0b0b0b on the #5fb8f2 fill is 9.0; #ffffff on #17527f is 8.2.
  *
@@ -126,7 +127,7 @@
   --lane-career: #17527f;
   --lane-project: #0d5c54;
   --lane-study: #365b21;
-  --lane-writing: #883a1a;
+  --lane-writing: #34508f;
 
   /* The one accent as a fill, with dark text on it in both themes. */
   --accent-fill: #5fb8f2;
@@ -188,7 +189,7 @@
   --lane-career: #5fb8f2;
   --lane-project: #4fcbb8;
   --lane-study: #96cc6e;
-  --lane-writing: #ed9d70;
+  --lane-writing: #9aaef0;
 
   --cell: #1c1c1c;
   --cell-edge: #2f6a91;
@@ -904,24 +905,24 @@
     hanging-punctuation: first allow-end;
     --tw-prose-body: var(--foreground);
     --tw-prose-headings: var(--foreground);
-    --tw-prose-links: var(--lane-writing);
+    --tw-prose-links: var(--brand);
     --tw-prose-bold: var(--foreground);
     /* Quotes are the owner's own words: full contrast, the italic and the rule set them apart. */
     --tw-prose-quotes: var(--foreground);
-    --tw-prose-quote-borders: var(--lane-writing);
+    --tw-prose-quote-borders: var(--brand);
     --tw-prose-code: var(--foreground);
     /* Plain-text blocks (```text) have no Shiki colour per token, so they inherit
        this: typography's default is a light grey meant for a dark block. */
     --tw-prose-pre-code: var(--foreground);
     --tw-prose-hr: var(--border);
-    --tw-prose-bullets: var(--lane-writing);
+    --tw-prose-bullets: var(--brand);
     --tw-prose-counters: var(--muted-foreground);
     --tw-prose-invert-body: var(--foreground);
     --tw-prose-invert-headings: var(--foreground);
-    --tw-prose-invert-links: var(--lane-writing);
+    --tw-prose-invert-links: var(--brand);
     --tw-prose-invert-bold: var(--foreground);
     --tw-prose-invert-quotes: var(--foreground);
-    --tw-prose-invert-quote-borders: var(--lane-writing);
+    --tw-prose-invert-quote-borders: var(--brand);
     --tw-prose-invert-code: var(--foreground);
     --tw-prose-invert-pre-code: var(--foreground);
   }
@@ -937,7 +938,7 @@
   }
   .prose-hub .heading-anchor {
     color: inherit;
-    @apply no-underline hover:underline hover:decoration-lane-writing hover:underline-offset-4;
+    @apply no-underline hover:underline hover:decoration-brand hover:underline-offset-4;
   }
   .prose-hub :where(code):not(pre code) {
     @apply rounded bg-muted px-1 py-0.5 font-mono text-secondary-foreground text-[0.85em] font-normal before:content-none after:content-none;

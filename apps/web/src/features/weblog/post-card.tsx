@@ -14,7 +14,7 @@ export async function PostCard({ post }: { post: Post }) {
     <article className="group relative grid gap-2 border-b py-6 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
       <div className="flex items-center gap-2 sm:flex-col sm:items-start">
         {fm.publishedAt !== undefined && <PartialDate date={fm.publishedAt} />}
-        <span className="font-mono text-[0.7rem] tracking-wide text-lane-writing uppercase">{t(`category.${fm.category}`)}</span>
+        <span className="font-mono text-[0.7rem] tracking-wide text-brand uppercase">{t(`category.${fm.category}`)}</span>
       </div>
       <div className="space-y-2">
         <Morph kind="post" id={post.slug}>

@@ -21,7 +21,7 @@ function TocList({ entries, active }: { entries: TocEntry[]; active?: string | u
               layoutId="toc-marker"
               aria-hidden
               data-toc-marker=""
-              className="absolute inset-y-0 -left-px w-0.5 rounded-full bg-lane-writing"
+              className="absolute inset-y-0 -left-px w-0.5 rounded-full bg-brand"
               transition={{ type: "spring", bounce: 0.15, duration: 0.35 }}
             />
           )}
@@ -110,7 +110,7 @@ export function PostTocDisclosure({
     <nav aria-label={label} data-testid={testId} className="mb-8 rounded-xl border lg:hidden">
       <SessionCollapsible stateId={stateId} className="group/toc">
         <CollapsibleTrigger className="flex min-h-11 w-full items-center gap-2 px-4 text-sm font-medium">
-          <ListIcon aria-hidden className="size-4 text-lane-writing" />
+          <ListIcon aria-hidden className="size-4 text-brand" />
           {label}
           <ChevronDownIcon aria-hidden className="ml-auto size-4 transition-transform group-data-[state=open]/toc:rotate-180" />
         </CollapsibleTrigger>

@@ -385,8 +385,10 @@ rows and their diagram). Graphite + sage is retired.
   post, a career story, an ADR, sits on the opaque reading surface. Reduced
   transparency, more contrast or no `backdrop-filter` turn every level into an
   opaque card with a border.
-- **Lanes:** career is the accent; project is teal, study green, writing clay.
-  None is pink, purple, magenta or gold.
+- **Lanes:** career is the accent; project is teal, study green, writing a lilac
+  blue drawn from Afghani (`#34508f` light, `#9aaef0` dark; it was clay until
+  2026-12-20, when the owner removed the last orange from the site). None is
+  pink, purple, magenta or gold.
 - **Contrast at the brightest point:** every text colour was fitted (×0.97
   steps, as before) to at least 4.6:1 at the centre of the light and on a lit
   grid line there, bare, under thin glass, the floating tint and a sheet, and on
@@ -407,7 +409,7 @@ The lowest ratio is the worst of those surfaces, always on the lit line.
 | accent, career | `#17527f` | 4.99   | `#5fb8f2` | 4.66   |
 | project        | `#0d5c54` | 4.75   | `#4fcbb8` | 5.12   |
 | study          | `#365b21` | 4.75   | `#96cc6e` | 5.41   |
-| writing        | `#883a1a` | 4.77   | `#ed9d70` | 4.68   |
+| writing        | `#34508f` | 4.73   | `#9aaef0` | 4.69   |
 | destructive    | `#9e221b` | 4.71   | `#f3968b` | 4.63   |
 
 White on `#17527f` is 8.2:1 and `#0b0b0b` on `#5fb8f2` is 9.0:1. Share cards and
